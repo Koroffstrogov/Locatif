@@ -12,11 +12,14 @@ def image_data(f):
     return 'url("data:image/png;base64,'+base64.b64encode((base/f).read_bytes()).decode('ascii')+'")'
 art='.residence{background-image:'+image_data("residence.png")+'}.sketch{background-image:'+image_data("objets.png")+'}'
 html=html.replace('</style>',art+'</style>')
-for k in ['engine','resale','regimes','sci','investment','deal','export','aide','flux','three.min','ville','app']:
+for k in ['engine','resale','regimes','sci','investment','deal','export','aide','flux','circuits','three.min','maquettes','ville','app']:
     source=read(k+'.js').replace('/*V3*/',read('v3.js')+'\n'+read('learn.js')+'\n'+read('v3compare.js')).replace('/*SCIUI*/',read('sci-ui.js')).replace('/*PATRIMOINE*/',read('patrimoine.js')).replace('/*ADVANCED*/',read('advanced.js')).replace('/*HORIZON*/',read('horizon.js')).replace('/*LOCAL*/',read('local.js')).replace('/*STUDY*/',read('study.js')).replace('/*HOUSE*/',read('house.js')).replace('/*TIMELINE*/',read('timeline.js')).replace('/*FISCAL*/',read('fiscal.js')).replace('/*DECISION*/',read('decision.js')).replace('/*POLICY*/',read('policy.js'))
     assert '</script' not in source.lower()
     html=html.replace('/*'+k.upper()+'*/',source)
-write(out/'Locatif-V3.0.html',html.replace('<!--PWA-->',''))
+standalone=html.replace('<!--PWA-->','')
+write(out/'Locatif-V3.0.html',standalone)
+# L'entrée ouverte par double-clic et par les tests doit suivre les sources.
+write(base/'Locatif-V3.0.html',standalone)
 write(dist/'index.html',html.replace('<!--PWA-->','<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">'))
 manifest=dict(name="Locatif · Simulateur immobilier",short_name="Locatif",lang="fr",description="Crédit, revenus locatifs et effort d’épargne",id="./",scope="./",start_url="./",display="standalone",theme_color="#103834",background_color="#f4f6f7",icons=[])
 for size in [192,512]:
@@ -47,6 +50,8 @@ self.addEventListener('fetch',e=>{
 if (base/'LIRE-MOI.txt').exists():
     with zipfile.ZipFile(out/'Locatif-V3.0.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in ['LIRE-MOI.txt','three.min.js','THREE-LICENSE.txt','flux.js','ville.js','v3.js','learn.js','v3compare.js','v3compare.css','v3.css','test-bridge.cjs','test-flux.cjs','test-v3-ui.cjs','sci.js','sci-ui.js','sci-ui.css','patrimoine.css','patrimoine.js','test-sci.cjs','advanced.js','test-fiscal21.cjs','horizon.js','horizon.css','test-horizon.cjs','local.js','local.css','test-personal.cjs','regimes.js','regimes.css','study.js','test-regimes.cjs','house.js','house.css','test-house.cjs','timeline.js','timeline.css','test-timeline.cjs','fiscal.js','fiscal.css','aide.js','residence.png','objets.png','app.js','engine.js','resale.js','investment.js','decision.css','decision.js','deal.js','policy.css','policy.js','test-rules.cjs','test-deal.cjs','test-resale.cjs','test-investment.cjs','export.js','test-engine.cjs','shell.html','theme.css','build.py','lancer.py','Demarrer.cmd']:
+            if (base/f).exists():z.write(base/f,'Locatif/'+f)
+        for f in ['maquettes.js','circuits.js','test-circuits.cjs','test-ville.cjs']:
             if (base/f).exists():z.write(base/f,'Locatif/'+f)
         z.write(out/'Locatif-V3.0.html','Locatif/Locatif-V3.0.html')
         for f in dist.iterdir():z.write(f,'Locatif/locatif/dist/'+f.name)

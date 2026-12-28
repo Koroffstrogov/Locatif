@@ -150,7 +150,7 @@ function model(params,d,id,phase,n){
   metrics.wealth=[m('Total versé',b.down+b.paid,'Apport initial et compléments versés pendant la détention.'),m('Total récupéré',exit+held,'Sortie nette et sommes déjà reçues par le foyer.'),m('Gain du foyer',b.gain,'Total récupéré moins total versé.')];
   note='Le foyer récupère '+money(exit+held)+' au total pour '+money(b.down+b.paid)+' versés. '+(b.gain<0?'Perte de ':'Gain de ')+money(Math.abs(b.gain))+'.';
  }
- return {flows,kids,sci,phase,actors,metrics,note,events,blocked:b.blocked||'',risk,parts,adults,tmi,hasProfile,calendar,net:b.gain,effort:efforts,periodTax,clock:buy?proj.principal:b.balance,amort,row:b};
+ return {flows,kids,sci,phase,actors,metrics,note,events,blocked:b.blocked||'',risk,parts,adults,tmi,hasProfile,calendar,net:b.gain,effort:efforts,periodTax,clock:buy?proj.principal:b.balance,capitalPaid:y.principal,amort,row:b};
 }
 globalThis.Flux=Object.freeze({model});
 })();

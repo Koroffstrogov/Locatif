@@ -1,5 +1,5 @@
 let v3Phase='year',v3N=1,v3Lens='cash',v3Scene=null,v3Data=null,v3Focus=null,v3Speed=1,v3Play=false,v3Timer=null,v3Paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const v3Actor={home:'Foyer',bank:'Banque',tenant:'Locataire',property:'Bien',state:'État',pro:'Cabinet',sci:'SCI',saving:'Épargne',works:'Charges et travaux',notary:'Notaire'};
+let v3Monthly=false;
 const v3Lenses={cash:'Trésorerie',book:'Comptabilité',tax:'Fiscalité',wealth:'Patrimoine'};
 const v3Phases={buy:'Achat',year:'Location',sale:'Revente'};
 const v3Step=()=>v3Phase==='buy'?0:v3Phase==='sale'?r.horizon+1:v3N;
@@ -12,7 +12,8 @@ function v3Learn(){
  return `<section class="vExplorer">
  <div class="vTop"><div class="vStages" id="vStages"></div><div class="vTools">${btn('v3Choose','Choisir','help','link')}${btn('v3How','Démarches','receipt','link')}${btn('go:duel','Comparer','compare','link')}</div></div>
  <div class="vChrono"><div id="vControls"></div><div class="vTrack"><input type="range" min="0" max="${r.horizon+1}" step="1" value="${v3Step()}" id="v3Range" aria-label="Période de la simulation"></div><strong id="vCurrent"></strong>${speeds}</div>
- <div class="vSceneBody"><div class="vPane"><div id="vOnMap"></div><div id="vCanvas"></div><div class="vMapFoot">${btn('v3Motion','','pause','vCircle','Suspendre les mouvements')}</div></div>
+ <div class="vSceneBody"><div class="vPane"><div id="vOnMap"></div><div id="vCanvas"></div>
+ <div class="vMapFoot">${btn('v3Motion','','pause','vCircle','Suspendre les mouvements')}<button class="vScale" data-act="v3Scale" id="vScale"></button><div id="vWalkStart"></div></div></div>
  <section class="vAside"><div id="vAside"></div></section></div>
  <div id="vEventBar"></div>
  </section>
@@ -23,7 +24,7 @@ function v3Dispose(){
 }
 function v3Mount(){if($('vCanvas'))v3Paint()}
 function v3Controls(){
- $('vControls').innerHTML=btn('v3Back','','back','vCircle','Période précédente')+btn('v3Play',v3Play?'Pause':'Lecture',v3Play?'pause':'play','vPlay')+btn('v3Next','','next','vCircle','Période suivante');
+ $('vControls').innerHTML=btn('v3Back','','back','vCircle','Période précédente')+btn('v3Play',v3Play?'Pause':'Lecture',v3Play?'pause':'play','vPlay',v3Play?'Suspendre la lecture':'Parcourir les périodes jusqu’à la vente')+btn('v3Next','','next','vCircle','Période suivante');
  const motion=document.querySelector('[data-act="v3Motion"]');
  const txt=v3Paused?'Animer les trajets':'Suspendre les mouvements';motion.title=txt;motion.setAttribute('aria-label',txt);motion.innerHTML=ic(v3Paused?'play':'pause');
 }
@@ -54,16 +55,22 @@ function v3Paint(){
   m=Flux.model(p,d,v3Regime,v3Phase,v3N);if(m.blocked)throw Error(m.blocked);
  }catch(e){
   v3Dispose();$('vCanvas').innerHTML=`<div class="vInvalid">${notice(safe(e.message),'caution')}<p>Modifie la période ou choisis une autre stratégie.</p>${btn('go:project','Mes réglages','settings')}</div>`;
-  for(const id of ['vAside','vRead','vOnMap','vWarning','vMore'])$(id).innerHTML='';
+  for(const id of ['vAside','vRead','vOnMap','vWarning','vMore','vScale','vWalkStart'])$(id).innerHTML='';
   v3Controls();return
  }
+ m.plan=Circuits.plan(m,v3Monthly);
+ $('vScale').innerHTML='<i aria-hidden="true">€</i> 1 pièce ≈ '+eur(m.plan.unit,m.plan.unit<1?2:0)+ic('help');
+ $('vScale').title='Comment lire les flux et les montants ?';
  v3Data=m;const model={...m,speed:v3Speed,paused:v3Paused};
  if(!v3Scene){
   $('vCanvas').innerHTML='';
-  try{v3Scene=Ville.mount($('vCanvas'),model,v3Pick)}catch(e){console.warn('Scène',e);$('vCanvas').innerHTML='<p class="vInvalid">La scène est indisponible sur cet appareil. Les mouvements restent consultables dans la liste.</p>'}
+  try{v3Scene=Ville.mount($('vCanvas'),model,v3Pick,v3Progress)}catch(e){console.warn('Scène',e);$('vCanvas').innerHTML='<p class="vInvalid">La scène est indisponible sur cet appareil. Les mouvements restent consultables dans la liste.</p>'}
  }else v3Scene.update(model);
  v3Scene?.pause(v3Paused);
- $('vOnMap').innerHTML=`<b>${m.sci?'Propriétaire · SCI':'Propriétaire · foyer'}</b><span>${m.hasProfile?m.kids+' enfant'+(m.kids===1?'':'s')+' à charge · '+num(m.parts,Number.isInteger(m.parts)?0:1)+' parts':'TMI manuelle'} · ${tlPct(m.tmi)}</span>`;
+ const household=m.hasProfile?m.kids+' enfant'+(m.kids>1?'s':'')+' à charge · '+num(m.parts,Number.isInteger(m.parts)?0:1)+' part'+(m.parts>1?'s':'')+' · TMI':'TMI manuelle';
+ const period=v3Phase==='year'?tabs('v3Unit',{year:'Année',month:'Mois moyen'},v3Monthly?'month':'year'):'';
+ $('vOnMap').innerHTML=`<button data-act="v3Property">${ic('home')}${m.sci?'Bien de la SCI':'Bien du foyer'}</button>${period}<span>${household} ${tlPct(m.tmi)}</span>`;
+ $('vCanvas').parentElement.classList.toggle('hasPeriod',!!period);
  $('vWarning').innerHTML=(m.risk?notice(safe(m.risk),'caution'):'')+(p.preset&&p.preset.net==null&&p.house?.active?`<div class="vProvisional">Revenu imposable estimé à partir du RFR de ${eur(p.preset.rfr)}. ${btn('localFamily','Corriger','edit','link')}</div>`:'');
  $('vMore').innerHTML=`<section class="box vBottom"><h2>Et dans la pratique ?</h2><div class="vLinks"><button class="vLink" data-act="v3How"><span class="soft">${ic('receipt')}</span><span><b>Les démarches</b><small>Qui fait quoi, de l’achat à la vente ?</small></span>${ic('chev')}</button>${v3Card(v3Regime>=4?'sci':v3Regime>=2?'study':'tax','Calculs, paramètres et hypothèses','Détail de cette stratégie')+v3Card('duel','Expliquer l’écart de gain poste par poste')+v3Card('timeline','Prévoir une évolution de revenu ou du foyer','Modifier la frise')}</div></section>`;
  v3Details();v3Read()
@@ -75,23 +82,177 @@ function v3Read(){
  <div class="vNumbers">${m.metrics[v3Lens].map(t=>`<div><span>${safe(t.label)}</span><b>${cash(t.value)}</b><p>${safe(t.detail)}</p></div>`).join('')}</div>
  ${v3Book(m)}${m.events.map(t=>'<p class="vEvent">'+safe(t)+'</p>').join('')}</section>`
 }
+function v3Amount(n){
+ return n>0&&n<.005?'&lt; 0,01 €':cash(n)
+}
+function v3Share(n){
+ return n>0&&n<.0005?'&lt; 0,1 %':pct(100*n,n===1||n===0?0:1)
+}
+function v3SummaryText(m){
+ const {income,outgoing,delta}=m.plan;
+ const rent=income.rows.find(f=>f.actor==='tenant')?.amount||0;
+ let title='',note=m.note;
+ if(m.phase==='buy'){
+  title=cash(m.row.down)+' au départ';
+ }else if(m.phase==='sale'){
+  title=cash(Math.abs(m.net))+(m.net<0?' de perte':' de gain');
+  note='Le foyer récupère '+cash(m.metrics.wealth[1].value)+' au total. Il a versé '+cash(m.metrics.wealth[0].value)+' depuis l’achat.';
+ }else{
+  const owner=m.sci?'La SCI':'Le foyer';
+  if(m.effort>.005){
+   title=cash(m.effort/12)+' par mois';
+   const share=rent&&outgoing.total?'Les loyers représentent '+pct(100*rent/income.total,1)+' des '+(income.rows.some(f=>f.relief)?'ressources. ':'entrées. '):'';
+   note=share+(m.sci?'Le foyer avance ':'Le foyer ajoute ')+cash(m.effort)+' sur l’année.';
+  }else if(m.sci){
+   title=cash(m.row.cash)+' dans la SCI';
+   note='Le foyer récupère '+cash(m.row.div-m.row.divTax+m.row.repay)+' nets sur l’année.';
+  }else{
+   title=cash(m.metrics.cash[2].value/m.plan.divisor)+' mis de côté';
+   if(v3Monthly)note='Le montant correspond à la moyenne sur 12 mois, soit '+cash(m.metrics.cash[2].value)+' sur l’année.';
+  }
+  if(m.sci&&Math.abs(delta)>.005){
+   note+=' '+owner+(delta>0?' conserve ':' puise ')+cash(Math.abs(delta)*m.plan.divisor)+(delta>0?' de plus en trésorerie sur l’année.':' dans sa trésorerie sur l’année.');
+  }
+ }
+ return {title,note};
+}
+function v3Distribution(group,plan){
+ const {side,rows,total}=group;
+ if(!rows.length)return '';
+ const input=side==='in',other=side==='other';
+ const label=other?'Fiscalité du foyer':input?(rows.some(f=>f.relief)?'Ressources':'Entrées'):'Sorties';
+ const slices=rows.map(f=>`<i style="width:${100*f.share}%;background:${f.color}"></i>`).join('');
+ const owner=plan.hub==='sci'?' de la SCI':' du foyer';
+ return `<section class="vBreakdown" data-side="${side}">
+ <div class="vGroupHead"><h3>${label}${other?'':owner}</h3><b>${v3Amount(total)}</b></div>
+ <div class="vSplit" aria-hidden="true">${slices}</div>
+ ${rows.map(f=>`<button class="vFlow vRouteLine" data-act="v3Flow:${f.key}" style="--route:${f.color}">
+ <span>${f.relief?'Impôt évité':other?'Foyer → État':plan.labels[f.actor]}</span>
+ <small>${v3Share(f.share)}</small><strong>${v3Amount(f.amount)}</strong>${ic('chev')}</button>`).join('')}
+ </section>`
+}
+function v3Lesson(m,line){
+ const {labels,divisor}=m.plan;
+ const title=line.relief?'Économie fiscale':labels[line.from]+' → '+labels[line.to];
+ const side=line.side==='in'?'des entrées':'des sorties';
+ let note='';
+ if(line.relief){
+  note='Cette économie réduit l’impôt à payer. Le trait pointillé indique un impôt évité, sans versement de l’État.';
+ }else if(line.side==='other'){
+  note='Cette somme est payée par le foyer sur les sommes reçues de la SCI. Elle est comptée à part des sorties de la société.';
+ }else{
+  const group=line.side==='in'?m.plan.income:m.plan.outgoing;
+  const what=group.rows.some(f=>f.relief)?'des ressources':side;
+  note=v3Share(line.share)+' '+what+(m.sci?' de la SCI. ':' du foyer. ');
+  if(m.phase==='year'&&line.to==='bank'){
+   const principal=m.capitalPaid/divisor;
+   note+=principal?'Sur 100 € versés à la banque, '+cash(100*principal/line.amount)+' réduisent la dette. Le reste paie les intérêts, l’assurance et les frais éventuels.':'Les frais bancaires ne réduisent pas la dette.';
+  }else if(line.ids.length===1){
+   note+=(divisor===12?'Sur l’année, '+cash(line.amount*12)+'. ':'')+safe(m.flows[line.key].detail);
+  }else if(m.sci&&line.to==='home'){
+   note+='La restitution des avances est distincte du bénéfice versé aux associés.';
+  }else if(m.sci&&line.from==='home'){
+   note+='Le capital donne des parts. Les avances constituent une dette de la société envers les associés.';
+  }else{
+   note+=safe(m.actors[line.actor]);
+  }
+ }
+ return {title,note};
+}
+function v3Progress(step,batch){
+ const read=$('vDelivered');if(!read)return;
+ read.innerHTML=v3Amount(step.total);
+ $('vDelivery').style.width=100*step.total/batch.amount+'%';
+ $('vDeliveryLabel').textContent=step.done?'Versement terminé':'Montant transféré';
+}
+function v3Parts(m,line){
+ const remainder=line.amount%m.plan.unit;
+ const count=Math.floor(line.amount/m.plan.unit);
+ const parts=[];
+ if(count)parts.push(count+' × '+cash(m.plan.unit));
+ if(remainder>=.005||!count)parts.push(v3Amount(remainder));
+ const meter=line.relief||!v3Scene?'':`<div class="vMeter">
+  <div class="between"><b id="vDeliveryLabel">Montant transféré</b><strong id="vDelivered">0,00 €</strong></div>
+  <div class="vPartBar"><i id="vDelivery"></i></div>
+  <div class="between"><small>${parts.join(' + ')}</small>${btn('v3Replay','Rejouer','reset','link')}</div>
+ </div>`;
+ return `<section class="vParts" style="--route:${line.color}">
+ ${meter}
+ <h3>${line.ids.length>1?'Répartition du montant':'Opération'}</h3>
+ ${line.ids.map(i=>{
+   const f=m.flows[i],amount=f.amount/m.plan.divisor;
+   return `<details class="vFlow focus">
+    <summary><b>${safe(f.label)}</b><strong>${v3Amount(amount)}</strong>${ic('chev')}
+    ${line.ids.length>1?`<span class="vPartBar"><i style="width:${100*amount/line.amount}%"></i></span><small>${v3Share(amount/line.amount)}</small>`:''}</summary>
+    <p>${m.plan.divisor===12?'Sur l’année, '+cash(f.amount)+'. ':''}${safe(f.detail)}</p>
+   </details>`;
+ }).join('')}</section>`
+}
 function v3Details(){
  const m=v3Data;if(!m)return;
- const f=typeof v3Focus==='number'?m.flows[v3Focus]:null,actor=typeof v3Focus==='string'?v3Focus:'';
- const list=m.flows.map((t,i)=>{
-  if(actor&&![t.from,t.to].includes(actor))return '';
-  return `<button data-act="v3Flow:${i}" class="vFlow ${f===t?'focus':''}" aria-pressed="${f===t}"><span><b>${safe(t.label)}</b><small>${v3Actor[t.from]} → ${v3Actor[t.to]}</small></span><strong>${cash(t.amount)}</strong></button>`
- }).join('');
- const title=f?f.label:actor?v3Actor[actor]:m.events.length?'Ce qui change':v3Phase==='year'?'Le bilan de l’année':v3Phase==='buy'?'Le financement':'Le gain du foyer';
- const tip=actor?m.actors[actor]:f?f.detail:m.events[0]||m.note;
- const heading=f?v3Actor[f.from]+' → '+v3Actor[f.to]:actor?'Acteur sélectionné':v3Names[v3Regime];
- $('vAside').innerHTML=`<div class="vExplain"><div class="between"><small>${safe(heading)}</small>${v3Focus!==null?btn('v3Clear','Tout voir','','link'):''}</div><h2>${safe(title)}${f?' · '+cash(f.amount):''}</h2><p>${safe(tip||m.note)}</p>${m.events.length&&!f&&!actor?'<p>'+safe(m.note)+'</p>':''}</div>
- <div class="vFlows">${list||'<p class="sub">Aucun mouvement sur cette période.</p>'}</div>`;
- v3Scene?.highlight(f?v3Focus:actor||-1);
- const selected=$('vAside').querySelector('.focus'),scroller=$('vAside').querySelector('.vFlows');if(selected)scroller.scrollTop=Math.max(0,selected.offsetTop-scroller.offsetTop-54);
+ const {plan}=m,{labels,routes,income,outgoing,other}=plan;
+ const actor=typeof v3Focus==='string'?v3Focus:null;
+ const related=actor?routes.filter(f=>f.from===actor||f.to===actor):[];
+ const index=related.length===1?routes.indexOf(related[0]):routes.findIndex(f=>f.ids.includes(v3Focus)),line=routes[index];
+ const summary=v3SummaryText(m);
+ let heading=v3Phase==='year'?(m.effort>.005?'Effort moyen du foyer':m.sci?'Trésorerie en fin d’année':v3Monthly?'Mois moyen':'Bilan de l’année'):v3Phase==='buy'?'Apport du foyer':'Bilan après revente';
+ let title=summary.title,tip=safe(summary.note),content='';
+ if(line){
+  const lesson=v3Lesson(m,line);
+  heading=lesson.title+(plan.divisor===12?' · Mois moyen':'');title=v3Amount(line.amount);tip=lesson.note;
+  if(actor&&line.ids.length>1&&!tip.includes(safe(m.actors[actor])))tip+=' '+safe(m.actors[actor]);
+  content=v3Parts(m,line);
+ }else if(actor){
+  heading='Rôle dans le projet';title=labels[actor];tip=safe(m.actors[actor]);
+  const list=related;
+  content=list.map(f=>`<button class="vFlow vActorLine" data-act="v3Flow:${f.key}" style="--route:${f.color}">
+    <span><b>${labels[f.from]} → ${labels[f.to]}</b><small>${f.ids.length>1?f.ids.length+' opérations':safe(m.flows[f.key].label)}</small></span><strong>${v3Amount(f.amount)}</strong>${ic('chev')}</button>`).join('');
+  if(!list.length)content='<p class="sub">Aucun versement associé sur cette période.</p>';
+ }else{
+  content=[income,outgoing,other].map(g=>v3Distribution(g,plan)).join('');
+  if(!routes.length)content='<p class="sub">Aucun mouvement sur cette période.</p>';
+  if(v3Phase==='sale'){
+   const [paid,recovered]=m.metrics.wealth;
+   if(m.sci&&Math.abs(plan.delta)>.005){
+    content+='<p class="vNews">La SCI dispose de '+cash(m.row.cash)+' en trésorerie avant la vente. Après la sortie, elle conserve '+cash(m.row.residual)+'.</p>';
+   }
+   content+=`<div class="vExit"><h3>Du prix de vente au gain</h3>${lineForSale('Net à la sortie',m.metrics.cash[2].value)}${m.row.received?lineForSale('Déjà reçu',m.row.received):''}${lineForSale('Total récupéré',recovered.value)}${lineForSale('Sommes versées',-paid.value)}${lineForSale('Gain du foyer',m.net)}</div>`;
+  }
+ }
+ function lineForSale(text,n){return `<div><span>${text}</span><b>${cash(n)}</b></div>`}
+ const active=line||actor;
+ const event=!active&&m.events.length?'<p class="vNews">'+safe(m.events[0])+'</p>':'';
+ const steps=line?`<div class="vWalk">${index>0?btn('v3Walk:'+(index-1),'Précédent','back','link'):btn('v3Clear','Bilan','back','link')}<b>${index+1} / ${routes.length}</b>${index+1===routes.length?btn('v3Clear','Bilan','next','link'):btn('v3Walk:'+(index+1),'Suivant','next','link')}</div>`:'';
+ $('vAside').innerHTML=`<div class="vExplain" aria-live="polite">
+ <div class="between"><small>${heading}</small>${active?btn('v3Clear','Tout voir','close','link'):''}</div>
+ <h2>${title}</h2><p>${tip}</p>${event}</div>
+ ${steps}<div class="vFlows">${content}</div>`;
+ $('vWalkStart').innerHTML=routes.length?btn(line?'v3Clear':'v3Walk:0',line?'Bilan':'Pas à pas',line?'grid':'next','vLesson'):'';
+ v3Scene?.highlight(line?line.key:related.length?actor:-1,!!line);
+}
+function v3Scale(){
+ const {plan}=v3Data;
+ const allowance=plan.income.rows.some(f=>f.relief);
+ show('Comment lire les flux ?',`<div class="vManual">
+ <h3>La largeur donne le montant</h3>
+ <p>Les flèches vont du payeur vers le destinataire. La couleur relie le trajet à la ligne du bilan. Le trait reste visible pour les petites sommes. Les barres de répartition donnent les proportions exactes.</p>
+ <h3>Une pièce représente environ ${eur(plan.unit,plan.unit<1?2:0)}</h3>
+ <p>À vitesse normale, le nombre moyen de pièces émises en ${plan.period} secondes représente le montant de la période. Deux fois plus d’argent donne deux fois plus de passages. Un petit montant peut demander plusieurs cycles.</p>
+ <p>Les pièces circulent en boucle. L’échelle s’adapte à la période affichée. Les mouvements illustrent des totaux simulés, sans calendrier de prélèvements.</p>
+ ${v3Phase==='year'?'<p>Mois moyen divise chaque flux annuel par 12, même pour les dépenses ponctuelles. Les montants sur les îlots sont arrondis. Le tableau sous la carte conserve les chiffres annuels et les soldes de fin d’année.</p>':''}
+ <p>En mode Pas à pas, le trajet sélectionné est joué une fois. Le compteur progresse à chaque arrivée. La dernière pièce, plus petite, peut représenter le solde.</p>
+ ${allowance?'<p>Les pointillés montrent une économie fiscale. Aucun paiement ne vient de l’État.</p>':''}
+ <h3>Ce que mesurent les pourcentages</h3>
+ <p>Les entrées et les sorties ont chacune leur propre total. ${plan.hub==='sci'?'Les impôts personnels payés après un versement de la société sont isolés du budget de la SCI. ':''}Choisis une ligne pour voir les montants au centime et le détail des opérations.</p>
+ </div>`);
 }
 function v3Pick(id){
- v3Stop();v3Focus=v3Focus===id?null:id;v3Details()
+ v3Stop();v3Focus=v3Focus===id?null:id;v3Details();v3Reveal()
+}
+function v3Reveal(){
+ if(!matchMedia('(max-width:1090px)').matches||v3Focus===null)return;
+ const top=$('vAside').getBoundingClientRect().top,space=Math.min(325,innerHeight*.42);
+ if(top>innerHeight-space)window.scrollBy({top:top-innerHeight+space,behavior:v3Paused?'instant':'smooth'});
 }
 function v3Stop(){
  clearTimeout(v3Timer);v3Play=false;if($('vControls'))v3Controls()
@@ -106,14 +267,27 @@ function v3Schedule(){
  v3Timer=setTimeout(()=>{
   if(!v3Play||!v3Data)return;
   if($('dialog').open||document.hidden){v3Stop();return}
-  if(v3Phase!=='year'&&v3Data.flows.length&&(v3Focus==null||v3Focus+1<v3Data.flows.length)){
-   v3Focus=v3Focus==null?0:v3Focus+1;v3Details()
+  const routes=v3Data.plan.routes,index=routes.findIndex(f=>f.ids.includes(v3Focus));
+  if(v3Phase!=='year'&&routes[index+1]){
+   v3Focus=routes[index+1].key;v3Details()
   }else if(v3Phase==='sale'){v3Focus=null;v3Details();v3Stop();return}
   else v3Seek(v3Step()+1,true);
   v3Schedule()
- },(v3Phase==='year'&&v3Data.events.length?6600:3400)/v3Speed)
+ },(v3Phase!=='year'&&v3Focus!==null?8500:v3Phase==='year'&&v3Data.events.length?6600:3400)/v3Speed)
 }
 function v3Act(k,v){
+ if(k==='v3Unit'&&v3Data){
+  if(v3Monthly===(v==='month'))return;
+  v3Stop();v3Monthly=v==='month';return v3Paint()
+ }
+ if(k==='v3Replay'&&v3Data){
+  v3Paused=false;v3Scene?.pause(false);v3Stop();return v3Details()
+ }
+ if(k==='v3Walk'&&v3Data){
+  v3Stop();v3Focus=v3Data.plan.routes[+v]?.key??null;v3Details();v3Reveal();return
+ }
+ if(k==='v3Property'&&v3Data)return v3Pick('property');
+ if(k==='v3Scale'&&v3Data){v3Stop();return v3Scale()}
  if(k==='v3Choose'){v3Stop();return v3Choose()}
  if(k==='v3Strategy'){$('dialog').close();return v3Change({id:'v3Selector',value:v})}
  if(k==='v3Resume'){v3N=year;v3Phase='year';return go('learn')}
@@ -122,10 +296,10 @@ function v3Act(k,v){
  if(k==='v3Play'){
   if(!v3Data)return;
   if(v3Play){v3Paused=true;v3Scene?.pause(true);return v3Stop()}
-  if(v3Phase==='sale'&&v3Focus===v3Data.flows.length-1)v3Seek(0);
+  if(v3Phase==='sale'&&v3Focus===v3Data.plan.routes.at(-1)?.key)v3Seek(0);
   v3Play=true;v3Paused=false;v3Scene?.pause(false);
   if(v3Phase==='year'){v3Focus=null;v3Details()}
-  else if(typeof v3Focus!=='number'){v3Focus=0;v3Details()}
+  else if(typeof v3Focus!=='number'){v3Focus=v3Data.plan.routes[0]?.key??null;v3Details()}
   v3Controls();v3Schedule();return
  }
  if(k==='v3Phase')return v3Seek(v==='buy'?0:v==='sale'?r.horizon+1:v3Phase==='sale'?1:v3N);

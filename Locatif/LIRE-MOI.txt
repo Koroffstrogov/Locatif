@@ -3,19 +3,31 @@ Location longue durée · 28 décembre 2026
 
 PRISE EN MAIN DE LA V3.0
 
-Ouvrir Locatif-V3.0.html dans un navigateur moderne. L’animation de la ville
-utilise la bibliothèque Three.js r158 intégrée au fichier et une projection
-locale de secours. La simulation et ses animations fonctionnent hors ligne.
+Ouvrir Locatif-V3.0.html dans un navigateur moderne. Les maquettes et les pièces
+utilisent Three.js r158, intégré au fichier. Sans WebGL, une projection locale
+des mêmes décors prend le relais. La simulation et ses animations fonctionnent hors ligne.
 Les liens des sources officielles nécessitent Internet.
 
-Comprendre ouvre la première année de mise en location. Choisir présente
-les six montages. Sélectionner Achat pour repartir au début. Lecture parcourt
-les flux de départ, chaque exercice puis les versements de sortie. Le bouton
-de pause sur la maquette fige les mouvements. La frise affiche aussi les
-changements de situation familiale. Cliquer sur les acteurs ou les montants
-pour les explications. Quand plusieurs flux suivent un même trajet, la courbe
-les rassemble et les clics successifs font défiler le détail. Les mouvements
-sont des montants annuels modélisés, pas des dates réelles de prélèvement.
+Comprendre s’ouvre sur la première année de location. Au centre, le propriétaire
+est le foyer ou la SCI. Choisir présente les six montages. Achat ramène au
+financement initial. Lecture parcourt le projet jusqu’à la vente. La frise marque
+les changements de situation familiale. La pause de la carte fige les mouvements.
+
+Suivre les flèches du payeur vers le destinataire. Une bande plus large et des
+pièces plus fréquentes indiquent un montant plus élevé. La légende précise la
+valeur d’une pièce, ajustée à la période. Les pointillés désignent un impôt évité.
+Les barres ventilent séparément les entrées et les sorties. La fiscalité du foyer
+sur les distributions figure à part du compte de la SCI. Les montants sur la
+carte sont arrondis. Le panneau donne le détail au centime.
+
+Cliquer sur un acteur, une flèche ou une ligne du bilan. Pas à pas suit un trajet
+à la fois. Le compteur progresse à chaque arrivée, y compris pour le reliquat.
+Ouvrir le détail d’une opération pour comprendre son calcul. Ainsi le versement
+à la banque se décompose entre capital remboursé, intérêts, assurance et frais.
+
+Pendant la location, Mois moyen divise les flux annuels par douze, même pour les
+dépenses ponctuelles. Les échéances réelles peuvent être différentes. Le tableau
+sous la carte conserve les chiffres annuels et les soldes de fin d’exercice.
 
 Comparer rapproche deux gains après revente. Un poste positif favorise B,
 un poste négatif favorise A. Cliquer sur une ligne pour le détail ou explorer
@@ -293,8 +305,9 @@ engine.js, resale.js, investment.js et deal.js portent les calculs. Le mode
 sans rules reproduit l’ancien moteur pour les contrôles historiques.
 policy.js et policy.css portent les réglages et la comparaison.
 Tests autonomes avec Node, depuis le dossier contenant le HTML
-node --test test-bridge.cjs test-flux.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
+node --test test-bridge.cjs test-flux.cjs test-circuits.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
 Test facultatif avec Playwright, Chromium et Node
 node test-v3-ui.cjs
+node test-ville.cjs
 Placer le fichier Locatif-V2.2.html à côté de cette version pour inclure
 la vérification de migration JSON. LOCATIF_BROWSER désigne le navigateur.

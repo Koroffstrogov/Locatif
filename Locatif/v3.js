@@ -3,7 +3,7 @@ let v3Regime=0,v3Other=4;
 const v3Names=['Nu au réel','Micro-foncier','LMNP au réel','Micro-BIC','SCI · Capitalisation','SCI · Distribution'];
 const v3Routes=['En direct · nu · charges réelles','En direct · nu · forfait','En direct · meublé · charges réelles','En direct · meublé · forfait','Société · nu · IS · conserver','Société · nu · IS · distribuer'];
 function v3Session(item){
- v3Regime=item.strategy??(item.p.regime==='micro'?1:0);v3Other=v3Regime>=4?0:4;v3Phase='year';v3N=1;v3Lens='cash';v3Focus=null;v3CompareReset()
+ v3Regime=item.strategy??(item.p.regime==='micro'?1:0);v3Other=v3Regime>=4?0:4;v3Phase='year';v3N=1;v3Lens='cash';v3Monthly=false;v3Focus=null;v3CompareReset()
 }
 function v3Remember(){d.strategy=v3Regime;save()}
 function v3Parent(k){
@@ -30,7 +30,7 @@ function v3Change(el){
  }else if(el.id==='v3Hold'){
   v3N=Math.min(v3N,+el.value);if(v3Phase==='sale')v3N=+el.value;
   changeHorizon(+el.value)
- }else{v3Speed=+el.value;v3Paint();if(v3Play)v3Schedule()}
+ }else{v3Speed=+el.value;v3Scene?.speed(v3Speed);if(v3Play)v3Schedule()}
 }
 function v3Card(k,note,t=pages[k][0]){
  return `<button class="vLink" data-act="go:${k}"><span class="soft">${ic(pages[k][1])}</span><span><b>${t}</b><small>${note}</small></span>${ic('chev')}</button>`
@@ -62,7 +62,8 @@ function v3Optim(){
 function v3Guide(){
  show('Découvrir Locatif',`<div class="vManual"><p>Commence dans <b>Mon projet</b> pour changer le prix, le loyer ou la durée. Tu peux conserver plusieurs études dans <b>Mes projets</b>.</p>
  <h3>1 · Qui achète et qui encaisse ?</h3><p>En direct, le foyer est propriétaire. Dans la SCI à l’IS, la société possède le bien et reçoit les loyers. Les deux stratégies SCI changent ce qu’elle fait des excédents.</p>
- <h3>2 · Suivre les mouvements</h3><p>Dans Comprendre, sélectionne un acteur, un flux ou une année. Utilise Lecture pour parcourir les mouvements de chaque période. Les boutons Achat, Location et Revente changent de phase.</p>
+ <h3>2 · Suivre les mouvements</h3><p>Dans Comprendre, les rubans les plus larges indiquent les montants les plus élevés. Choisis Année ou Mois moyen pour la location. Les barres répartissent les entrées et les sorties du propriétaire.</p>
+ <p>Choisis une flèche ou Pas à pas pour suivre un montant jusqu’à son destinataire. Une ligne du détail explique chaque opération. Clique sur la légende de la pièce pour connaître l’échelle. Lecture parcourt les périodes jusqu’à la vente.</p>
  <h3>3 · Expliquer la différence</h3><p>Dans Comparer, le graphique indique ce que chaque poste ajoute ou retranche au gain de la seconde stratégie. Les essais servent à tester les hypothèses.</p>
  <p>Les montants sont des projections en euros courants à règles constantes. Les exports PDF et échéanciers historiques portent sur le nu en direct. Les fichiers CSV du comparateur et de la SCI reprennent les autres stratégies.</p>
  <div class="vList">${v3Card('info','Hypothèses fiscales et limites du modèle')+v3Card('project','Modifier les données de départ')}</div></div>`)
