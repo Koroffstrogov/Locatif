@@ -19,6 +19,18 @@ ventilation au centime. Les sommes ajoutées par le foyer sont séparées des lo
 En SCI, les transferts internes sont exclus du solde consolidé. Le bilan final
 compare tous les versements du foyer à ce qu’il récupère, revente comprise.
 
+Revente en fin de crédit compare l’immobilier après la dernière échéance au
+placement. Régler le taux net annuel sur l’accueil. Les deux options reçoivent
+le même montant de départ et les mêmes compléments aux mêmes dates. La colonne
+Récupéré donne le capital final et Gain net déduit la totalité des versements.
+Calcul présente les frais, le solde de la dette, la fiscalité et le taux net
+auquel les deux résultats s’égalisent.
+
+Si la date de vente choisie diffère du terme, les deux bilans partagent la
+même échelle. Cliquer sur un prix de vente pour le fixer à cette date. Vider
+le champ rétablit l’estimation automatique. La durée du prêt peut atteindre
+50 ans. Le choix de la date de vente de l’étude reste limité à 30 ans.
+
 Prix à négocier recherche le prix net vendeur maximal compatible avec l’objectif
 mensuel choisi. Je peux ajouter limite les versements des mois déficitaires.
 Je veux dégager recherche un excédent net sur la période. La moyenne sur le prêt

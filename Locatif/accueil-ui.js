@@ -180,16 +180,121 @@ function homeTable(){
  </div>`);
 }
 function homeBalance(a){
- const {last,invested,recovered,gain,sci}=a;
  return `<section class="hmCard hmBalance">
-  <div class="hmHead"><h2>Bilan après revente</h2>${btn('homeSale','Détail','chev','link')}</div>
-  <div class="hmNumbers">
-   <div class="hmNumber"><span>Total versé</span><strong title="${cash(invested)}">${eur(invested)}</strong></div>
-   <div class="hmNumber"><span>${recovered<0?'Reste dû':'Récupéré'}</span><strong title="${cash(recovered)}">${eur(abs(recovered))}</strong></div>
-   <div class="hmNumber"><span>${gain>=0?'Gain net':'Perte nette'}</span><strong class="${gain<0?'hmMinus':'hmPlus'}" title="${signed(gain)}">${gain>=.5?'+':''}${eur(gain)}</strong></div>
+  <div class="hmHead"><h2>${a.proj.principal>0?'Revente en fin de crédit':'Revente et placement'}</h2>
+   <label class="hmRate">Placement <input type="text" inputmode="decimal" autocomplete="off" aria-label="Taux annuel net du placement" aria-describedby="homeRateError" id="homeRate" value="${invNumber(d.investRate)}"> % net/an</label>
   </div>
-  <p class="hmFootnote">Tu verses ${eur(last.down)} au départ et ${eur(last.paid)} pendant la location.${sci&&last.residual>.005?' Il reste '+eur(last.residual)+' dans la SCI.':''}</p>
+  <div id="homeRateError" role="status"></div>
+  <div id="homeReturns" aria-live="polite">${homeReturns(a)}</div>
  </section>`;
+}
+function homeReturns(a){
+ const {end,selected}=Accueil.compare(a,d.investRate);
+ const same=end===selected;
+ // Les deux dates partagent la même échelle de capital récupéré.
+ const max=Math.max(1,...[end,selected].filter(b=>!b.blocked).flatMap(b=>[b.propertyCapital,b.fundCapital]));
+ const detail=(b,atEnd)=>btn('homeCompare:'+b.n,'Calcul','receipt','link','Détail de la comparaison à '+yearsLabel(b.n))+
+  (atEnd&&!same?Resale.validYear(b.n)?btn('homeTerm','Simuler sur '+yearsLabel(b.n),'calendar','link'):'':btn('homeSale','Animation','cube','link','Comprendre la revente à '+yearsLabel(b.n)));
+ function sale(b,atEnd){
+  const period=yearsLabel(b.n)+' · '+b.date;
+  if(b.blocked)return '<p class="hmFootnote">'+period+' · '+safe(b.blocked)+'. Comparaison indisponible à cette date.</p>';
+  const {row,propertyCapital,propertyGain,fundCapital,fundGain,delta,tri}=b;
+  function result(label,capital,gain,cls){
+   const width=100*Math.max(0,capital)/max;
+   return `<span class="hmAsset ${cls}" style="--hm-share:${width}%">${label}</span>
+    <div class="hmTrack ${cls}" aria-hidden="true" title="Capital récupéré · ${cash(capital)}"><i style="width:${width}%"></i></div>
+    <strong title="${cash(capital)}">${eur(capital)}</strong>
+    <strong class="${gain<-.005?'hmMinus':'hmPlus'}" title="${signed(gain)}">${signedSale(gain)}</strong>`;
+  }
+  const advantage=abs(delta)<.005?'Les deux options sont à égalité.':
+   (delta>0?'Immobilier':'Placement')+' · '+eur(abs(delta),abs(delta)<1?2:0)+' de plus';
+  const caveat=b.incomplete?'La SCI reste ouverte. Le bilan du foyer exclut le capital conservé dans la société.':
+   b.taxMissing?'Impôt à la revente non renseigné.':row.risk?'Statut LMNP à vérifier.':'';
+  const message=caveat||advantage;
+  return `<div class="hmExit ${atEnd?'hmTerm':'hmSelected'}">
+   ${atEnd?'':'<h3>Revente à la date choisie</h3>'}
+   <div class="hmExitInfo"><b>${period}</b>
+    ${btn('homeResale:'+b.n,(b.manual?'Prix fixé à ':'Vente à ')+eur(row.price),'edit','link','Modifier le prix de revente en '+b.date)}
+    <span>${eur(b.contributed)} versés au total</span>
+   </div>
+   <div class="hmDuel">
+    <small></small><span></span><small>Récupéré</small><small>Gain net</small>
+    ${result('Immobilier',propertyCapital,propertyGain,'hmRealEstate')}
+    ${result('Placement',fundCapital,fundGain,'hmFund')}
+   </div>
+   <div class="hmDecision"><b>${message}</b>
+    ${!caveat&&Number.isFinite(tri)?'<span>Équilibre ≈ '+pct(tri)+' net/an</span>':''}
+    <div>${detail(b,atEnd)}</div>
+   </div>
+  </div>`;
+ }
+ return sale(end,true)+(same?'':sale(selected,false));
+}
+function homeResale(n){
+ const {p,s}=homeData,year=(p.plan?.start||2026)+n-1;
+ const auto=Resale.market(p)*(1+s.growth/100)**n;
+ const price=s.prices[n];
+ show('Prix de revente en '+year,`<form id="homeResaleForm" class="stack">
+  <p>Avec une évolution de ${invRate(s.growth)} par an, la simulation estime le prix à ${cash(auto)} au bout de ${yearsLabel(n)}.</p>
+  <label class="hmField">Prix de vente avant frais et impôts
+   <span><input id="homeResaleValue" inputmode="decimal" type="number" step="any" min="0" max="${Resale.bounds.prices[1]}" placeholder="${num(auto,2)}" value="${price??''}"><small>€</small></span>
+  </label>
+  <p class="note">Le montant saisi s’applique uniquement à cette date. Laisse le champ vide pour reprendre l’estimation automatique.</p>
+  <div class="actions">${btn('close','Annuler')}<button class="btn primary" type="submit">Appliquer</button></div>
+ </form>`);
+ $('homeResaleForm').onsubmit=e=>{
+  e.preventDefault();
+  const input=$('homeResaleValue');
+  if(input.value==='')delete d.sale.prices[n];
+  else d.sale.prices[n]=input.valueAsNumber;
+  $('dialog').close();
+  homeUpdate(true);
+  save();
+  document.querySelector('[data-act="homeResale:'+n+'"]')?.focus({preventScroll:true});
+ };
+ $('homeResaleValue').focus();
+}
+function homeEditRate(input){
+ const rate=Investment.parseRate(input.value);
+ const invalid=rate===null;
+ $('homeRateError').textContent=invalid?'Entre −99 et 100 %. Les résultats restent calculés à '+invRate(d.investRate)+'.':'';
+ input.setAttribute('aria-invalid',String(invalid));
+ if(invalid||rate===d.investRate)return;
+ d.investRate=rate;
+ $('homeReturns').innerHTML=homeReturns(homeData);
+ save();
+}
+function homeCompare(n){
+ const a=homeData,{end,selected}=Accueil.compare(a,d.investRate);
+ const b=n===end.n?end:selected;
+ if(b.blocked)return;
+ const {row,propertyCapital,propertyGain,fundCapital,fundGain,contributed,delta,tri}=b;
+ function entry(label,value,total=false){
+  return `<div class="${total?'hmSum':''}"><span>${label}</span><b>${cash(value)}</b></div>`;
+ }
+ const item=(label,value)=>abs(value)>.004?entry(label,value):'';
+ const fees=entry('Prix de vente'+(b.manual?' saisi':''),row.price)+entry('Capital restant dû',-row.balance)+
+  item('Frais de vente et indemnités',-row.fees)+item('Garantie restituée',row.refund);
+ const sold=a.sci?item('Variation d’impôt sur les sociétés',-row.exitIS)+item('Trésorerie et réserve de la SCI',row.cash+row.reserve)+
+  item('Clôture et droits de partage',-row.closing-row.rights)+item('Fiscalité des associés à la sortie',-row.exitTax)+
+  item('Capital conservé dans la SCI',-row.residual)+item('Déjà reçu par le foyer',row.received):
+  item('Impôts à la vente',-row.exit)+item('Réserve et excédents accumulés',row.reserve+row.liquid);
+ const note=b.incomplete?'La SCI reste ouverte. Le solde conservé par la société est exclu des sommes récupérées.':
+  b.taxMissing?'Renseigne l’impôt à la revente pour comparer les gains après fiscalité.':
+  row.risk?'Le statut LMNP doit être vérifié avant de comparer les gains.':
+  (abs(delta)<.005?'Les deux options sont à égalité.':(delta>0?'L’immobilier':'Le placement')+' rapporte '+cash(abs(delta))+' de plus.')+
+  (Number.isFinite(tri)?' Le placement rejoint l’immobilier à environ '+pct(tri,4)+' net par an.':'');
+ show('Revente en '+b.date+' · '+yearsLabel(n),`<div class="hmReceipt">
+  <h3>Les mêmes versements dans les deux cas</h3>
+  <p>Le placement reçoit le montant initial puis chaque complément à la fin du mois où tu le verses. Les excédents du bien restent du côté immobilier.</p>
+  ${entry('Versement initial',row.down)}${entry('Compléments pendant la location',row.paid)}${entry('Total versé',contributed,true)}
+  <h3>Immobilier · ${v3Names[v3Regime]}</h3>
+  ${fees+sold}${entry('Total récupéré par le foyer',propertyCapital,true)}${entry('Gain après déduction des versements',propertyGain)}
+  <h3>Placement à ${invRate(d.investRate)} net par an</h3>
+  ${entry('Total versé',contributed)}${entry('Gain du placement',fundGain)}${entry('Capital final',fundCapital,true)}
+  <p>${note} Les écarts sont calculés avant arrondi.</p>
+  ${n===a.s.selected?btn('homeSale','Suivre la revente','cube','link'):Resale.validYear(n)?btn('homeTerm','Simuler sur '+yearsLabel(n),'calendar','link'):''}
+ </div>`);
 }
 function homeConfig(a){
  const {p,proj,last,x,meuble,sci,s}=a;
@@ -217,6 +322,7 @@ function homeConfig(a){
 function homeUpdate(first=false){
  homeCancel();
  const panel=$('homeResults');
+ document.querySelector('.hmLeft .hmConfig')?.remove();
  if(first){
   $('homeLimit').oninput=e=>homeGoalChange(e.target);
   $('homeLimit').onblur=e=>{
@@ -239,10 +345,15 @@ function homeUpdate(first=false){
   homeData=a;
   homeYear=Math.min(homeYear,a.years.length);
   const warnings=[];
-  if(a.last.risk)warnings.push('Statut LMNP à vérifier au vu des recettes meublées.');
   if(a.sci&&a.last.shortfall>.005)warnings.push('La vente laisse un manque de '+eur(a.last.shortfall)+' dans la SCI.');
-  if(!a.sci&&!a.meuble&&!a.p.rules.autoTax&&a.s.taxes[a.s.selected]==null)warnings.push('Impôt à la revente non renseigné.');
   panel.innerHTML=homeFlows(a)+homeBalance(a)+homeConfig(a)+warnings.map(w=>notice(w,'caution')).join('');
+  if(panel.querySelector('.hmSelected'))document.querySelector('.hmLeft').append(panel.querySelector('.hmConfig'));
+  $('homeRate').oninput=e=>homeEditRate(e.target);
+  $('homeRate').onblur=e=>{
+   e.target.value=invNumber(d.investRate);
+   e.target.removeAttribute('aria-invalid');
+   $('homeRateError').textContent='';
+  };
   homeSchedule(first);
  }catch(e){
   homeData=null;
@@ -265,6 +376,12 @@ function homeAction(k,v){
   return;
  }
  if(k==='homeTable')return homeTable();
+ if(k==='homeResale')return homeResale(+v);
+ if(k==='homeCompare')return homeCompare(+v);
+ if(k==='homeTerm'){
+  if($('dialog').open)$('dialog').close();
+  return changeHorizon(homeData.proj.term);
+ }
  if(k==='homeLearn'||k==='homeSale'){
   v3N=k==='homeSale'?homeData.years.length:homeYear;
   v3Phase=k==='homeSale'?'sale':'year';

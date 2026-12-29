@@ -18,7 +18,10 @@
   for(const k of ['prices','taxes']){
    if(s[k]==null)continue;
    if(typeof s[k]!=='object'||Array.isArray(s[k]))throw Error('Détail de revente invalide.');
-   for(let y=1;y<=30;y++)if(s[k][y]!=null)valid[k][y]=check(k,s[k][y]);
+   // Le sélecteur reste limité à 30 ans. Un crédit plus long peut aussi
+   // avoir un prix de revente saisi à sa dernière échéance sur l’accueil.
+   const last=k==='prices'?50:30;
+   for(let y=1;y<=last;y++)if(s[k][y]!=null)valid[k][y]=check(k,s[k][y]);
   }
   if(validYear(s.selected))valid.selected=s.selected;
   return valid;

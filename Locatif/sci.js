@@ -62,10 +62,10 @@ function personal(gross,y,p,x,r){
  }
  return gross*x.social/100+ir;
 }
-function compare(params,input,settings){
+function compare(params,input,settings,through=0){
  const x=clean(input),s=Resale.clean(settings);
  const p=Engine.sync({...Engine.base,...params,regime:'reel',rules:Engine.rules(params.rules)});
- const r=Engine.run(p,Math.max(25,s.selected));
+ const r=Engine.run(p,Math.max(25,s.selected,through));
  if(r.errors.length)throw Error(r.errors[0]);
  const basis=p.price+p.agency+p.notary,down=r.down+x.setup;
  const capital=Math.min(down,x.capital);

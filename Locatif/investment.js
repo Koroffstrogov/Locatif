@@ -9,6 +9,10 @@
   return rate;
  }
  const monthlyRate=rate=>Math.expm1(Math.log1p(rate/100)/12);
+ function parseRate(text){
+  const val=text.trim().replace(',','.').replace('−','-').replace(/\s*%$/,'');
+  return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)&&valid(+val)?+val:null;
+ }
  // Les versements sont tous positifs ou nuls. La valeur finale est donc
  // strictement croissante si une somme fructifie au moins un mois.
  function equivalent(down,months,target){
@@ -30,6 +34,25 @@
   }
   const rate=100*Math.expm1(12*Math.log((low+high)/2));
   return Number.isFinite(rate)?rate:null;
+ }
+ // Même calendrier pour l’accueil et la comparaison des six stratégies.
+ // Les excédents restent dans le bilan immobilier. Le placement reçoit
+ // exactement le versement initial et chaque complément à la fin du mois.
+ function compareScenario(set,n,rate=defaultRate){
+  const row=set.annual[n-1],months=[],i=monthlyRate(cleanRate(rate));
+  let balance=row.down;
+  for(let y=0;y<n;y++){
+   for(const deposit of set.annual[y].deposits){
+    balance=balance*(1+i)+deposit;
+    months.push({deposit});
+   }
+  }
+  const contributed=row.down+row.paid,propertyGain=row.gain;
+  const propertyCapital=contributed+propertyGain;
+  const fundCapital=rate===0?contributed:balance;
+  const fundGain=fundCapital-contributed;
+  return {contributed,propertyCapital,propertyGain,fundCapital,fundGain,delta:propertyGain-fundGain,
+   tri:equivalent(row.down,months,propertyCapital)};
  }
  function project(p,r,sale,rate=defaultRate){
   if(!r||r.errors.length||!sale)return null;
@@ -62,5 +85,5 @@
   }
   return {rate,monthlyRate:monthly,selected:sale.selected,rows,months};
  }
- globalThis.Investment=Object.freeze({project,equivalent,cleanRate,defaultRate,min,max,valid,monthlyRate});
+ globalThis.Investment=Object.freeze({project,compareScenario,equivalent,cleanRate,parseRate,defaultRate,min,max,valid,monthlyRate});
 })();

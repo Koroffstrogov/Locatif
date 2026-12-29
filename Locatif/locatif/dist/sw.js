@@ -1,4 +1,4 @@
-const CACHE='locatif-v1-225b62daa07ed3';
+const CACHE='locatif-v1-7ec2434147a771';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('locatif-v1-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));

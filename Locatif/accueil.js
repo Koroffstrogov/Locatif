@@ -35,7 +35,28 @@
    total[key]=sum(years.map(y=>y[key]));
   const invested=last.down+last.paid;
   const recovered=sci?last.net+last.received:last.proceeds+last.reserve+last.liquid;
-  return {p,s,x,proj,sci,meuble,years,total,last,invested,recovered,gain:last.gain};
+  return {p,s,x,proj,sci,meuble,scenario,years,total,last,invested,recovered,gain:last.gain};
+ }
+ // Une date de vente saisie reste indépendante de la dernière échéance.
+ // La projection peut aller jusqu'à 50 ans pour le crédit, sans modifier
+ // la plage du sélecteur ni appliquer à une autre date un prix forcé.
+ function compare(a,rate){
+  const {p,s,x,proj,sci,meuble}=a,term=proj.principal>0?proj.term:s.selected;
+  let set=a.scenario;
+  if(term>set.annual.length){
+   const study=sci?Sci.compare(p,x,s,term):RegimeStudy.compare(p,x,s,term);
+   set=study.sets.find(item=>item.id===set.id);
+  }
+  function at(n){
+   const row=set.annual[n-1],date=(p.plan?.start||2026)+n-1;
+   if(row.blocked)return {n,date,blocked:row.blocked};
+   const taxMissing=!sci&&!meuble&&!p.rules.autoTax&&s.taxes[n]==null;
+   const incomplete=sci&&!x.liquidate;
+   return {n,date,row,taxMissing,incomplete,manual:s.prices[n]!=null,
+    ...Investment.compareScenario(set,n,rate)};
+  }
+  const end=at(term);
+  return {end,selected:term===s.selected?end:at(s.selected)};
  }
  // L'objectif porte sur les versements requis, ou sur le solde net pour
  // un excédent demandé. La moyenne du prêt s'arrête à la vente si elle précède son terme.
@@ -72,5 +93,5 @@
   }
   return {current,price:lo,at:score(lo)};
  }
- globalThis.Accueil=Object.freeze({project,effort,ceiling});
+ globalThis.Accueil=Object.freeze({project,compare,effort,ceiling});
 })();

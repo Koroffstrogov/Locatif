@@ -14,14 +14,14 @@ function clean(input={}){
  if(x.renew&&x.renew<x.years)throw Error('Le renouvellement doit intervenir après la durée d’amortissement du mobilier ou à son terme.');
  return x;
 }
-function compare(p,input,settings){
+function compare(p,input,settings,through=0){
  const x=clean(input),s=Resale.clean(settings);
  if(p.rent+x.premium<0)throw Error('Le loyer meublé ne peut pas être négatif.');
  const u=Engine.rules(p.rules),sale={...s,taxes:{}},basis=p.price*(1-x.land/100)+x.extraBasis;
  const sets=names.map((name,id)=>{
   const furnished=id>=2,micro=id%2===1,real=id===2;
   const q={...p,rent:p.rent+(furnished?x.premium:0),regime:id===1?'micro':'reel',rules:{...u,autoTax:furnished||u.autoTax}};
-  const r=Engine.run(q,Math.max(25,s.selected));
+  const r=Engine.run(q,Math.max(25,s.selected,through));
   if(r.errors.length)throw Error(r.errors[0]);
   const ys=r.years,ms=r.months;
   let paid=0,liquid=0,prev=0,taxes=0,irSum=0,psSum=0,costs=0,imm=0,mob=0,stockI=0,stockM=0,scheduled=0,blocked='',risk=false;

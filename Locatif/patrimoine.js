@@ -1,18 +1,3 @@
-// TRI du patrimoine consolidé, avec les excédents conservés jusqu'à la vente.
-// Les paiements du foyer sont les seuls flux intermédiaires de cette convention.
-function patrimoineMetrics(set,n,rate){
- const row=set.annual[n-1],months=[],i=Investment.monthlyRate(rate);
- let balance=row.down;
- for(let y=0;y<n;y++){
-  for(const deposit of set.annual[y].deposits){
-   balance=balance*(1+i)+deposit;
-   months.push({deposit});
-  }
- }
- const cost=row.down+row.paid;
- return {tri:Investment.equivalent(row.down,months,cost+row.gain),fundGain:rate===0?0:balance-cost};
-}
-
 function patrimoinePanel(c,sci){
  try{
   c??=RegimeStudy.compare(p,d.furnished,d.sale);
@@ -22,7 +7,7 @@ function patrimoinePanel(c,sci){
   const excluded=(set,b)=>Boolean(b.blocked||(!sci.x.liquidate&&set.id>=4));
   const matrix=sets.map(set=>dates.map(age=>{
    const b=set.annual[age-1],skip=excluded(set,b);
-   return {b,set,skip,age,...(skip?{}:patrimoineMetrics(set,age,rate))};
+   return {b,set,skip,age,...(skip?{}:Investment.compareScenario(set,age,rate))};
   }));
   const top=dates.map((_,j)=>Math.max(...matrix.filter(row=>!row[j].skip).map(row=>row[j].b.gain)));
   const rows=matrix.map(cols=>cols[dates.indexOf(n)]);

@@ -832,8 +832,61 @@ dialog::backdrop{background:#0925226e;backdrop-filter:blur(3px)}dialog .actions{
 .hmYear .hmNumbers {margin-top:10px}
 .hmYear .select {color:#0a594b;border:1px solid #d4e4dc;background-color:#f4f8f6;padding:6px 30px 6px 10px;font-size:14px;font-weight:650;min-height:32px;border-radius:8px}
 .hmBalance {background:#fafff7;border-color:#cfdecf}
-.hmBalance .link svg {order:1}
+.hmRate {display:flex;align-items:center;gap:6px;color:#425d59;font-size:13px;font-weight:550}
+.hmRate input {width:64px;min-width:0;background:#fff;border:1px solid #adc6b8;border-radius:8px;
+ text-align:center;line-height:1.35;font-size:16px;font-weight:650;color:#123e39;padding:5px}
+.hmRate input[aria-invalid=true] {border-color:#b24c2f}
+#homeRateError {color:#963f24;font-size:13px}
+.hmExitInfo {display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;font-size:13px;color:#425d59;margin:4px 0 7px}
+.hmExitInfo .link {font-size:inherit;gap:4px}
+.hmExitInfo .link svg.i {height:14px;width:14px;order:1}
+.hmExitInfo b {color:#173b36;font-weight:630}
+.hmDuel {display:grid;grid-template-columns:100px minmax(0,1fr) repeat(2,18%);align-items:center;gap:5px 16px;text-align:right}
+.hmDuel small {font-size:12px;color:#536c62}
+.hmDuel strong {font-weight:655;font-size:clamp(16px,1.3vw,21px);line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hmRealEstate {--hm-color:#12836c}
+.hmFund {--hm-color:#6863b4}
+.hmAsset {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:590;text-align:left}
+.hmAsset::before {content:"";width:9px;height:9px;flex-shrink:0;border-radius:3px;background:var(--hm-color)}
+.hmTrack {background:#e5ebe5;border-radius:4px;height:8px}
+.hmTrack i {background:var(--hm-color);display:block;height:100%;border-radius:4px}
+.hmDecision {display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px;margin-top:12px;padding-top:10px;border-top:1px solid #d5e6db;font-size:13px}
+.hmDecision b {font-weight:670;color:#153a37}
+.hmDecision span {color:#506964;font-size:12px}
+.hmDecision>div {display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-left:auto}
+.hmDecision .link {font-size:12px}
+.hmSelected {padding-top:13px;border-top:1px solid #cadccf;margin-top:14px}
+.hmSelected h3 {font-size:16px}
+.hmReceipt {display:grid;gap:5px;color:#153a37;font-size:14px}
+.hmReceipt h3 {margin-top:12px;font-size:17px}
+.hmReceipt h3:first-child {margin:0}
+.hmReceipt>div {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hmReceipt>div b {font-weight:630;text-align:right}
+.hmReceipt .hmSum {background:#ebf6ef;color:#114f43;border-radius:7px;padding:7px 10px;font-weight:630}
+.hmReceipt p {margin:4px 0 7px;color:#425d59;line-height:1.5}
+.hmBalance {container:balance/inline-size}
+@container balance (max-width:530px) {
+ .hmDuel {gap:5px 9px;grid-template-columns:90px minmax(0,1fr) repeat(2,24%)}
+ .hmDuel strong {font-size:16px}
+ .hmDecision {gap:5px 12px}
+ .hmDecision>div {margin:3px 0 0;flex-basis:100%}
+}
+@container balance (max-width:385px) {
+ .hmDuel {grid-template-columns:auto 1fr 1fr;gap:8px}
+ .hmDuel .hmTrack,.hmDuel>span:empty {display:none}
+ .hmAsset,.hmExitInfo {font-size:12px}
+ .hmDuel strong {font-size:clamp(13px,4.7cqw,16px);min-width:0;overflow-wrap:anywhere}
+ .hmAsset {gap:5px;position:relative}
+ .hmAsset::after {content:"";position:absolute;top:calc(100% + 1px);width:var(--hm-share);height:3px;border-radius:4px;background:var(--hm-color)}
+ .hmRate {margin:1px 0 5px}
+}
+@media(min-width:761px) and (max-height:815px) {
+ .hmDecision {margin-top:7px;padding-top:7px}
+ .hmExitInfo {margin:2px 0 3px}
+ .hmDuel {row-gap:2px}
+}
 .hmConfig>.hmHead+div {display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:11px}
+.hmLeft .hmConfig>.hmHead+div {grid-template-columns:repeat(2,minmax(0,1fr))}
 .hmConfig button:not(.link) {align-items:baseline;justify-content:start;padding:0;text-align:left;gap:7px;min-width:0}
 .hmConfig button>span {display:grid;gap:1px}
 .hmConfig button small {font-weight:470;color:#506964;font-size:12px}
@@ -1525,7 +1578,10 @@ function ledger(p,u){
   for(const k of ['prices','taxes']){
    if(s[k]==null)continue;
    if(typeof s[k]!=='object'||Array.isArray(s[k]))throw Error('Détail de revente invalide.');
-   for(let y=1;y<=30;y++)if(s[k][y]!=null)valid[k][y]=check(k,s[k][y]);
+   // Le sélecteur reste limité à 30 ans. Un crédit plus long peut aussi
+   // avoir un prix de revente saisi à sa dernière échéance sur l’accueil.
+   const last=k==='prices'?50:30;
+   for(let y=1;y<=last;y++)if(s[k][y]!=null)valid[k][y]=check(k,s[k][y]);
   }
   if(validYear(s.selected))valid.selected=s.selected;
   return valid;
@@ -1611,14 +1667,14 @@ function clean(input={}){
  if(x.renew&&x.renew<x.years)throw Error('Le renouvellement doit intervenir après la durée d’amortissement du mobilier ou à son terme.');
  return x;
 }
-function compare(p,input,settings){
+function compare(p,input,settings,through=0){
  const x=clean(input),s=Resale.clean(settings);
  if(p.rent+x.premium<0)throw Error('Le loyer meublé ne peut pas être négatif.');
  const u=Engine.rules(p.rules),sale={...s,taxes:{}},basis=p.price*(1-x.land/100)+x.extraBasis;
  const sets=names.map((name,id)=>{
   const furnished=id>=2,micro=id%2===1,real=id===2;
   const q={...p,rent:p.rent+(furnished?x.premium:0),regime:id===1?'micro':'reel',rules:{...u,autoTax:furnished||u.autoTax}};
-  const r=Engine.run(q,Math.max(25,s.selected));
+  const r=Engine.run(q,Math.max(25,s.selected,through));
   if(r.errors.length)throw Error(r.errors[0]);
   const ys=r.years,ms=r.months;
   let paid=0,liquid=0,prev=0,taxes=0,irSum=0,psSum=0,costs=0,imm=0,mob=0,stockI=0,stockM=0,scheduled=0,blocked='',risk=false;
@@ -1758,10 +1814,10 @@ function personal(gross,y,p,x,r){
  }
  return gross*x.social/100+ir;
 }
-function compare(params,input,settings){
+function compare(params,input,settings,through=0){
  const x=clean(input),s=Resale.clean(settings);
  const p=Engine.sync({...Engine.base,...params,regime:'reel',rules:Engine.rules(params.rules)});
- const r=Engine.run(p,Math.max(25,s.selected));
+ const r=Engine.run(p,Math.max(25,s.selected,through));
  if(r.errors.length)throw Error(r.errors[0]);
  const basis=p.price+p.agency+p.notary,down=r.down+x.setup;
  const capital=Math.min(down,x.capital);
@@ -1869,6 +1925,10 @@ globalThis.Sci=Object.freeze({clean,compare,defaults});
   return rate;
  }
  const monthlyRate=rate=>Math.expm1(Math.log1p(rate/100)/12);
+ function parseRate(text){
+  const val=text.trim().replace(',','.').replace('−','-').replace(/\s*%$/,'');
+  return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)&&valid(+val)?+val:null;
+ }
  // Les versements sont tous positifs ou nuls. La valeur finale est donc
  // strictement croissante si une somme fructifie au moins un mois.
  function equivalent(down,months,target){
@@ -1890,6 +1950,25 @@ globalThis.Sci=Object.freeze({clean,compare,defaults});
   }
   const rate=100*Math.expm1(12*Math.log((low+high)/2));
   return Number.isFinite(rate)?rate:null;
+ }
+ // Même calendrier pour l’accueil et la comparaison des six stratégies.
+ // Les excédents restent dans le bilan immobilier. Le placement reçoit
+ // exactement le versement initial et chaque complément à la fin du mois.
+ function compareScenario(set,n,rate=defaultRate){
+  const row=set.annual[n-1],months=[],i=monthlyRate(cleanRate(rate));
+  let balance=row.down;
+  for(let y=0;y<n;y++){
+   for(const deposit of set.annual[y].deposits){
+    balance=balance*(1+i)+deposit;
+    months.push({deposit});
+   }
+  }
+  const contributed=row.down+row.paid,propertyGain=row.gain;
+  const propertyCapital=contributed+propertyGain;
+  const fundCapital=rate===0?contributed:balance;
+  const fundGain=fundCapital-contributed;
+  return {contributed,propertyCapital,propertyGain,fundCapital,fundGain,delta:propertyGain-fundGain,
+   tri:equivalent(row.down,months,propertyCapital)};
  }
  function project(p,r,sale,rate=defaultRate){
   if(!r||r.errors.length||!sale)return null;
@@ -1922,7 +2001,7 @@ globalThis.Sci=Object.freeze({clean,compare,defaults});
   }
   return {rate,monthlyRate:monthly,selected:sale.selected,rows,months};
  }
- globalThis.Investment=Object.freeze({project,equivalent,cleanRate,defaultRate,min,max,valid,monthlyRate});
+ globalThis.Investment=Object.freeze({project,compareScenario,equivalent,cleanRate,parseRate,defaultRate,min,max,valid,monthlyRate});
 })();
 </script>
 <script>// Même échéancier et même fiscalité locative que le dossier, à prix de vente indépendant.
@@ -3016,7 +3095,28 @@ globalThis.Flux=Object.freeze({model,projection});
    total[key]=sum(years.map(y=>y[key]));
   const invested=last.down+last.paid;
   const recovered=sci?last.net+last.received:last.proceeds+last.reserve+last.liquid;
-  return {p,s,x,proj,sci,meuble,years,total,last,invested,recovered,gain:last.gain};
+  return {p,s,x,proj,sci,meuble,scenario,years,total,last,invested,recovered,gain:last.gain};
+ }
+ // Une date de vente saisie reste indépendante de la dernière échéance.
+ // La projection peut aller jusqu'à 50 ans pour le crédit, sans modifier
+ // la plage du sélecteur ni appliquer à une autre date un prix forcé.
+ function compare(a,rate){
+  const {p,s,x,proj,sci,meuble}=a,term=proj.principal>0?proj.term:s.selected;
+  let set=a.scenario;
+  if(term>set.annual.length){
+   const study=sci?Sci.compare(p,x,s,term):RegimeStudy.compare(p,x,s,term);
+   set=study.sets.find(item=>item.id===set.id);
+  }
+  function at(n){
+   const row=set.annual[n-1],date=(p.plan?.start||2026)+n-1;
+   if(row.blocked)return {n,date,blocked:row.blocked};
+   const taxMissing=!sci&&!meuble&&!p.rules.autoTax&&s.taxes[n]==null;
+   const incomplete=sci&&!x.liquidate;
+   return {n,date,row,taxMissing,incomplete,manual:s.prices[n]!=null,
+    ...Investment.compareScenario(set,n,rate)};
+  }
+  const end=at(term);
+  return {end,selected:term===s.selected?end:at(s.selected)};
  }
  // L'objectif porte sur les versements requis, ou sur le solde net pour
  // un excédent demandé. La moyenne du prêt s'arrête à la vente si elle précède son terme.
@@ -3053,7 +3153,7 @@ globalThis.Flux=Object.freeze({model,projection});
   }
   return {current,price:lo,at:score(lo)};
  }
- globalThis.Accueil=Object.freeze({project,effort,ceiling});
+ globalThis.Accueil=Object.freeze({project,compare,effort,ceiling});
 })();
 </script>
 <script>// Une seule agrégation pour la carte, les répartitions et la visite guidée.
@@ -4574,8 +4674,8 @@ function applyInvRate(n){
  d.investRate=n;$('invError').textContent='';$('fundRate').removeAttribute('aria-invalid');redrawInvestment();save();
 }
 function editInvRate(el){
- const val=el.value.trim().replace(',','.').replace('−','-').replace(/\s*%$/,'');
- if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)&&Investment.valid(+val))return applyInvRate(+val);
+ const rate=Investment.parseRate(el.value);
+ if(rate!==null)return applyInvRate(rate);
  $('invError').textContent='Saisis un taux entre −99 % et 100 %. Les résultats gardent le dernier taux valide.';
  el.setAttribute('aria-invalid','true');
 }
@@ -5852,7 +5952,7 @@ function v3Optim(){
  <section class="box"><h2>Tester une hypothèse</h2><div class="vLinks">${v3Card('duel','Isoler le poids des impôts, des frais et du financement','Comparer deux stratégies')+v3Card('audit','Comprendre l’impact des anciennes règles de calcul','Retrouver l’étude historique')}</div></section></div>`
 }
 function v3Guide(){
- show('Découvrir Locatif',`<div class="vManual"><p>Dans <b>Accueil</b>, saisis le prix, le loyer et le prêt. Choisis une année du graphique pour voir le détail. Le prix à négocier dépend du budget mensuel et de la période choisis. Ouvre <b>Mon projet</b> pour régler les autres hypothèses. Tu peux conserver plusieurs études dans <b>Mes projets</b>.</p>
+ show('Découvrir Locatif',`<div class="vManual"><p>Dans <b>Accueil</b>, saisis le prix, le loyer et le prêt. Choisis une année du graphique pour voir le détail. Le prix à négocier dépend du budget mensuel et de la période choisis. Pour comparer à versements égaux, modifie le taux net du placement ou le prix de revente dans le bilan de fin de crédit. Ouvre <b>Mon projet</b> pour régler les autres hypothèses. Tu peux conserver plusieurs études dans <b>Mes projets</b>.</p>
  <h3>1 · Qui achète et qui encaisse ?</h3><p>En direct, le foyer est propriétaire. Dans la SCI à l’IS, la société possède le bien et reçoit les loyers. Les deux stratégies SCI changent ce qu’elle fait des excédents.</p>
  <h3>2 · Suivre les mouvements</h3><p>Dans Comprendre, les rubans les plus larges indiquent les montants les plus élevés. Choisis Année ou Mois moyen pour la location. Les barres répartissent les entrées et les sorties du propriétaire.</p>
  <p>Choisis une flèche ou Pas à pas pour suivre un montant jusqu’à son destinataire. Une ligne du détail explique chaque opération. Clique sur la légende de la pièce pour connaître l’échelle. Lecture parcourt les périodes jusqu’à la vente.</p>
@@ -6553,16 +6653,121 @@ function homeTable(){
  </div>`);
 }
 function homeBalance(a){
- const {last,invested,recovered,gain,sci}=a;
  return `<section class="hmCard hmBalance">
-  <div class="hmHead"><h2>Bilan après revente</h2>${btn('homeSale','Détail','chev','link')}</div>
-  <div class="hmNumbers">
-   <div class="hmNumber"><span>Total versé</span><strong title="${cash(invested)}">${eur(invested)}</strong></div>
-   <div class="hmNumber"><span>${recovered<0?'Reste dû':'Récupéré'}</span><strong title="${cash(recovered)}">${eur(abs(recovered))}</strong></div>
-   <div class="hmNumber"><span>${gain>=0?'Gain net':'Perte nette'}</span><strong class="${gain<0?'hmMinus':'hmPlus'}" title="${signed(gain)}">${gain>=.5?'+':''}${eur(gain)}</strong></div>
+  <div class="hmHead"><h2>${a.proj.principal>0?'Revente en fin de crédit':'Revente et placement'}</h2>
+   <label class="hmRate">Placement <input type="text" inputmode="decimal" autocomplete="off" aria-label="Taux annuel net du placement" aria-describedby="homeRateError" id="homeRate" value="${invNumber(d.investRate)}"> % net/an</label>
   </div>
-  <p class="hmFootnote">Tu verses ${eur(last.down)} au départ et ${eur(last.paid)} pendant la location.${sci&&last.residual>.005?' Il reste '+eur(last.residual)+' dans la SCI.':''}</p>
+  <div id="homeRateError" role="status"></div>
+  <div id="homeReturns" aria-live="polite">${homeReturns(a)}</div>
  </section>`;
+}
+function homeReturns(a){
+ const {end,selected}=Accueil.compare(a,d.investRate);
+ const same=end===selected;
+ // Les deux dates partagent la même échelle de capital récupéré.
+ const max=Math.max(1,...[end,selected].filter(b=>!b.blocked).flatMap(b=>[b.propertyCapital,b.fundCapital]));
+ const detail=(b,atEnd)=>btn('homeCompare:'+b.n,'Calcul','receipt','link','Détail de la comparaison à '+yearsLabel(b.n))+
+  (atEnd&&!same?Resale.validYear(b.n)?btn('homeTerm','Simuler sur '+yearsLabel(b.n),'calendar','link'):'':btn('homeSale','Animation','cube','link','Comprendre la revente à '+yearsLabel(b.n)));
+ function sale(b,atEnd){
+  const period=yearsLabel(b.n)+' · '+b.date;
+  if(b.blocked)return '<p class="hmFootnote">'+period+' · '+safe(b.blocked)+'. Comparaison indisponible à cette date.</p>';
+  const {row,propertyCapital,propertyGain,fundCapital,fundGain,delta,tri}=b;
+  function result(label,capital,gain,cls){
+   const width=100*Math.max(0,capital)/max;
+   return `<span class="hmAsset ${cls}" style="--hm-share:${width}%">${label}</span>
+    <div class="hmTrack ${cls}" aria-hidden="true" title="Capital récupéré · ${cash(capital)}"><i style="width:${width}%"></i></div>
+    <strong title="${cash(capital)}">${eur(capital)}</strong>
+    <strong class="${gain<-.005?'hmMinus':'hmPlus'}" title="${signed(gain)}">${signedSale(gain)}</strong>`;
+  }
+  const advantage=abs(delta)<.005?'Les deux options sont à égalité.':
+   (delta>0?'Immobilier':'Placement')+' · '+eur(abs(delta),abs(delta)<1?2:0)+' de plus';
+  const caveat=b.incomplete?'La SCI reste ouverte. Le bilan du foyer exclut le capital conservé dans la société.':
+   b.taxMissing?'Impôt à la revente non renseigné.':row.risk?'Statut LMNP à vérifier.':'';
+  const message=caveat||advantage;
+  return `<div class="hmExit ${atEnd?'hmTerm':'hmSelected'}">
+   ${atEnd?'':'<h3>Revente à la date choisie</h3>'}
+   <div class="hmExitInfo"><b>${period}</b>
+    ${btn('homeResale:'+b.n,(b.manual?'Prix fixé à ':'Vente à ')+eur(row.price),'edit','link','Modifier le prix de revente en '+b.date)}
+    <span>${eur(b.contributed)} versés au total</span>
+   </div>
+   <div class="hmDuel">
+    <small></small><span></span><small>Récupéré</small><small>Gain net</small>
+    ${result('Immobilier',propertyCapital,propertyGain,'hmRealEstate')}
+    ${result('Placement',fundCapital,fundGain,'hmFund')}
+   </div>
+   <div class="hmDecision"><b>${message}</b>
+    ${!caveat&&Number.isFinite(tri)?'<span>Équilibre ≈ '+pct(tri)+' net/an</span>':''}
+    <div>${detail(b,atEnd)}</div>
+   </div>
+  </div>`;
+ }
+ return sale(end,true)+(same?'':sale(selected,false));
+}
+function homeResale(n){
+ const {p,s}=homeData,year=(p.plan?.start||2026)+n-1;
+ const auto=Resale.market(p)*(1+s.growth/100)**n;
+ const price=s.prices[n];
+ show('Prix de revente en '+year,`<form id="homeResaleForm" class="stack">
+  <p>Avec une évolution de ${invRate(s.growth)} par an, la simulation estime le prix à ${cash(auto)} au bout de ${yearsLabel(n)}.</p>
+  <label class="hmField">Prix de vente avant frais et impôts
+   <span><input id="homeResaleValue" inputmode="decimal" type="number" step="any" min="0" max="${Resale.bounds.prices[1]}" placeholder="${num(auto,2)}" value="${price??''}"><small>€</small></span>
+  </label>
+  <p class="note">Le montant saisi s’applique uniquement à cette date. Laisse le champ vide pour reprendre l’estimation automatique.</p>
+  <div class="actions">${btn('close','Annuler')}<button class="btn primary" type="submit">Appliquer</button></div>
+ </form>`);
+ $('homeResaleForm').onsubmit=e=>{
+  e.preventDefault();
+  const input=$('homeResaleValue');
+  if(input.value==='')delete d.sale.prices[n];
+  else d.sale.prices[n]=input.valueAsNumber;
+  $('dialog').close();
+  homeUpdate(true);
+  save();
+  document.querySelector('[data-act="homeResale:'+n+'"]')?.focus({preventScroll:true});
+ };
+ $('homeResaleValue').focus();
+}
+function homeEditRate(input){
+ const rate=Investment.parseRate(input.value);
+ const invalid=rate===null;
+ $('homeRateError').textContent=invalid?'Entre −99 et 100 %. Les résultats restent calculés à '+invRate(d.investRate)+'.':'';
+ input.setAttribute('aria-invalid',String(invalid));
+ if(invalid||rate===d.investRate)return;
+ d.investRate=rate;
+ $('homeReturns').innerHTML=homeReturns(homeData);
+ save();
+}
+function homeCompare(n){
+ const a=homeData,{end,selected}=Accueil.compare(a,d.investRate);
+ const b=n===end.n?end:selected;
+ if(b.blocked)return;
+ const {row,propertyCapital,propertyGain,fundCapital,fundGain,contributed,delta,tri}=b;
+ function entry(label,value,total=false){
+  return `<div class="${total?'hmSum':''}"><span>${label}</span><b>${cash(value)}</b></div>`;
+ }
+ const item=(label,value)=>abs(value)>.004?entry(label,value):'';
+ const fees=entry('Prix de vente'+(b.manual?' saisi':''),row.price)+entry('Capital restant dû',-row.balance)+
+  item('Frais de vente et indemnités',-row.fees)+item('Garantie restituée',row.refund);
+ const sold=a.sci?item('Variation d’impôt sur les sociétés',-row.exitIS)+item('Trésorerie et réserve de la SCI',row.cash+row.reserve)+
+  item('Clôture et droits de partage',-row.closing-row.rights)+item('Fiscalité des associés à la sortie',-row.exitTax)+
+  item('Capital conservé dans la SCI',-row.residual)+item('Déjà reçu par le foyer',row.received):
+  item('Impôts à la vente',-row.exit)+item('Réserve et excédents accumulés',row.reserve+row.liquid);
+ const note=b.incomplete?'La SCI reste ouverte. Le solde conservé par la société est exclu des sommes récupérées.':
+  b.taxMissing?'Renseigne l’impôt à la revente pour comparer les gains après fiscalité.':
+  row.risk?'Le statut LMNP doit être vérifié avant de comparer les gains.':
+  (abs(delta)<.005?'Les deux options sont à égalité.':(delta>0?'L’immobilier':'Le placement')+' rapporte '+cash(abs(delta))+' de plus.')+
+  (Number.isFinite(tri)?' Le placement rejoint l’immobilier à environ '+pct(tri,4)+' net par an.':'');
+ show('Revente en '+b.date+' · '+yearsLabel(n),`<div class="hmReceipt">
+  <h3>Les mêmes versements dans les deux cas</h3>
+  <p>Le placement reçoit le montant initial puis chaque complément à la fin du mois où tu le verses. Les excédents du bien restent du côté immobilier.</p>
+  ${entry('Versement initial',row.down)}${entry('Compléments pendant la location',row.paid)}${entry('Total versé',contributed,true)}
+  <h3>Immobilier · ${v3Names[v3Regime]}</h3>
+  ${fees+sold}${entry('Total récupéré par le foyer',propertyCapital,true)}${entry('Gain après déduction des versements',propertyGain)}
+  <h3>Placement à ${invRate(d.investRate)} net par an</h3>
+  ${entry('Total versé',contributed)}${entry('Gain du placement',fundGain)}${entry('Capital final',fundCapital,true)}
+  <p>${note} Les écarts sont calculés avant arrondi.</p>
+  ${n===a.s.selected?btn('homeSale','Suivre la revente','cube','link'):Resale.validYear(n)?btn('homeTerm','Simuler sur '+yearsLabel(n),'calendar','link'):''}
+ </div>`);
 }
 function homeConfig(a){
  const {p,proj,last,x,meuble,sci,s}=a;
@@ -6590,6 +6795,7 @@ function homeConfig(a){
 function homeUpdate(first=false){
  homeCancel();
  const panel=$('homeResults');
+ document.querySelector('.hmLeft .hmConfig')?.remove();
  if(first){
   $('homeLimit').oninput=e=>homeGoalChange(e.target);
   $('homeLimit').onblur=e=>{
@@ -6612,10 +6818,15 @@ function homeUpdate(first=false){
   homeData=a;
   homeYear=Math.min(homeYear,a.years.length);
   const warnings=[];
-  if(a.last.risk)warnings.push('Statut LMNP à vérifier au vu des recettes meublées.');
   if(a.sci&&a.last.shortfall>.005)warnings.push('La vente laisse un manque de '+eur(a.last.shortfall)+' dans la SCI.');
-  if(!a.sci&&!a.meuble&&!a.p.rules.autoTax&&a.s.taxes[a.s.selected]==null)warnings.push('Impôt à la revente non renseigné.');
   panel.innerHTML=homeFlows(a)+homeBalance(a)+homeConfig(a)+warnings.map(w=>notice(w,'caution')).join('');
+  if(panel.querySelector('.hmSelected'))document.querySelector('.hmLeft').append(panel.querySelector('.hmConfig'));
+  $('homeRate').oninput=e=>homeEditRate(e.target);
+  $('homeRate').onblur=e=>{
+   e.target.value=invNumber(d.investRate);
+   e.target.removeAttribute('aria-invalid');
+   $('homeRateError').textContent='';
+  };
   homeSchedule(first);
  }catch(e){
   homeData=null;
@@ -6638,6 +6849,12 @@ function homeAction(k,v){
   return;
  }
  if(k==='homeTable')return homeTable();
+ if(k==='homeResale')return homeResale(+v);
+ if(k==='homeCompare')return homeCompare(+v);
+ if(k==='homeTerm'){
+  if($('dialog').open)$('dialog').close();
+  return changeHorizon(homeData.proj.term);
+ }
  if(k==='homeLearn'||k==='homeSale'){
   v3N=k==='homeSale'?homeData.years.length:homeYear;
   v3Phase=k==='homeSale'?'sale':'year';
@@ -6827,21 +7044,6 @@ function sciPage(){
  </div>`
 }
 
-// TRI du patrimoine consolidé, avec les excédents conservés jusqu'à la vente.
-// Les paiements du foyer sont les seuls flux intermédiaires de cette convention.
-function patrimoineMetrics(set,n,rate){
- const row=set.annual[n-1],months=[],i=Investment.monthlyRate(rate);
- let balance=row.down;
- for(let y=0;y<n;y++){
-  for(const deposit of set.annual[y].deposits){
-   balance=balance*(1+i)+deposit;
-   months.push({deposit});
-  }
- }
- const cost=row.down+row.paid;
- return {tri:Investment.equivalent(row.down,months,cost+row.gain),fundGain:rate===0?0:balance-cost};
-}
-
 function patrimoinePanel(c,sci){
  try{
   c??=RegimeStudy.compare(p,d.furnished,d.sale);
@@ -6851,7 +7053,7 @@ function patrimoinePanel(c,sci){
   const excluded=(set,b)=>Boolean(b.blocked||(!sci.x.liquidate&&set.id>=4));
   const matrix=sets.map(set=>dates.map(age=>{
    const b=set.annual[age-1],skip=excluded(set,b);
-   return {b,set,skip,age,...(skip?{}:patrimoineMetrics(set,age,rate))};
+   return {b,set,skip,age,...(skip?{}:Investment.compareScenario(set,age,rate))};
   }));
   const top=dates.map((_,j)=>Math.max(...matrix.filter(row=>!row[j].skip).map(row=>row[j].b.gain)));
   const rows=matrix.map(cols=>cols[dates.indexOf(n)]);

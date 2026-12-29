@@ -411,8 +411,8 @@ function applyInvRate(n){
  d.investRate=n;$('invError').textContent='';$('fundRate').removeAttribute('aria-invalid');redrawInvestment();save();
 }
 function editInvRate(el){
- const val=el.value.trim().replace(',','.').replace('−','-').replace(/\s*%$/,'');
- if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)&&Investment.valid(+val))return applyInvRate(+val);
+ const rate=Investment.parseRate(el.value);
+ if(rate!==null)return applyInvRate(rate);
  $('invError').textContent='Saisis un taux entre −99 % et 100 %. Les résultats gardent le dernier taux valide.';
  el.setAttribute('aria-invalid','true');
 }
