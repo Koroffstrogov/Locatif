@@ -1,13 +1,14 @@
-// Les cinq espaces donnent accès aux mêmes écrans de calcul détaillé.
+// Les espaces donnent accès aux mêmes écrans de calcul détaillé.
 let v3Regime=0,v3Other=4;
 const v3Names=['Nu au réel','Micro-foncier','LMNP au réel','Micro-BIC','SCI · Capitalisation','SCI · Distribution'];
 const v3Routes=['En direct · nu · charges réelles','En direct · nu · forfait','En direct · meublé · charges réelles','En direct · meublé · forfait','Société · nu · IS · conserver','Société · nu · IS · distribuer'];
 function v3Session(item){
+ homeReset();
  v3Regime=item.strategy??(item.p.regime==='micro'?1:0);v3Other=v3Regime>=4?0:4;v3Phase='year';v3N=1;v3Lens='cash';v3Monthly=false;v3Focus=null;v3CompareReset()
 }
 function v3Remember(){d.strategy=v3Regime;save()}
 function v3Parent(k){
- if(['learn','duel','project','opt','projects','info'].includes(k))return k;
+ if(['home','learn','duel','project','opt','projects','info'].includes(k))return k;
  return ['study','sci'].includes(k)?'duel':['deal','solve','audit','compare','invest'].includes(k)?'opt':'project';
 }
 function v3Error(msg){return notice(safe(msg||r.errors[0]||'Une hypothèse doit être vérifiée.')+' '+btn('go:acq','Vérifier le financement','bank','link')+' '+btn('go:project','Voir les réglages','','link'),'caution')}
@@ -18,9 +19,9 @@ function v3Select(){
  return `<select id="v3Selector" class="select" aria-label="Stratégie de détention">${['Location nue en direct','Location meublée en direct','SCI à l’IS · location nue'].map((g,j)=>`<optgroup label="${g}">${v3Names.slice(j*2,j*2+2).map((t,i)=>`<option value="${2*j+i}" ${2*j+i===v3Regime?'selected':''}>${t}</option>`).join('')}</optgroup>`).join('')}</select>`
 }
 function v3Header(){
- const names={learn:'Où va mon argent ?',project:'Mon projet',duel:'Pourquoi cet écart ?',opt:'Optimiser mon projet'};
+ const names={home:'Ma simulation',learn:'Où va mon argent ?',project:'Mon projet',duel:'Pourquoi cet écart ?',opt:'Optimiser mon projet'};
  const text={learn:'',project:'Un seul jeu de données pour les six stratégies.',duel:'Compare deux stratégies sur le même bien et à la même date.',opt:'Choisis la décision à préparer.'};
- $('heading').innerHTML=`<div class="vTitle"><div><h1>${names[view]}</h1>${text[view]?'<p class="sub">'+text[view]+'</p>':''}</div><div class="vPick">${['project','learn'].includes(view)?v3Select():''}${v3Duration()}</div></div>`
+ $('heading').innerHTML=`<div class="vTitle"><div><h1>${names[view]}</h1>${text[view]?'<p class="sub">'+text[view]+'</p>':''}</div><div class="vPick">${['home','project','learn'].includes(view)?v3Select():''}${v3Duration()}</div></div>`
 }
 function v3Change(el){
  if(el.id==='v3Selector'){
@@ -60,7 +61,7 @@ function v3Optim(){
  <section class="box"><h2>Tester une hypothèse</h2><div class="vLinks">${v3Card('duel','Isoler le poids des impôts, des frais et du financement','Comparer deux stratégies')+v3Card('audit','Comprendre l’impact des anciennes règles de calcul','Retrouver l’étude historique')}</div></section></div>`
 }
 function v3Guide(){
- show('Découvrir Locatif',`<div class="vManual"><p>Commence dans <b>Mon projet</b> pour changer le prix, le loyer ou la durée. Tu peux conserver plusieurs études dans <b>Mes projets</b>.</p>
+ show('Découvrir Locatif',`<div class="vManual"><p>Dans <b>Accueil</b>, saisis le prix, le loyer et le prêt. Choisis une année du graphique pour voir le détail. Le prix à négocier dépend du budget mensuel et de la période choisis. Ouvre <b>Mon projet</b> pour régler les autres hypothèses. Tu peux conserver plusieurs études dans <b>Mes projets</b>.</p>
  <h3>1 · Qui achète et qui encaisse ?</h3><p>En direct, le foyer est propriétaire. Dans la SCI à l’IS, la société possède le bien et reçoit les loyers. Les deux stratégies SCI changent ce qu’elle fait des excédents.</p>
  <h3>2 · Suivre les mouvements</h3><p>Dans Comprendre, les rubans les plus larges indiquent les montants les plus élevés. Choisis Année ou Mois moyen pour la location. Les barres répartissent les entrées et les sorties du propriétaire.</p>
  <p>Choisis une flèche ou Pas à pas pour suivre un montant jusqu’à son destinataire. Une ligne du détail explique chaque opération. Clique sur la légende de la pièce pour connaître l’échelle. Lecture parcourt les périodes jusqu’à la vente.</p>

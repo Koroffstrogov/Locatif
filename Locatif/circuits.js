@@ -9,7 +9,7 @@
  function names(phase) {
   return {
    home:'Foyer', bank:'Banque', tenant:'Locataire', state:'État', sci:'SCI',
-   works:'Prestataires', pro:'Cabinet', notary:'Notaire', saving:'Épargne',
+   works:'Prestataires', pro:'Cabinet', notary:'Notaire', saving:'Réserve',
    property:phase==='buy'?'Vendeur':phase==='sale'?'Acheteur':'Bien loué'
   };
  }
@@ -36,6 +36,16 @@
    line.amount+=amount;
   });
   for(const f of routes)f.amount/=divisor;
+  // En direct, la maison centrale est le budget du projet. La tirelire
+  // illustre la part financée par le foyer ou le mouvement d’une réserve.
+  if(!m.sci){
+   labels.home='Projet';
+   if(m.phase==='buy')labels.saving='Apport';
+   if(m.phase==='year'&&m.effort>.005){
+    const sources=routes.filter(f=>f.actor==='saving');
+    labels.saving=sources.length===1&&sources[0].ids.length===1?'Complément':'Mon budget';
+   }
+  }
   const groups=['in','out','other'].map(side=>{
    const rows=routes.filter(f=>f.side===side).sort((a,b)=>b.amount-a.amount);
    const total=sum(rows);

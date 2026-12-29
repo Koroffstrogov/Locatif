@@ -5,18 +5,25 @@
 const money=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const number=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const m=(label,value,detail)=>({label,value,detail});
-function model(params,d,id,phase,n){
- if(!['buy','year','sale'].includes(phase)||!Number.isInteger(id)||id<0||id>5)throw Error('Étape ou scénario inconnu.');
- if(phase==='buy')n=1;
+// L’accueil et la visite animée lisent le même financement et le même scénario.
+function projection(params,d,id,n){
+ if(!Number.isInteger(id)||id<0||id>5)throw Error('Scénario inconnu.');
  if(!Resale.validYear(n))throw Error('Choisis une année de 1 à 30.');
- const buy=phase==='buy',sale=phase==='sale',sci=id>=4,meuble=id===2||id===3,micro=id===1||id===3;
- const owner=sci?'sci':'home',s=Resale.clean({...d.sale,selected:n});
+ const sci=id>=4,meuble=id===2||id===3,s=Resale.clean({...d.sale,selected:n});
  const raw=sci&&d.sciLoan?{...params,...d.sciLoan,mode:'sim',rules:{...params.rules,indexedCover:false,indexedFees:false}}:params;
  const p=Engine.sync({...Engine.base,...raw,rules:Engine.rules(raw.rules)});
  const comp=sci?Sci.compare(p,d.sci,s):RegimeStudy.compare(p,d.furnished,s),x=comp.x;
- const scenario=comp.sets.find(t=>t.id===id),b=scenario.annual[n-1],prev=scenario.annual[n-2];
+ const scenario=comp.sets.find(t=>t.id===id);
  const proj=Engine.run({...p,rent:p.rent+(meuble?x.premium:0),regime:id===1?'micro':'reel'},n);
  if(proj.errors.length)throw Error(proj.errors[0]);
+ return {sci,meuble,s,p,comp,x,scenario,proj};
+}
+function model(params,d,id,phase,n){
+ if(!['buy','year','sale'].includes(phase))throw Error('Étape ou scénario inconnu.');
+ if(phase==='buy')n=1;
+ const {sci,meuble,s,p,comp,x,scenario,proj}=projection(params,d,id,n);
+ const buy=phase==='buy',sale=phase==='sale',micro=id===1||id===3,owner=sci?'sci':'home';
+ const b=scenario.annual[n-1],prev=scenario.annual[n-2];
  const y=proj.years[n-1],yearBefore=proj.years[n-2],factor=(1+p.costGrowth/100)**(n-1);
  const flows=[],events=[],metrics={},calendar=(p.plan?.start||2026)+n-1;
  const household=y.family?.before,kids=y.family?.s.kids??0,parts=household?.parts??null;
@@ -45,7 +52,9 @@ function model(params,d,id,phase,n){
   notary:'L’acte officialise le changement de propriétaire. Les frais d’acquisition incluent notamment des droits et taxes reversés aux collectivités et à l’État.',
   works:'Ici sont regroupés les artisans, les fournisseurs, le syndic, l’agence et les assurances du bien. Les travaux et les versements en réserve sont distincts.',
   pro:'Une mission peut couvrir la comptabilité, la déclaration fiscale ou le suivi juridique. Le coût retenu dépend des hypothèses de ce projet.',
-  saving:'Cette réserve distingue les versements personnels, l’argent mis de côté pour les travaux et les excédents disponibles. Le placement alternatif est simulé séparément.'
+  saving:buy?'C’est la somme que tu apportes au projet le jour de l’achat.':
+   !sci&&!sale&&efforts>.005?'Tu complètes le loyer avec ton argent, par exemple sur tes revenus du mois. La tirelire représente ton budget. Les mouvements de réserve éventuels sont détaillés ici.':
+   'Cette somme a été mise de côté dans le projet pour des travaux ou provient des excédents de location.'
  };
  if(sci)actors.sci=(id===4?'La SCI conserve sa trésorerie jusqu’à la vente.':'La SCI rembourse les comptes courants, puis distribue les bénéfices antérieurs dans la limite de sa trésorerie.')+' Les avances en compte courant sont des prêts des associés à la société.';
  let note='';
@@ -54,7 +63,7 @@ function model(params,d,id,phase,n){
    add('home','sci',capital,'Capital social','Les associés versent le capital de la société en échange de leurs parts.');
    add('home','sci',initial,'Avance des associés','Ce compte courant d’associé est une dette de la SCI envers le foyer, distincte du capital.');
    add('sci','pro',x.setup,'Constitution','Statuts et formalités de création. Le montant est financé au départ et passé en charge la première année.');
-  }else add('saving','home',b.down,'Épargne mobilisée',meuble?'L’apport de '+money(proj.down)+' est complété par '+money(x.furniture)+' pour le mobilier.':'Montant versé au départ par le foyer pour compléter le financement bancaire.');
+  }else add('saving','home',b.down,'Apport personnel',meuble?'L’apport de '+money(proj.down)+' est complété par '+money(x.furniture)+' pour le mobilier.':'Montant versé au départ par le foyer pour compléter le financement bancaire.');
   add('bank',owner,proj.principal,'Déblocage du prêt','La banque verse les fonds pour l’achat. L’emprunt augmente à la fois les liquidités et la dette.');
   add(owner,'property',p.price,'Prix au vendeur','Le prix net vendeur exclut les frais, le mobilier et les travaux.');
   add(owner,'notary',p.notary,'Frais d’acquisition',actors.notary);
@@ -72,7 +81,7 @@ function model(params,d,id,phase,n){
  }else if(!sale){
   const taxDetail=sci?'L’IS est calculé sur le bénéfice après déduction des déficits disponibles.':micro?(id===1?'Le micro-foncier retient 70 % des loyers avant reports éventuels.':'Le micro-BIC retient les recettes charges comprises, après abattement de 50 % avec minimum de 305 €.'):id===2?'Le résultat est réduit des amortissements effectivement déduits et des éventuels déficits antérieurs.':'Les charges déductibles et intérêts diminuent le résultat. Les revenus fonciers du foyer et les reports peuvent modifier la base.';
   add('tenant',owner,y.rent,'Loyers encaissés',actors.tenant+(meuble?' Le calcul fiscal du meublé inclut aussi '+money(b.charges)+' de charges récupérées.':''));
-  add(sci?'home':'saving',owner,efforts,sci?'Avances en compte courant':'Effort d’épargne',sci?'Les associés prêtent cette somme à la SCI pour couvrir les besoins des mois déficitaires.':'Total des compléments versés pendant les mois déficitaires, soit '+money(efforts/12)+' par mois en moyenne.');
+  add(sci?'home':'saving',owner,efforts,sci?'Avances en compte courant':'Complément personnel',sci?'Les associés prêtent cette somme à la SCI pour couvrir les besoins des mois déficitaires.':'Tu ajoutes en moyenne '+money(efforts/12)+' par mois pour couvrir les dépenses. Tu peux puiser dans tes revenus courants ou ton épargne.');
   add(owner,'bank',y.principal,'Capital remboursé','Cette partie des mensualités réduit la dette. Elle ne diminue pas le résultat imposable.');
   add(owner,'bank',y.interest+y.insurance,'Intérêts et assurance',p.mode==='offer'?'Le coût est estimé à partir de la mensualité globale de l’offre, assurance incluse.':money(y.interest)+' d’intérêts et '+money(y.insurance)+' d’assurance. Ces montants ne remboursent aucune part du prêt.');
   add(owner,'works',y.condo,'Copropriété nette','Sur '+money(y.funds)+' de provisions, le coût indiqué reste supporté par le bailleur après récupération estimée.'+(id===0&&y.copro?' La déduction après régularisation vaut '+money(y.copro.deduction)+'.':''));
@@ -152,5 +161,5 @@ function model(params,d,id,phase,n){
  }
  return {flows,kids,sci,phase,actors,metrics,note,events,blocked:b.blocked||'',risk,parts,adults,tmi,hasProfile,calendar,net:b.gain,effort:efforts,periodTax,clock:buy?proj.principal:b.balance,capitalPaid:y.principal,amort,row:b};
 }
-globalThis.Flux=Object.freeze({model});
+globalThis.Flux=Object.freeze({model,projection});
 })();

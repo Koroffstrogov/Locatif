@@ -1,0 +1,204 @@
+/* Saisie, flux du bien et résultat personnel de la même simulation. */
+.hmLayout {
+ --hm-in:#0c937c;--hm-out:#e58654;--hm-gap:16px;--hm-pad:clamp(16px,1.5vw,25px);
+ display:grid;grid-template-columns:clamp(324px,28vw,404px) minmax(0,1fr);
+ gap:var(--hm-gap);align-items:start;color:#153a37;
+}
+.hmLeft,.hmRight {display:grid;min-width:0;gap:var(--hm-gap);grid-template-columns:minmax(0,1fr)}
+.hmCard {background:#fff;border:1px solid #dfe6e2;border-radius:18px;padding:var(--hm-pad);box-shadow:0 3px 8px #18352d04}
+.hmHead {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hmHead h2 {margin:0;font-size:clamp(17px,1.35vw,22px);font-weight:690;letter-spacing:-.025em}
+.hmCard .link {display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:630;line-height:1.45}
+.hmCard .link svg.i {width:16px;height:16px}
+.hmGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0}
+.hmFull {grid-column:1/-1}
+.hmField,.hmAuto {display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:5px;color:#425d59;font-size:13px;font-weight:570;min-width:0}
+.hmField>span,.hmAuto .link {background:#f8faf8;display:flex;min-width:0;align-items:center;border:1px solid #cedbd5;border-radius:9px;min-height:41px;padding:0 10px;gap:4px}
+.hmField>span:focus-within {border-color:#087963;box-shadow:0 0 0 3px #08796321;background:#fff}
+.hmField>span:has(:invalid) {border-color:#cf632c}
+.hmField input {color:#143833;font-size:16px;padding:7px 0;line-height:1.4;font-weight:620;background:none;border:0;min-width:0;width:100%;outline:0;box-shadow:none;appearance:textfield;-moz-appearance:textfield}
+.hmField input::-webkit-inner-spin-button,.hmField input::-webkit-outer-spin-button {appearance:none;margin:0}
+.hmField small {font-size:12px;color:#60746f;font-weight:500;white-space:nowrap}
+.hmCustom {display:grid;gap:4px;justify-items:start;font-size:14px}
+.hmAuto .link {padding:5px 7px;line-height:1.2}
+.hmInputs details {border-top:1px solid #e3ebe5}
+.hmInputs summary {display:flex;align-items:center;justify-content:space-between;list-style:none;padding-top:14px;font-size:14px;color:#096954;font-weight:630}
+.hmInputs summary::-webkit-details-marker {display:none}
+.hmInputs summary svg {transform:rotate(90deg)}
+.hmInputs details[open] summary svg {transform:rotate(-90deg)}
+.hmGoal {color:white;background:#123e39;border-color:#123e39}
+.hmGoal h2 {color:inherit}
+.hmHelp {color:#c3dfda;padding:3px}
+.hmHelp:hover {color:#fff}
+.hmBudget {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(109px,1fr);gap:8px;margin:14px 0 8px}
+.hmGoal .select {min-width:0;width:100%;padding:7px 27px 7px 10px;background-position:right 8px center;font-size:14px;background-color:#f8fcf8;border-radius:9px;color:#183d39;border:0;min-height:41px;font-weight:540}
+.hmGoal #homeMetric {font-size:13px}
+.hmGoal .hmField>span {background:white}
+#homeOffer {margin-top:16px;border-top:1px solid #ffffff27;padding-top:14px;color:#c5ded8;font-size:13px}
+#homeOffer b {color:white;font-weight:620}
+.hmQuote {display:flex;align-items:center;column-gap:13px;flex-wrap:wrap}
+.hmQuote strong {color:#d5f6a0;font-size:clamp(33px,2.7vw,46px);line-height:1.16;font-weight:680;letter-spacing:-.045em}
+.hmQuote span {font-size:12px;line-height:1.27}
+.hmDiscount {margin:6px 0 2px;color:#fff;font-size:15px}
+.hmTry {display:flex;padding:9px 10px;background:#d6efa4;color:#133a2e;font-size:14px;border-radius:9px;width:100%;margin-top:14px}
+.hmTry:hover {background:#e2ffae}
+.hmTry svg.i {width:16px;height:16px}
+.hmNumbers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.hmNumber {display:flex;flex-direction:column;align-items:baseline;gap:1px;min-width:0}
+.hmNumber span,.hmNumber small,.hmFootnote {font-size:13px;color:#526962;line-height:1.4}
+.hmNumber span {display:flex;gap:7px;align-items:center;font-weight:550}
+.hmNumber strong {line-height:1.25;font-size:clamp(20px,1.65vw,27px);font-weight:660;letter-spacing:-.035em;white-space:normal;overflow-wrap:anywhere}
+.hmNumber small {font-size:12px}
+.hmTotals {margin-top:16px}
+.hmTotals strong {font-weight:690;font-size:clamp(23px,2.05vw,34px)}
+.hm-in span::before,.hm-out span::before {content:"";width:10px;height:10px;border-radius:3px;background:var(--hm-in)}
+.hm-out span::before {background:var(--hm-out)}
+.hmPlus {color:#087963}
+.hmMinus {color:#b24c2f}
+.hmFootnote {margin:10px 0 0}
+.hmChart {display:flex;gap:9px;margin:24px 2px 33px 0;height:clamp(118px,15vh,176px)}
+.hmAxis {display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;color:#60736e;line-height:1;white-space:nowrap;margin:-5.5px 0}
+.hmPlot {flex:1;display:grid;position:relative;grid-template-columns:repeat(var(--hm-n),minmax(0,1fr));border-bottom:1px solid #ccdad4;
+ background:linear-gradient(to bottom,#e2eae6 1px,transparent 1px) 0 0/100% 33.333%}
+.hmBar {position:relative;display:flex;gap:6%;justify-content:center;align-items:flex-end;width:100%;height:100%;border-radius:4px 4px 0 0;min-width:0;padding:0}
+.hmBar i {display:block;width:35%;max-width:29px;background:var(--hm-in);border-radius:3px 3px 0 0}
+.hmBar i+i {background:var(--hm-out)}
+.hmBar small {position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:11px;color:#5a726c;font-weight:480}
+.hmBar[aria-pressed=true],.hmBar:hover,.hmBar:focus-visible {background:#e2ede7;box-shadow:0 3px #0f443c}
+.hmBar[aria-pressed=true] small {font-weight:750;color:#13493d}
+.hmBar[aria-pressed=true] i {background:#066959}
+.hmBar[aria-pressed=true] i+i {background:#c45d34}
+.hmTip {pointer-events:none;position:absolute;bottom:65%;left:50%;transform:translateX(calc(-1 * var(--hm-offset)));display:none;text-align:left;white-space:nowrap;padding:9px 12px;font-weight:450;background:#103834;color:white;line-height:1.55;border-radius:10px;box-shadow:0 3px 15px #172e3224;z-index:2;font-size:12px}
+.hmTip b {display:block;color:#dbf8a9}
+.hmBar:focus-visible .hmTip {display:block}
+@media (hover:hover) {.hmBar:hover .hmTip {display:block}}
+.hmYear {border-top:1px solid #e1ebe4;padding-top:12px}
+.hmYear .hmNumbers {margin-top:10px}
+.hmYear .select {color:#0a594b;border:1px solid #d4e4dc;background-color:#f4f8f6;padding:6px 30px 6px 10px;font-size:14px;font-weight:650;min-height:32px;border-radius:8px}
+.hmBalance {background:#fafff7;border-color:#cfdecf}
+.hmBalance .link svg {order:1}
+.hmConfig>.hmHead+div {display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:11px}
+.hmConfig button:not(.link) {align-items:baseline;justify-content:start;padding:0;text-align:left;gap:7px;min-width:0}
+.hmConfig button>span {display:grid;gap:1px}
+.hmConfig button small {font-weight:470;color:#506964;font-size:12px}
+.hmConfig button b {font-weight:620;font-size:13px}
+.hmConfig button:hover b {text-decoration:underline}
+.hmConfig button svg.i {width:15px;height:15px;color:#147867;align-self:flex-start;margin-top:2px}
+.hmEmpty {display:grid;justify-items:center;align-content:center;gap:14px;min-height:300px;text-align:center;padding:32px}
+.hmEmpty .i {width:40px;height:40px;color:#087963}
+.hmEmpty p {color:var(--muted)}
+#dialog:has(.hmTable) {width:min(1120px,96vw)}
+.hmTable p {font-size:14px;line-height:1.55}
+.hmScroll {max-height:54vh;overflow:auto;margin:15px 0;isolation:isolate}
+.hmScroll table {width:100%;font-size:13px;white-space:nowrap;border-collapse:separate;border-spacing:0}
+.hmScroll :is(td,th) {text-align:right;padding:8px;border-bottom:1px solid #dde5e2}
+.hmScroll th:first-child {position:sticky;left:0;text-align:left;background:#fff}
+.hmScroll tbody th {top:auto;z-index:1}
+.hmScroll thead,.hmScroll tfoot {position:sticky;z-index:4;top:0;background:#eff6f2}
+.hmScroll tfoot {top:auto;bottom:0;font-weight:650}
+.hmScroll :is(thead,tfoot) th:first-child {background:#eff6f2}
+
+@media (max-width:1160px) {
+ .hmLayout {--hm-gap:12px;--hm-pad:15px;grid-template-columns:302px minmax(0,1fr)}
+ .hmGrid {gap:10px}
+ .hmField {font-size:12px}
+ .hmGoal .select,.hmGoal #homeMetric {font-size:12px;padding-left:9px}
+ .hmConfig>.hmHead+div {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hmNumber strong {font-size:19px}
+ .hmTotals strong {font-size:22px}
+ .hmNumbers {gap:5px}
+ .hmNumber small {font-size:11px}
+}
+@media (min-width:901px) and (max-width:980px), (min-width:761px) and (max-width:815px) {
+ .hmLayout {grid-template-columns:285px minmax(0,1fr);--hm-pad:12px}
+ .hmCard .link {font-size:12px}
+ .hmNumber strong {font-size:17px}
+ .hmChart {margin-right:8px}
+ .hmField>span {padding:0 7px}
+}
+@media(max-width:760px) {
+ .hmLayout {grid-template-columns:minmax(0,1fr);--hm-pad:16px;--hm-gap:12px}
+ .hmLeft,.hmRight {display:contents}
+ .hmInputs {order:1}
+ #homeFlows,.hmEmpty {order:2}
+ .hmGoal {order:3}
+ .hmBalance {order:4}
+ .hmConfig {order:5}
+ .hmRight>*:not(.hmCard) {order:6}
+ .hmCard {border-radius:15px}
+ .hmInputs .hmGrid {margin:12px 0}
+ .hmField {font-size:13px;gap:3px}
+ .hmField>span {min-height:38px}
+ .hmGoal .select {font-size:14px}
+ .hmChart {height:118px;margin-right:8px}
+ .hmBar {gap:7%}
+ .hmBar i {border-radius:2px 2px 0 0;width:39%}
+ .hmYear .hmNumbers {margin-top:9px}
+ .hmNumber small {font-size:12px}
+ .hmConfig button b {font-size:12px}
+ body[data-space=home] .vTitle {margin-bottom:13px}
+}
+@media(max-width:520px) {
+ .hmLayout {--hm-pad:14px}
+ .hmCard .link {font-size:12px;gap:5px}
+ .hmField>span {padding:0 8px}
+ .hmField,.hmNumber span {font-size:12px}
+ .hmNumber strong {font-size:clamp(15px,4.35vw,20px)}
+ .hmTotals strong {font-size:clamp(16px,4.55vw,21px)}
+ .hmNumber small {font-size:clamp(9px,2.7vw,12px)}
+ .hmFootnote {font-size:12px}
+ .hmBar small,.hmAxis {font-size:10px}
+ .hmChart {gap:4px;height:110px}
+ .hmYear .select {font-size:13px}
+ .hmScroll :is(td,th) {font-size:12px}
+}
+@media(max-width:370px) {
+ .hmLayout {--hm-pad:11px}
+ .hmField,.hmNumber span {font-size:11px}
+ .hmField small {font-size:11px}
+ .hmGoal .select,.hmGoal #homeMetric {font-size:12px}
+ .hmConfig button svg.i {display:none}
+ .hmHead h2 {font-size:16px}
+ .hmBar small,.hmAxis {font-size:9px}
+ .hmCard .link svg.i {display:none}
+}
+@media (min-width:761px) and (max-height:940px) {
+ body[data-space=home] .wrap {padding-top:15px}
+ body[data-space=home] .vTitle {margin-bottom:14px}
+ .hmLayout {--hm-gap:13px}
+ .hmCard {padding-block:15px}
+ .hmChart {margin-block:20px 29px;height:clamp(100px,14vh,130px)}
+ .hmGrid {margin-block:14px;row-gap:11px}
+ .hmNumbers {margin-top:9px}
+ .hmConfig>.hmHead+div {margin-top:8px}
+ .hmYear {padding-top:10px}
+ .hmYear .hmNumbers {margin-top:8px}
+ .hmFootnote {margin-top:7px}
+}
+@media (min-width:761px) and (max-height:815px) {
+ body[data-space=home] .wrap {padding-top:10px}
+ body[data-space=home] .vTitle {margin-bottom:10px}
+ .hmLayout {--hm-gap:10px}
+ .hmCard {padding-block:12px}
+ .hmGrid {margin-block:11px;row-gap:8px}
+ .hmField>span,.hmGoal .select {min-height:36px}
+ .hmField input {padding-block:5px}
+ .hmInputs summary {padding-top:10px}
+ .hmBudget {margin-top:9px}
+ .hmChart {margin-block:16px 27px;height:100px}
+ .hmHead h2 {font-size:17px}
+ .hmNumbers,.hmYear .hmNumbers {margin-top:6px}
+ .hmYear {padding-top:8px}
+ .hmFootnote {margin-top:5px}
+ #homeOffer {margin-top:10px;padding-top:10px}
+ .hmTry {margin-top:10px}
+}
+@media(max-width:545px) {
+ body[data-space=home] .vPick {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ body[data-space=home] .vPick .select {padding-right:26px;background-position:right 6px center}
+}
+@media print {
+ .hmLayout {display:block}
+ .hmCard {break-inside:avoid}
+ .hmBar i {print-color-adjust:exact}
+}

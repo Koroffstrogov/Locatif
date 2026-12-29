@@ -2,6 +2,15 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 for(const k of ['engine','resale','regimes','sci','flux','circuits'])require('./'+k);
 const p=Engine.personal({...Engine.base,rules:Engine.rules()});
+test('Le budget du projet distingue apport, complément et réserve',()=>{
+ const labels=(phase,id=0,q=p)=>Circuits.plan(Flux.model(q,{},id,phase,1)).labels;
+ assert.equal(labels('buy').saving,'Apport');
+ assert.equal(labels('year').home,'Projet');
+ assert.equal(labels('year').saving,'Complément');
+ assert.equal(labels('sale').saving,'Réserve');
+ assert.equal(labels('year',0,{...p,rent:1900}).saving,'Réserve');
+ assert.equal(labels('year',4).home,'Foyer');
+});
 function near(a,b,tolerance=.005){
  assert.ok(Number.isFinite(a)&&Math.abs(a-b)<tolerance,a+' / '+b);
 }

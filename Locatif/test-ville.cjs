@@ -17,6 +17,7 @@ async function test(local){
   const read=async s=>(await p.locator(s).first().innerText()).replace(/\s/g,'');
   const hit=async k=>p.locator('[data-act="'+k+'"]:visible').first().click();
   await p.goto(pathToFileURL(path.resolve(file)).href);
+  await hit('go:learn');
   assert.equal(await p.locator('.vArchipelago').getAttribute('data-render'),local?'local':'three');
   assert.match(await read('[data-side=in]'),/81,7%/);
   assert.match(await read('[data-side=out]'),/74,2%/);

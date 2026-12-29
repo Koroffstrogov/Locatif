@@ -1,5 +1,5 @@
 LOCATIF V3.0
-Location longue durée · 28 décembre 2026
+Location longue durée · 29 décembre 2026
 
 PRISE EN MAIN DE LA V3.0
 
@@ -8,8 +8,27 @@ utilisent Three.js r158, intégré au fichier. Sans WebGL, une projection locale
 des mêmes décors prend le relais. La simulation et ses animations fonctionnent hors ligne.
 Les liens des sources officielles nécessitent Internet.
 
-Comprendre s’ouvre sur la première année de location. Au centre, le propriétaire
-est le foyer ou la SCI. Choisir présente les six montages. Achat ramène au
+Accueil s’ouvre sur la dernière simulation enregistrée. Saisir le prix, le loyer,
+l’apport et le prêt. Déplier Frais, travaux et charges pour ajuster les dépenses.
+Choisir un montage et une date de vente en haut. Ma configuration rappelle les
+hypothèses, notamment la mensualité du crédit et le profil fiscal de départ.
+
+Les barres comparent les entrées et les sorties de location chaque année. Cliquer
+sur une année pour voir son solde et les moyennes par mois. Tableau affiche la
+ventilation au centime. Les sommes ajoutées par le foyer sont séparées des loyers.
+En SCI, les transferts internes sont exclus du solde consolidé. Le bilan final
+compare tous les versements du foyer à ce qu’il récupère, revente comprise.
+
+Prix à négocier recherche le prix net vendeur maximal compatible avec l’objectif
+mensuel choisi. Je peux ajouter limite les versements des mois déficitaires.
+Je veux dégager recherche un excédent net sur la période. La moyenne sur le prêt
+s’arrête à la vente si elle précède la dernière échéance. Le prix ne tient pas
+compte du rendement d’un placement alternatif. Tester ce prix sur une copie
+conserve la simulation initiale.
+
+Comprendre reprend l’année choisie sur l’accueil. La maison centrale représente
+le projet ou la SCI. Le complément personnel peut venir des revenus courants.
+Choisir présente les six montages. Achat ramène au
 financement initial. Lecture parcourt le projet jusqu’à la vente. La frise marque
 les changements de situation familiale. La pause de la carte fige les mouvements.
 
@@ -117,8 +136,8 @@ Le bandeau indique le supplément d’IR et les prélèvements liés à la locat
 hors taxe foncière et cession. Fiscalité détaille la période après remboursement.
 
 Pour négocier, garder la valeur de marché actuelle. Pour une nouvelle annonce,
-choisir Suivre le prix d’achat. Les deux modes sont disponibles depuis l’accueil
-et Achat et crédit. La valeur de marché se compose au taux annuel de revente.
+choisir Suivre le prix d’achat. Les deux modes sont disponibles dans Achat et crédit.
+La valeur de marché se compose au taux annuel de revente.
 Les montants de vente saisis manuellement restent prioritaires à leur date.
 Négociation partage le taux du placement, la croissance, l’horizon et le budget.
 Tester sans modifier le projet permet d’isoler un essai. Reprendre les réglages
@@ -305,8 +324,9 @@ engine.js, resale.js, investment.js et deal.js portent les calculs. Le mode
 sans rules reproduit l’ancien moteur pour les contrôles historiques.
 policy.js et policy.css portent les réglages et la comparaison.
 Tests autonomes avec Node, depuis le dossier contenant le HTML
-node --test test-bridge.cjs test-flux.cjs test-circuits.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
+node --test test-accueil.cjs test-bridge.cjs test-flux.cjs test-circuits.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
 Test facultatif avec Playwright, Chromium et Node
+node test-accueil-ui.cjs
 node test-v3-ui.cjs
 node test-ville.cjs
 Placer le fichier Locatif-V2.2.html à côté de cette version pour inclure

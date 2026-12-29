@@ -39,7 +39,7 @@ const line=(label,val,sum=false)=>`<div class="line${sum?' sum':''}"><span>${lab
 const box=(title,body,note='',extra='')=>`<section class="box"> <div class="between"><h2>${title}</h2>${extra}</div>${note?`<p class="sub">${note}</p>`:''}${body}</section>`;
 const tabs=(k,options,active)=>`<div class="tabs">${Object.entries(options).map(([v,t])=>`<button data-act="${k}:${v}" aria-pressed="${active===v}" class="${active===v?'on':''}">${t}</button>`).join('')}</div>`;
 const kpi=(title,v,sub,i,highlight=false,unit='')=>`<div class="box kpi ${highlight?'hero':''}"><div class="between klabel"><span>${title}</span><span class="soft">${ic(i)}</span></div><div class="num">${v}${unit?'<small>'+unit+'</small>':''}</div><small>${sub}</small></div>`;
-const pages={project:['Mon projet','home'],learn:['Comprendre','cube'],duel:['Comparer','compare'],opt:['Optimiser','target'],sci:['SCI à l’IS','bank'],study:['Patrimoine','compare'],rules:['Hypothèses','settings'],audit:['Avant / après','compare'],deal:['Négociation','target'],invest:['Placement','wallet'],sale:['Revente','chart'],dash:['Vue d’ensemble','grid'],acq:['Achat et crédit','bank'],ope:['Location et charges','home'],timeline:['Frise chronologique','calendar'],tax:['Fiscalité','receipt'],schedule:['Échéancier','calendar'],solve:['Marche à l’envers','target'],compare:['Comparateur','compare'],projects:['Mes projets','folder'],info:['Méthode et sources','help']};
+const pages={home:['Accueil','home'],project:['Mon projet','settings'],learn:['Comprendre','cube'],duel:['Comparer','compare'],opt:['Optimiser','target'],sci:['SCI à l’IS','bank'],study:['Patrimoine','compare'],rules:['Hypothèses','settings'],audit:['Avant / après','compare'],deal:['Négociation','target'],invest:['Placement','wallet'],sale:['Revente','chart'],dash:['Vue d’ensemble','grid'],acq:['Achat et crédit','bank'],ope:['Location et charges','home'],timeline:['Frise chronologique','calendar'],tax:['Fiscalité','receipt'],schedule:['Échéancier','calendar'],solve:['Marche à l’envers','target'],compare:['Comparateur','compare'],projects:['Mes projets','folder'],info:['Méthode et sources','help']};
 const names={price:'Prix net vendeur',agency:'Commission d’agence',notary:'Frais de notaire',works:'Travaux initiaux',fees:'Garantie et dossier',down:'Apport personnel',term:'Durée du prêt',rate:'Taux nominal',insurance:'Assurance du prêt',rent:'Loyer hors charges',vacancy:'Vacance locative',gli:'Garantie loyers impayés',propertyTax:'Taxe foncière (TEOM incluse si renseignée)',pno:'Assurance du propriétaire',condo:'Copropriété totale',recovery:'Part récupérable',maintenance:'Entretien courant',management:'Gestion locative',rentGrowth:'Évolution des loyers',costGrowth:'Évolution des charges',tmi:'Taux marginal (TMI)',social:'Prélèvements sociaux',otherRent:'Autres loyers nus du foyer',extra:'Travaux ponctuels',extraYear:'Année des travaux',budget:'Effort maximal par mois'};
 const limits={term:[1,50],extraYear:[1,50],rate:[0,100],vacancy:[0,100],gli:[0,100],management:[0,100],recovery:[0,100],rentGrowth:[-20,25],costGrowth:[-20,25],tmi:[0,100],social:[0,100],budget:[-100000,100000]};
 const units={term:'ans',extraYear:'an',rate:'%',vacancy:'%',management:'%',gli:'%',recovery:'%',rentGrowth:'% / an',costGrowth:'% / an',tmi:'%',social:'%',pno:'€/mois',rent:'€/mois',insurance:'€/mois',maintenance:'€/mois',propertyTax:'€/an',condo:'€/an',otherRent:'€/an',budget:'€/mois'};
@@ -54,7 +54,7 @@ const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.ran
 const fresh=(name='Appartement · 140 000 €')=>({uid:id(),name,sci:Sci.clean(),p:{...E.base,rules:E.rules()},sale:{...Resale.defaults(),selected:25},investRate:Investment.defaultRate,budget:150,metric:'mean',variable:'price',notes:'',status:'À étudier'});
 function personalItem(){const x=fresh();x.p=E.personal(x.p);return x}
 const version='locatif.v1.1',blank=personalItem(),statusList=['À étudier','Visite prévue','Visité','Offre envisagée','Offre déposée','Acquis','Abandonné'];
-let projects=[blank],d=blank,p=d.p,r=studyProjection(),view='learn',year=1,graph='effort',period='years',db=null,useLocal=false,storage='Initialisation',isSaved=false,timer,watcher;
+let projects=[blank],d=blank,p=d.p,r=studyProjection(),view='home',year=1,graph='effort',period='years',db=null,useLocal=false,storage='Initialisation',isSaved=false,timer,watcher;
 function setCurrent(item){v3Session(item);scAt=1;scMode=0;invMetric='gain';saleMetric='gain';d=item;p=d.p;year=1;r=studyProjection()}
 const storageKey='base-v30',localKey='locatif.v3.0';
 const snapshot=()=>({version,current:d.uid,projects});
@@ -117,18 +117,18 @@ async function load(){
 }
 function renderNav(){
  const nav=keys=>keys.split(' ').map(k=>btn('go:'+k,pages[k][0],pages[k][1],v3Parent(view)===k?'on':'')).join('');
- $('rail').innerHTML=`<div class="brand"><svg aria-hidden="true" width="36" height="37" viewBox="0 0 36 37" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif<small>V3.0</small></div><nav aria-label="Espaces">${nav('project learn duel opt projects')}</nav><div class="railfoot"><div class="rule"></div>${btn('go:info','Méthode et sources','help','vNavFoot')}</div>`;
+ $('rail').innerHTML=`<div class="brand"><svg aria-hidden="true" width="36" height="37" viewBox="0 0 36 37" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif<small>V3.0</small></div><nav aria-label="Espaces">${nav('home project learn duel opt projects')}</nav><div class="railfoot"><div class="rule"></div>${btn('go:info','Méthode et sources','help','vNavFoot')}</div>`;
  $('toolbar').innerHTML=`<div class="crumb">${btn('menu','','menu','ico mobile','Navigation')}${btn('go:projects','Mes projets','folder','folder')}${ic('chev')}${btn('edit','<span class="ellipsis">'+safe(d.name)+'</span>','edit','name','Modifier la fiche du projet')}</div><div class="actions"><span id="state" class="row sm save-label">${isSaved?ic('check'):''}${storage}</span>${btn('guide','<span class="short">Guide</span>','help','btn guidebtn','Guide du simulateur')}${btn('export','Exporter','download','btn primary')}</div>`;
 }
 function header(){
- if(['project','learn','duel','opt'].includes(view)){v3Header();return}
+ if(['home','project','learn','duel','opt'].includes(view)){v3Header();return}
 
  const subtitles={sci:'De la trésorerie de la société à l’argent qui revient à ton foyer.',study:'Quatre régimes en direct et deux stratégies en SCI pour le même bien.',timeline:'Choisis une année pour y placer un événement ou ajuster ta tranche marginale d’imposition.',rules:'Ajuste les données incertaines à partir de tes devis, avis et justificatifs.',audit:'Compare les règles de la V1.4 et de la V3.0 avec le prêt et la date de revente du projet.',deal:'Quel prix respecte mon budget et me rapporte au moins autant que le placement ?',invest:'Que rapporte le même apport avec les mêmes versements mensuels ?',sale:'Combien me reste-t-il une fois le prêt soldé, l’apport et les versements déduits ?',dash:'Location nue · '+(p.regime==='reel'?'Régime réel':'Micro-foncier demandé')+' · Revente après '+yearsLabel(r.horizon),acq:'Que dois-je emprunter une fois les frais ajoutés et mon apport déduit ?',ope:'Que me reste-t-il du loyer pour payer le prêt et les impôts ?',tax:'Retrouve le coût fiscal de la location et les hypothèses de ton foyer.',schedule:'Suis le remboursement du prêt et les entrées et sorties d’argent.',solve:'Quel prix, quel apport ou quel loyer me permet de respecter mon budget ?',compare:'Même logement et mêmes hypothèses de location pour chaque financement.',projects:'Les dossiers sont conservés dans le navigateur de cet appareil.',info:'Hypothèses, limites de la simulation et données du classeur.'};
  let action=view==='sci'&&d.sciLoan?btn('sc-edit','Prêt propre à la SCI','bank'):['sci','study','timeline','dash','acq','ope','tax','schedule','solve','sale','invest','deal','rules','audit'].includes(view)?loanSelect():view==='projects'?btn('import','Importer','upload')+btn('new','Nouveau projet','plus','btn primary'):view==='compare'?btn('go:acq','Modifier le prêt','settings'):btn('reference','Recharger le cas Excel','copy');
  $('heading').innerHTML=`<div class="top between"><div class="pageHero">${['acq','ope','tax','solve','schedule','compare','sale','invest'].includes(view)?illustr(({acq:0,ope:1,tax:2,solve:3,schedule:2,compare:0,sale:0,invest:3})[view]):''}<div><h1>${view==='dash'?'Mon projet en clair':view==='sale'?'Mon gain à la revente':view==='invest'?'<span class="invTitle">Immobilier ou placement ?</span>':pages[view][0]}</h1><p class="sub">${subtitles[view]}</p></div></div><div class="row">${action}</div></div>`+holdBar();
 }
 function alerts(){
- if(['project','learn','duel','opt'].includes(view)){$('alert').innerHTML='';return}
+ if(['home','project','learn','duel','opt'].includes(view)){$('alert').innerHTML='';return}
 
  const visible=!['projects','info','compare'].includes(view);
  const fiscal=r.errors.some(s=>/TMI|imposition|tranche/.test(s));
@@ -831,7 +831,7 @@ function info(){
 /*V3*/
 /*SCIUI*/
 /*PATRIMOINE*/
-const views={project:v3Project,learn:v3Learn,duel:v3Compare,opt:v3Optim,sci:sciPage,study:studyPage,timeline:timelinePage,rules:policyPage,audit:auditPage,deal:dealPage,invest:investmentPage,sale:salePage,dash:dashboard,acq:acquisition,ope:operation,tax,schedule,compare,solve:solvePage,projects:projectsView,info};
+const views={home:homePage,project:v3Project,learn:v3Learn,duel:v3Compare,opt:v3Optim,sci:sciPage,study:studyPage,timeline:timelinePage,rules:policyPage,audit:auditPage,deal:dealPage,invest:investmentPage,sale:salePage,dash:dashboard,acq:acquisition,ope:operation,tax,schedule,compare,solve:solvePage,projects:projectsView,info};
 function paintSliders(){
  all('[data-slide]').forEach(el=>{
   const k=el.dataset.slide,v=p[k];el.value=v;el.style.setProperty('--progress',100*(v-Number(el.min))/Math.max(.0000001,Number(el.max)-Number(el.min))+'%');
@@ -840,11 +840,12 @@ function paintSliders(){
  });
 }
 function render(){
- v3Dispose();watcher?.disconnect();E.sync(p);r=studyProjection();year=Math.min(year,r.horizon);
+ homeCancel();v3Dispose();watcher?.disconnect();E.sync(p);r=studyProjection();year=Math.min(year,r.horizon);
  renderNav();header();alerts();
  document.body.dataset.space=view;
  if(v3Parent(view)!==view&&view!=='info')$('heading').insertAdjacentHTML('afterbegin','<div class="vReturn">'+btn('go:'+v3Parent(view),'Retour · '+pages[v3Parent(view)][0],'chev','link')+'</div>');
  $('page').innerHTML=(view==='duel'&&r.errors.length?v3Error():views[view]())+(!['projects','info'].includes(view)?'<p class="foot">Estimation indicative · situation individuelle simplifiée, règles 2026 supposées constantes. '+btn('go:info','Méthode et limites','','link')+'</p>':'');
+ if(view==='home')homeUpdate(true);
  if(view==='learn')v3Mount();if(view==='project')paintSliders();priceExtras();if(view==='timeline')alignTimeline();if(view==='rules')syncOptions();if(view==='sale')highlightPresets();if(view==='invest')updateRateWidgets();
  if($('plot')){
   paintSliders();drawGraph();
@@ -853,6 +854,7 @@ function render(){
 }
 function refresh(){demoTax=false;updateDeed();
  r=studyProjection();year=Math.min(year,r.horizon);alerts();header();priceExtras();if(v3Parent(view)!==view&&view!=='info')$('heading').insertAdjacentHTML('afterbegin','<div class="vReturn">'+btn('go:'+v3Parent(view),'Retour · '+pages[v3Parent(view)][0],'chev','link')+'</div>');
+ if(view==='home')homeUpdate();
  if(view==='project'){const sl=document.querySelector('[data-slide=down]');if(sl)sl.max=Math.max(p.down,r.cost);paintSliders();$('vQuickSummary').innerHTML=v3Summary()}
  if(view==='dash'){
   const sl=document.querySelector('[data-slide=down]');if(sl)sl.max=Math.max(p.down,r.cost);
@@ -882,7 +884,7 @@ function edit(item){
   e.preventDefault();const title=$('title').value.trim();if(!title){$('title').focus();return}
   const x=item||($('model').value==='active'?duplicate(d,'Copie'):$('model').value==='blank'?newListing():personalItem());
   x.name=title;x.notes=$('notes').value;x.status=$('status').value;$('dialog').close();
-  if(creating)add(x,'acq');else{save();render()}
+  if(creating)add(x,'home');else{save();render()}
  };
 }
 function confirmDo(question,body,label,action){
@@ -928,6 +930,7 @@ function quoteEdit(index){
 function handler(a){
  const [k,v]=a.split(':'),item=projects.find(x=>x.uid===v);
  if(k.startsWith('bridge'))return v3CompareAction(k,v);
+ if(k.startsWith('home'))return homeAction(k,v);
  if(k.startsWith('v3'))return v3Act(k,v);
  if(k.startsWith('sc-'))return scAction(k,v);
  if(k==='advanced')return editFiscal();if(k==='fy21'){demoTax=false;return pickFiscal(+v)}
@@ -958,7 +961,7 @@ function handler(a){
  case 'saleReset':return confirmDo('Réinitialiser la revente ?','Les prix, les frais et les impôts saisis pour la revente seront effacés. Les autres paramètres restent inchangés.','Réinitialiser',()=>{d.sale={...Resale.defaults(),selected:d.sale.selected};saleMetric='gain';render();save()});
  case 'go':return go(v);
  case 'learn':return teach(+v);
- case 'guide':if(['project','learn','duel','opt'].includes(view))return v3Guide();{const t=AideLoc.guide(p,r,year);show(t.title,t.html);return}
+ case 'guide':if(['home','project','learn','duel','opt'].includes(view))return v3Guide();{const t=AideLoc.guide(p,r,year);show(t.title,t.html);return}
  case 'help':{if(v==='outgoings')return show('Les dépenses du logement',expenseArt(r.years[year-1])+btn('go:ope','Détailler les charges','','link'));const t=AideLoc.detail(v,p,r,year,d.budget);if(t)show(t.title,t.html);return}
  case 'loanYr':year=+v;if(view==='dash')updateYear();else {render();document.querySelector('.loanCol.selected')?.focus({preventScroll:true})}return;
  case 'match':matchKey=v;render();return;
@@ -971,7 +974,7 @@ function handler(a){
  case 'import':$('dialog').close();$('reader').click();return;
  case 'csv':case 'print':case 'json':
   $('dialog').close();try{if(k==='json'){v3Remember();downloadJSON()}else if(k==='print'){const s=sales();ExportLoc.print(p,r,d.name,s,compareInvestment(s))}else ExportLoc.csv(p,r,d.name)}catch(e){show('Export impossible',notice(safe(e.message),'danger'))}return;
- case 'open':return current(item);
+ case 'open':return current(item,'home');
  case 'copy':return add(duplicate(item,'Copie'));
  case 'reference':return add(fresh());
  case 'edit':return edit(item||d);

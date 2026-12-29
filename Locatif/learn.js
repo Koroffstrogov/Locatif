@@ -101,8 +101,10 @@ function v3SummaryText(m){
   const owner=m.sci?'La SCI':'Le foyer';
   if(m.effort>.005){
    title=cash(m.effort/12)+' par mois';
-   const share=rent&&outgoing.total?'Les loyers représentent '+pct(100*rent/income.total,1)+' des '+(income.rows.some(f=>f.relief)?'ressources. ':'entrées. '):'';
-   note=share+(m.sci?'Le foyer avance ':'Le foyer ajoute ')+cash(m.effort)+' sur l’année.';
+   const share=rent&&outgoing.total?'Les loyers représentent '+pct(100*rent/income.total,1)+' du financement. ':'';
+   note=share+(m.sci?'Le foyer avance ':'Tu ajoutes ')+cash(m.effort)+' sur l’année.';
+   if(!m.sci&&Math.abs((income.total-rent)*m.plan.divisor-m.effort)<.005)
+    note='Sur l’année, tu encaisses '+cash(rent*m.plan.divisor)+' de loyers et tu ajoutes '+cash(m.effort)+' de ta poche.';
   }else if(m.sci){
    title=cash(m.row.cash)+' dans la SCI';
    note='Le foyer récupère '+cash(m.row.div-m.row.divTax+m.row.repay)+' nets sur l’année.';
@@ -120,9 +122,9 @@ function v3Distribution(group,plan){
  const {side,rows,total}=group;
  if(!rows.length)return '';
  const input=side==='in',other=side==='other';
- const label=other?'Fiscalité du foyer':input?(rows.some(f=>f.relief)?'Ressources':'Entrées'):'Sorties';
+ const label=other?'Fiscalité du foyer':input?(rows.some(f=>f.relief||f.actor==='saving'||f.actor==='home')?'Financement':'Entrées'):'Sorties';
  const slices=rows.map(f=>`<i style="width:${100*f.share}%;background:${f.color}"></i>`).join('');
- const owner=plan.hub==='sci'?' de la SCI':' du foyer';
+ const owner=plan.hub==='sci'?' de la SCI':' du projet';
  return `<section class="vBreakdown" data-side="${side}">
  <div class="vGroupHead"><h3>${label}${other?'':owner}</h3><b>${v3Amount(total)}</b></div>
  <div class="vSplit" aria-hidden="true">${slices}</div>
@@ -142,8 +144,8 @@ function v3Lesson(m,line){
   note='Cette somme est payée par le foyer sur les sommes reçues de la SCI. Elle est comptée à part des sorties de la société.';
  }else{
   const group=line.side==='in'?m.plan.income:m.plan.outgoing;
-  const what=group.rows.some(f=>f.relief)?'des ressources':side;
-  note=v3Share(line.share)+' '+what+(m.sci?' de la SCI. ':' du foyer. ');
+  const what=line.side==='in'&&group.rows.some(f=>f.relief||f.actor==='saving'||f.actor==='home')?'du financement':side;
+  note=v3Share(line.share)+' '+what+(m.sci?' de la SCI. ':' du projet. ');
   if(m.phase==='year'&&line.to==='bank'){
    const principal=m.capitalPaid/divisor;
    note+=principal?'Sur 100 € versés à la banque, '+cash(100*principal/line.amount)+' réduisent la dette. Le reste paie les intérêts, l’assurance et les frais éventuels.':'Les frais bancaires ne réduisent pas la dette.';
