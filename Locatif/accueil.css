@@ -1,6 +1,6 @@
 /* Saisie, flux du bien et résultat personnel de la même simulation. */
 .hmLayout {
- --hm-in:#0c937c;--hm-out:#e58654;--hm-gap:16px;--hm-pad:clamp(16px,1.5vw,25px);
+ --hm-in:#0c937c;--hm-loan:#4075ce;--hm-costs:#ee951e;--hm-taxes:#c84a74;--hm-gap:16px;--hm-pad:clamp(16px,1.5vw,25px);
  display:grid;grid-template-columns:clamp(324px,28vw,404px) minmax(0,1fr);
  gap:var(--hm-gap);align-items:start;color:#153a37;
 }
@@ -52,7 +52,32 @@
 .hmTotals {margin-top:16px}
 .hmTotals strong {font-weight:690;font-size:clamp(23px,2.05vw,34px)}
 .hm-in span::before,.hm-out span::before {content:"";width:10px;height:10px;border-radius:3px;background:var(--hm-in)}
-.hm-out span::before {background:var(--hm-out)}
+.hm-out span::before {background:linear-gradient(to top,var(--hm-loan) 40%,var(--hm-costs) 40% 70%,var(--hm-taxes) 70%)}
+.hmCosts {border-top:1px solid #e3ebe5;padding-top:12px}
+.hmCosts p {font-size:12px;margin-top:3px;color:#526962}
+#homeCosts {font-size:16px;color:#904d09}
+#homeCosts:empty {display:none}
+#homeCosts svg.i {width:15px;height:15px}
+.hmCostLink {font-size:inherit;font-weight:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.hmCostLink:hover,#homeCosts:hover {text-decoration:underline}
+.hmQuote {margin-top:5px}
+.hmCosts .hmGrid {margin-top:10px}
+.hm-loan {--segment:var(--hm-loan)}
+.hm-costs {--segment:var(--hm-costs)}
+.hm-taxes {--segment:var(--hm-taxes)}
+.hmSplit {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;margin-top:10px;border-top:1px solid #e5ece8;padding-top:9px}
+.hmPart {display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap;font-size:13px;overflow-wrap:anywhere}
+.hmPart span,.hmTip span {display:flex;align-items:center;gap:6px}
+.hmPart span::before,.hmTip span::before,.hmCosts h2::before {content:"";width:10px;height:10px;border-radius:3px;background:var(--segment)}
+.hmCosts h2::before {display:inline-block;background:var(--hm-costs);margin-right:7px;vertical-align:2px}
+.hmPart small {flex-basis:100%;font-size:12px;color:#526962}
+.hmTip span {font-size:12px}
+#homeFlows {container:flows/inline-size}
+@container flows (max-width:510px) {
+ .hmSplit {column-gap:5px}
+ .hmPart {display:grid;gap:1px;font-size:12px}
+ .hmPart small {font-size:clamp(9px,3.2cqw,12px)}
+}
 .hmPlus {color:#087963}
 .hmMinus {color:#b24c2f}
 .hmFootnote {margin:10px 0 0}
@@ -62,12 +87,12 @@
  background:linear-gradient(to bottom,#e2eae6 1px,transparent 1px) 0 0/100% 33.333%}
 .hmBar {position:relative;display:flex;gap:6%;justify-content:center;align-items:flex-end;width:100%;height:100%;border-radius:4px 4px 0 0;min-width:0;padding:0}
 .hmBar i {display:block;width:35%;max-width:29px;background:var(--hm-in);border-radius:3px 3px 0 0}
-.hmBar i+i {background:var(--hm-out)}
+.hmBar .hmStack {display:flex;flex-direction:column-reverse;overflow:hidden;background:none}
+.hmStack span {flex:none;background:var(--segment)}
 .hmBar small {position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:11px;color:#5a726c;font-weight:480}
 .hmBar[aria-pressed=true],.hmBar:hover,.hmBar:focus-visible {background:#e2ede7;box-shadow:0 3px #0f443c}
 .hmBar[aria-pressed=true] small {font-weight:750;color:#13493d}
-.hmBar[aria-pressed=true] i {background:#066959}
-.hmBar[aria-pressed=true] i+i {background:#c45d34}
+.hmBar[aria-pressed=true] i {filter:brightness(.85)}
 .hmTip {pointer-events:none;position:absolute;bottom:65%;left:50%;transform:translateX(calc(-1 * var(--hm-offset)));display:none;text-align:left;white-space:nowrap;padding:9px 12px;font-weight:450;background:#103834;color:white;line-height:1.55;border-radius:10px;box-shadow:0 3px 15px #172e3224;z-index:2;font-size:12px}
 .hmTip b {display:block;color:#dbf8a9}
 .hmBar:focus-visible .hmTip {display:block}
@@ -253,5 +278,5 @@
 @media print {
  .hmLayout {display:block}
  .hmCard {break-inside:avoid}
- .hmBar i {print-color-adjust:exact}
+ .hmBar i,.hmStack span,.hmPart span::before {print-color-adjust:exact}
 }

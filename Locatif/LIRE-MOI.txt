@@ -9,11 +9,14 @@ des mêmes décors prend le relais. La simulation et ses animations fonctionnent
 Les liens des sources officielles nécessitent Internet.
 
 Accueil s’ouvre sur la dernière simulation enregistrée. Saisir le prix, le loyer,
-l’apport et le prêt. Déplier Frais, travaux et charges pour ajuster les dépenses.
+l’apport et le prêt. Le bloc Charges affiche la moyenne mensuelle de la première
+année. Cliquer sur ce montant pour voir les postes de dépenses. Déplier Autres
+charges, impôts et frais pour ajuster la taxe foncière, la gestion et les travaux.
 Choisir un montage et une date de vente en haut. Ma configuration rappelle les
 hypothèses, notamment la mensualité du crédit et le profil fiscal de départ.
 
-Les barres comparent les entrées et les sorties de location chaque année. Cliquer
+Les barres vertes indiquent les entrées. Les sorties se répartissent entre
+crédit en bleu, charges nettes en orange et impôts en rose. Cliquer
 sur une année pour voir son solde et les moyennes par mois. Tableau affiche la
 ventilation au centime. Les sommes ajoutées par le foyer sont séparées des loyers.
 En SCI, les transferts internes sont exclus du solde consolidé. Le bilan final

@@ -17,6 +17,8 @@ Les sauvegardes du navigateur restent locales. Utilisez l’export JSON pour les
 
 ## Lire la simulation
 
+Le bloc **Charges** affiche la moyenne mensuelle de la première année. Cliquez sur ce montant ou sur **Charges** dans le graphique pour détailler les dépenses. Les entrées sont en vert. Chaque barre de sorties regroupe le crédit avec assurance en bleu, les charges nettes en orange et les impôts, taxe foncière comprise, en rose.
+
 Sur l’accueil, cliquez sur une année du graphique pour afficher ses entrées, ses sorties et son solde, avec les moyennes par mois. Le bouton **Tableau** affiche les montants au centime. Le solde locatif exclut les versements personnels. Le bilan après revente compare ce que le foyer a versé, apport compris, à ce qu’il récupère.
 
 Dans **Prix à négocier**, sélectionnez le complément mensuel maximal ou l’excédent net visé et la période de calcul. Le prix plafond est exprimé en euros entiers, net vendeur. L’objectif porte sur la période de location. L’écran **Optimiser** permet aussi de tenir compte du rendement d’un placement pour négocier en location nue. Pour vérifier le résultat sans écraser le bien initial, sélectionnez **Tester ce prix sur une copie** lorsqu’une baisse est nécessaire.

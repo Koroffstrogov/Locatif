@@ -29,14 +29,20 @@ function homeInputs(){
    ${homeField('price')}${homeField('rent',v3Regime===2||v3Regime===3?'Loyer de base HC':'Loyer hors charges')}
    ${credit}
   </div>
-  <details id="homeDetails"><summary>Frais, travaux et charges${ic('chev')}</summary>
+  <div class="hmCosts">
+   <div class="hmHead"><h2>Charges</h2><button id="homeCosts" data-act="homeCosts:1" aria-label="Détail des charges de la première année"></button></div>
+   <p>Première année, hors crédit et impôts.</p>
    <div class="hmGrid">
-    ${homeField('agency','Agence')}${p.deed?.auto?`<div class="hmAuto">Notaire estimé${btn('go:acq','<span id="deedTotal">'+cash(p.notary)+'</span>','edit','link')}</div>`:homeField('notary')}
-    ${homeField('works')}${custom?'':homeField('fees','Frais de prêt')}
-    ${homeField('propertyTax','Taxe foncière')}${homeField('vacancy','Vacance')}
     ${homeField('condo','Copropriété')}${homeField('recovery','Part récupérable')}
     ${homeField('maintenance','Entretien')}${homeField('pno','Assurance PNO')}
+   </div>
+  </div>
+  <details id="homeDetails"><summary>Autres charges, impôts et frais${ic('chev')}</summary>
+   <div class="hmGrid">
+    ${homeField('propertyTax','Taxe foncière')}${homeField('vacancy','Vacance')}
     ${homeField('gli','Loyers impayés')}${homeField('management','Gestion locative')}
+    ${homeField('agency','Agence')}${p.deed?.auto?`<div class="hmAuto">Notaire estimé${btn('go:acq','<span id="deedTotal">'+cash(p.notary)+'</span>','edit','link')}</div>`:homeField('notary')}
+    ${homeField('works')}${custom?'':homeField('fees','Frais de prêt')}
     ${homeField('rentGrowth','Hausse du loyer')}${homeField('costGrowth','Hausse des charges')}
    </div>
    <div class="hmHead">${btn('go:acq','Achat et crédit','bank','link')}${btn('go:ope','Location','home','link')}</div>
@@ -48,6 +54,7 @@ function homeBudget(){
  const options={mean:'En moyenne sur le prêt',first:'Moyenne de la première année',peak:'Moyenne de l’année la plus coûteuse',month:'Chaque mois, travaux compris'};
  return `<section class="hmCard hmGoal">
   <div class="hmHead"><h2>Prix à négocier</h2>${btn('homeHelp','','help','hmHelp','Comment est calculé ce prix ?')}</div>
+  <div id="homeCap" aria-live="polite"></div>
   <div class="hmBudget">
    ${choice('Objectif mensuel',{max:'Je peux ajouter',min:'Je veux dégager'},homeSurplus?'min':'max','','id="homeDirection"')}
    <label class="hmField"><span><input type="number" required aria-label="Objectif en euros par mois" inputmode="decimal" min="0" max="100000" step="any" id="homeLimit" value="${abs(d.budget)}"><small>€/mois</small></span></label>
@@ -82,12 +89,13 @@ function homePrice(){
   }
   const discount=p.price-price;
   const reduction=discount>.004?`Baisse de <b>${eur(discount,Number.isInteger(discount)?0:2)}</b> (${pct(discount*100/p.price,1)})`:'Le prix saisi respecte ton objectif.';
-  el.innerHTML=`<div class="hmQuote"><strong>${eur(price)}</strong><span>net vendeur<br>maximum</span></div>
-   <div class="hmDiscount">${reduction}</div>${today}
+  $('homeCap').innerHTML=`<div class="hmQuote"><strong>${eur(price)}</strong><span>net vendeur<br>maximum</span></div>`;
+  el.innerHTML=`<div class="hmDiscount">${reduction}</div>${today}
    ${discount>.004?btn('homeTry','Tester ce prix sur une copie','copy','hmTry'):''}`;
  }catch(e){el.textContent=e.message}
 }
 function homeSchedule(immediate=false){
+ $('homeCap').textContent='';
  clearTimeout(homeTimer);
  homeQuote=null;
  if(!homeData)return;
@@ -124,6 +132,41 @@ function homeNumbers(y,total=false){
   `<div class="hmNumber hm-${key}"><span>${label}</span><strong class="${key==='net'?(value<-.005?'hmMinus':'hmPlus'):''}" title="${cash(value)}">${key==='net'&&value>=.5?'+':''}${eur(value)}</strong>${total?'':'<small>'+(key==='net'&&value>=.06?'+':'')+eur(value/12,2)+' / mois</small>'}</div>`
  ).join('')}</div>`;
 }
+const homeExpenses=[['loan','Crédit'],['costs','Charges'],['taxes','Impôts']];
+function homeSplit(y,total=false){
+ return `<div class="hmSplit ${total?'hmCumulative':''}">${homeExpenses.map(([key,label])=>{
+  const cost=key==='costs';
+  return `<div class="hmPart hm-${key}"><span>${cost?btn('homeCosts:'+(total?'all':y.n),label,'','hmCostLink'):label}</span><b title="${cash(y[key])}">${eur(y[key])}</b>${total?'':'<small>'+cash(y[key]/12)+' / mois</small>'}</div>`;
+ }).join('')}</div>`;
+}
+function homeCostDetail(period){
+ const {years,p,proj,scenario,sci}=homeData;
+ const list=period==='all'?years:[years[+period-1]];
+ const rows={};
+ function add(label,value){rows[label]=(rows[label]||0)+value}
+ for(const y of list){
+  const i=y.n-1,b=scenario.annual[i],entry=proj.years[i],factor=(1+p.costGrowth/100)**i;
+  add('Copropriété après récupération',entry.condo);
+  add('Entretien et réserve',12*p.maintenance*factor);
+  add('Assurance propriétaire',12*p.pno*factor);
+  add('Garantie loyers impayés',entry.gli);
+  add('Gestion locative',entry.rent*p.management/100);
+  add('Travaux hors réserve déjà constituée',entry.extra);
+  if(sci)add('Frais propres à la SCI',b.expenses);
+  else{
+   add('Comptabilité',b.books);
+   add('Renouvellement du mobilier',b.refresh);
+  }
+ }
+ const total=list.reduce((s,y)=>s+y.costs,0);
+ show('Charges · '+(period==='all'?yearsLabel(years.length):list[0].date),`<div class="hmReceipt">
+  ${Object.entries(rows).filter(([,v])=>v>.004).map(([label,v])=>'<div><span>'+label+'</span><b>'+cash(v)+'</b></div>').join('')}
+  <div class="hmSum"><span>Charges nettes</span><b>${cash(total)}</b></div>
+  <div><span>Moyenne par mois</span><b>${cash(total/(12*list.length))}</b></div>
+  <p>La taxe foncière figure dans les impôts. L’assurance du prêt est comprise dans le crédit.</p>
+  ${btn('go:ope','Location et charges','settings','link')}
+ </div>`);
+}
 function homeGraph(a){
  const {years}=a, n=years.length;
  const max=Math.max(1,...years.map(y=>Math.max(y.income,y.out)));
@@ -136,11 +179,11 @@ function homeGraph(a){
   <div class="hmPlot" style="--hm-n:${n}">
    ${years.map(y=>{
     const label=(y.n-1)%gap===0&&n-y.n>=gap*.67||y.n===n;
-    const desc=y.date+' · entrées '+cash(y.income)+' · sorties '+cash(y.out)+' · solde '+signed(y.net);
+    const desc=y.date+' · entrées '+cash(y.income)+' · sorties '+cash(y.out)+' · '+homeExpenses.map(([k,label])=>label+' '+cash(y[k])).join(' · ')+' · solde '+signed(y.net);
     return `<button type="button" class="hmBar" aria-label="${desc}" aria-pressed="${y.n===homeYear}" data-act="homeYear:${y.n}">
-     <i style="height:${100*y.income/top}%"></i><i style="height:${100*y.out/top}%"></i>
+     <i style="height:${100*y.income/top}%"></i><i class="hmStack" style="height:${100*y.out/top}%">${homeExpenses.map(([k])=>`<span class="hm-${k}" style="height:${y.out?100*y[k]/y.out:0}%"></span>`).join('')}</i>
      ${label?'<small>'+y.date+'</small>':''}
-     <span class="hmTip" aria-hidden="true" style="--hm-offset:${(y.n-.5)/n*100}%"><b>${y.date}</b>Entrées ${eur(y.income)}<br>Sorties ${eur(y.out)}<br>Solde ${eur(y.net)}</span>
+     <span class="hmTip" aria-hidden="true" style="--hm-offset:${(y.n-.5)/n*100}%"><b>${y.date}</b>Entrées ${cash(y.income)}<br>Sorties ${cash(y.out)}${homeExpenses.map(([k,label])=>`<span class="hm-${k}">${label} ${cash(y[k])}</span>`).join('')}Solde ${signed(y.net)}</span>
     </button>`;
    }).join('')}
   </div>
@@ -156,12 +199,14 @@ function homeYearDetail(a){
   ${btn('homeLearn','Comprendre','cube','link','Suivre les flux de '+y.date)}
  </div>
  ${homeNumbers(y)}
+ ${homeSplit(y)}
  ${abs(note)>.005?'<p class="hmFootnote">'+text+'</p>':''}`;
 }
 function homeFlows(a){
  return `<section class="hmCard" id="homeFlows">
   <div class="hmHead"><h2>Location sur ${yearsLabel(a.years.length)}</h2>${btn('homeTable','Tableau','grid','link','Voir toutes les années')}</div>
   ${homeNumbers(a.total,true)}
+  ${homeSplit(a.total,true)}
   ${homeGraph(a)}
   <div class="hmYear" id="homeYearDetail">${homeYearDetail(a)}</div>
   ${a.total.relief>.005||a.sci?'<p class="hmFootnote">'+(a.sci?'SCI et foyer réunis, hors transferts entre les deux. ':'')+(a.total.relief>.005?'Les entrées incluent '+cash(a.total.relief)+' d’économies d’impôt.':'')+'</p>':''}
@@ -322,6 +367,7 @@ function homeConfig(a){
 function homeUpdate(first=false){
  homeCancel();
  const panel=$('homeResults');
+ $('homeCosts').textContent=$('homeCap').textContent='';
  document.querySelector('.hmLeft .hmConfig')?.remove();
  if(first){
   $('homeLimit').oninput=e=>homeGoalChange(e.target);
@@ -343,6 +389,7 @@ function homeUpdate(first=false){
   if(!p.price)throw Error('Saisis le prix net vendeur et le loyer mensuel pour démarrer ta simulation.');
   const a=Accueil.project(p,d,v3Regime);
   homeData=a;
+  $('homeCosts').innerHTML=cash(a.years[0].costs/12)+' / mois'+ic('chev');
   homeYear=Math.min(homeYear,a.years.length);
   const warnings=[];
   if(a.sci&&a.last.shortfall>.005)warnings.push('La vente laisse un manque de '+eur(a.last.shortfall)+' dans la SCI.');
@@ -376,6 +423,7 @@ function homeAction(k,v){
   return;
  }
  if(k==='homeTable')return homeTable();
+ if(k==='homeCosts')return homeCostDetail(v);
  if(k==='homeResale')return homeResale(+v);
  if(k==='homeCompare')return homeCompare(+v);
  if(k==='homeTerm'){
