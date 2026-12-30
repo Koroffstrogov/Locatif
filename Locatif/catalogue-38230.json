@@ -1,0 +1,3093 @@
+{
+  "version": "locatif.v1.1",
+  "current": "sample-P1-20261229",
+  "projects": [
+    {
+      "uid": "sample-P1-20261229",
+      "catalogVersion": 3,
+      "name": "P1 · Pont-de-Chéruy · T3 53 m² · Duplex loué",
+      "status": "À étudier",
+      "p": {
+        "price": 125000,
+        "agency": 0,
+        "notary": 10898.33,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 30.6,
+        "rent": 630,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 850,
+        "condo": 950,
+        "recovery": 25.263157894736842,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 10000,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 125000,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · P1 · Orpi · Immo Pontois\nANNONCE · Pont-de-Chéruy · T3 · 53 m² · DPE / GES E / C · 125 000 €. Deux chambres, dernier étage sans ascenseur. Pompe à chaleur de 2024. Loyer en cours de 650 € sans distinction HC ou CC.\nACHAT · Prix de vente affiché de 125 000 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 630 € HC/mois (hypothèse). L’annonce de vente mentionne 650 € sans préciser HC ou CC. Hypothèse CC avec 20 € de provisions observées sur un autre duplex Orpi à Pont (55 m², 760 € HC). Demander la quittance. Si les 650 € sont déjà HC, retenir ce montant.\nCOPRO · 950 €/an (médiane au m² de C3, P4 et C4, arrondi à 50 €). Provision supposée de 20 €/mois. Part récupérable estimée à 25,26 % du budget.\nTAXE FONCIÈRE · 850 €/an (au prorata de P2, 997 € pour 64 m², arrondi à 50 €).\nTRAVAUX · 10 000 € en année 7 (2033), non déduits fiscalement. Test de financement sans devis.\nESTIMATIONS · Taxe foncière et copropriété selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Demander bail, quittance et DPE complet. Chiffrer une amélioration énergétique avant 2034. Le montant réservé ne garantit aucun changement de classe.\nVente · https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/\nAutre diffusion à recouper · https://www.seloger.com/annonces/achat/appartement/pont-de-cheruy-38/236522197.htm\nOrpi · T3 de 55 m² · 760 € HC + 20 € · https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 125000,
+        "auto": [
+          "propertyTax",
+          "condo"
+        ]
+      },
+      "listing": {
+        "example": "sample-P1-20261229",
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+        "seen": "2026-12-29",
+        "town": "Pont-de-Chéruy",
+        "area": 53,
+        "carrez": null,
+        "rooms": 3,
+        "dpe": "E",
+        "ges": "C",
+        "annexes": "",
+        "occupancy": "rented",
+        "lease": "",
+        "workPlan": "Pompe à chaleur de 2024. Demander le DPE complet et chiffrer une amélioration énergétique avant 2034. Aucun gain de classe garanti. 10 000 € en année 7 (2033), non déduits fiscalement. Test de financement sans devis.",
+        "checks": [],
+        "mode": "cc",
+        "provision": 20,
+        "recoveryMode": "provision",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 125 000 €. Les honoraires sont à la charge du vendeur.",
+            "original": 125000,
+            "at": 125000,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon Orpi. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "L’annonce de vente mentionne 650 € sans préciser HC ou CC. Hypothèse CC avec 20 € de provisions observées sur un autre duplex Orpi à Pont (55 m², 760 € HC). Demander la quittance. Si les 650 € sont déjà HC, retenir ce montant.",
+            "original": 630,
+            "at": 630,
+            "url": "https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "estimated",
+            "detail": "Médiane des trois annonces au m² des deux communes. Environ 18,28 €/m²/an × 53 m², soit 950 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. Budget total avant récupération. Demander le décompte du syndic et la répartition des charges.",
+            "original": 950,
+            "at": 950,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Une seule annonce, sans fourchette. Environ 15,58 €/m²/an × 53 m², soit 850 €/an après arrondi aux 50 € les plus proches. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 850,
+            "at": 850,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "Provision supposée de 20 €/mois × 12 divisée par le budget annuel estimé. La régularisation des charges peut donner un autre résultat.",
+            "original": 25.263157894736842,
+            "at": 25.263157894736842,
+            "url": "https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+            "date": "2026-12-29"
+          },
+          "provision": {
+            "state": "estimated",
+            "detail": "Provision empruntée à l’annonce d’un autre duplex T3 de Pont-de-Chéruy. Demander la quittance du bien vendu.",
+            "original": 20,
+            "at": 20,
+            "url": "https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "estimated",
+            "detail": "10 000 € en année 7 (2033), non déduits fiscalement. Test de financement sans devis.",
+            "original": 10000,
+            "at": 10000,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 10898.33,
+            "at": 10898.33,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 30.6,
+            "at": 30.6,
+            "url": "",
+            "date": ""
+          },
+          "rentCC": {
+            "state": "estimated",
+            "detail": "Le montant de 650 € est annoncé sans mention HC ou CC. Il est traité ici comme charges comprises, à vérifier sur la quittance.",
+            "original": 650,
+            "at": 650,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+            "date": "2026-12-29"
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Septième année du scénario, soit 2033. Calendrier indicatif sans devis.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "dpe": "confirmed",
+          "ges": "confirmed",
+          "occupancy": "confirmed",
+          "workPlan": "estimated"
+        }
+      }
+    },
+    {
+      "uid": "sample-P2-20261229",
+      "catalogVersion": 3,
+      "name": "P2 · Pont-de-Chéruy · T3 64 m² · Balcon en centre-ville",
+      "status": "À étudier",
+      "p": {
+        "price": 163000,
+        "agency": 0,
+        "notary": 13701.7,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 40.8,
+        "rent": 750,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 997,
+        "condo": 1150,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 163000,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · P2 · Orpi · Immo Pontois\nANNONCE · Pont-de-Chéruy · T3 · 64 m² · DPE / GES C / C · 163 000 €. Résidence de 1997 avec ascenseur. Deux chambres, balcon, cave et chauffage individuel au gaz. La taxe foncière est indiquée.\nACHAT · Prix de vente affiché de 163 000 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 750 € HC/mois (hypothèse). Citya demande 795 € HC + 65 € de provisions pour un T3 rénové de 67,71 m² à Pont. Au prorata de 64 m², le loyer ressort à 751,44 €. Hypothèse arrondie à 750 € HC, sans supplément pour la cave.\nCOPRO · 1 150 €/an (médiane au m² de C3, P4 et C4, arrondi à 50 €). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 997 €/an (annonce).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Copropriété selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Obtenir le décompte de copropriété avec ascenseur et la part de taxe d’enlèvement des ordures ménagères. Vérifier la disponibilité et les travaux votés.\nVente · https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/\nCitya · Pont · T3 de 67,71 m² · 795 € HC · https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00160029-173",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 163000,
+        "auto": [
+          "condo"
+        ]
+      },
+      "listing": {
+        "example": "sample-P2-20261229",
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "seen": "2026-12-29",
+        "town": "Pont-de-Chéruy",
+        "area": 64,
+        "carrez": null,
+        "rooms": 3,
+        "dpe": "C",
+        "ges": "C",
+        "annexes": "Balcon et cave.",
+        "occupancy": "",
+        "lease": "",
+        "workPlan": "Demander les derniers procès-verbaux et vérifier les travaux votés.",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 163 000 €. Les honoraires sont à la charge du vendeur.",
+            "original": 163000,
+            "at": 163000,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon Orpi. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "Citya demande 795 € HC + 65 € de provisions pour un T3 rénové de 67,71 m² à Pont. Au prorata de 64 m², le loyer ressort à 751,44 €. Hypothèse arrondie à 750 € HC, sans supplément pour la cave.",
+            "original": 750,
+            "at": 750,
+            "url": "https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00160029-173",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "estimated",
+            "detail": "Médiane des trois annonces au m² des deux communes. Environ 18,28 €/m²/an × 64 m², soit 1 150 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. Budget total avant récupération. Demander le décompte du syndic et la répartition des charges.",
+            "original": 1150,
+            "at": 1150,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "confirmed",
+            "detail": "Montant annuel indiqué sur la fiche. Demander le dernier avis et la part des ordures ménagères.",
+            "original": 997,
+            "at": 997,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 13701.7,
+            "at": 13701.7,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 40.8,
+            "at": 40.8,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "confirmed",
+          "dpe": "confirmed",
+          "ges": "confirmed",
+          "workPlan": "estimated"
+        }
+      }
+    },
+    {
+      "uid": "sample-P3-20261229",
+      "catalogVersion": 3,
+      "name": "P3 · Pont-de-Chéruy · T2 55,89 m² · Carré Liberté",
+      "status": "À étudier",
+      "p": {
+        "price": 190000,
+        "agency": 0,
+        "notary": 15693.57,
+        "works": 5000,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 49.3,
+        "rent": 760,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 850,
+        "condo": 1000,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 190000,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · P3 · Orpi · Immo Pontois · A13-05\nANNONCE · Pont-de-Chéruy · T2 · 55,89 m² · DPE / GES C / C · 190 000 €. Rez-de-chaussée récent, une chambre, disponible selon la fiche. Cuisine à équiper. Garage facturé à part et exclu ici.\nACHAT · Prix de vente affiché de 190 000 €. Les honoraires sont à la charge du vendeur. Garage en supplément, exclu de la simulation. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 760 € HC/mois (hypothèse). Un T2 neuf Gagnaire de 43,70 m² à Pont est proposé à 760 € HC + 50 € de provisions avec garage, balcon et cuisine équipée. Ce loyer est repris sans prorata. P3 est plus grand, mais le garage est en supplément et la cuisine à équiper.\nCOPRO · 1 000 €/an (médiane au m² de C3, P4 et C4, arrondi à 50 €). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 850 €/an (au prorata de P2, 997 € pour 64 m², arrondi à 50 €).\nTRAVAUX · 5 000 € à l’achat pour tester le coût de la cuisine à équiper, sans devis. Garage exclu.\nESTIMATIONS · Taxe foncière et copropriété selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · La fiche Orpi indique du gaz et le descriptif un chauffage électrique. Vérifier le chauffage, les charges et le statut neuf ou ancien pour les frais d’acte. Demander le prix du garage et un devis de cuisine.\nVente · https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/\nGagnaire · Pont · T2 de 43,70 m² · 760 € HC · https://gagnaire-associes.notaires.fr/annonces-immo/annonces/location-appartement-t2-44m2-pont-de-cheruy-38230-113.htm",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 190000,
+        "auto": [
+          "propertyTax",
+          "condo"
+        ]
+      },
+      "listing": {
+        "example": "sample-P3-20261229",
+        "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+        "seen": "2026-12-29",
+        "town": "Pont-de-Chéruy",
+        "area": 55.89,
+        "carrez": 55.89,
+        "rooms": 2,
+        "dpe": "C",
+        "ges": "C",
+        "annexes": "Garage proposé en supplément, exclu de la simulation.",
+        "occupancy": "vacant",
+        "lease": "",
+        "workPlan": "La fiche Orpi indique du gaz et le descriptif un chauffage électrique. Demander confirmation. 5 000 € à l’achat pour tester le coût de la cuisine à équiper, sans devis. Garage exclu.",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 190 000 €. Les honoraires sont à la charge du vendeur. Garage en supplément, exclu de la simulation.",
+            "original": 190000,
+            "at": 190000,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon Orpi. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "Un T2 neuf Gagnaire de 43,70 m² à Pont est proposé à 760 € HC + 50 € de provisions avec garage, balcon et cuisine équipée. Ce loyer est repris sans prorata. P3 est plus grand, mais le garage est en supplément et la cuisine à équiper.",
+            "original": 760,
+            "at": 760,
+            "url": "https://gagnaire-associes.notaires.fr/annonces-immo/annonces/location-appartement-t2-44m2-pont-de-cheruy-38230-113.htm",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "estimated",
+            "detail": "Médiane des trois annonces au m² des deux communes. Environ 18,28 €/m²/an × 55,89 m², soit 1 000 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. Budget total avant récupération. Demander le décompte du syndic et la répartition des charges.",
+            "original": 1000,
+            "at": 1000,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Une seule annonce, sans fourchette. Environ 15,58 €/m²/an × 55,89 m², soit 850 €/an après arrondi aux 50 € les plus proches. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 850,
+            "at": 850,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "estimated",
+            "detail": "5 000 € à l’achat pour tester le coût de la cuisine à équiper, sans devis. Garage exclu.",
+            "original": 5000,
+            "at": 5000,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire. Vérifier en priorité si le bien relève du neuf.",
+            "original": 15693.57,
+            "at": 15693.57,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 49.3,
+            "at": 49.3,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "confirmed",
+          "dpe": "confirmed",
+          "ges": "confirmed",
+          "occupancy": "estimated",
+          "workPlan": "estimated",
+          "carrez": "confirmed"
+        }
+      }
+    },
+    {
+      "uid": "sample-P4-20261229",
+      "catalogVersion": 3,
+      "name": "P4 · Pont-de-Chéruy · T4 95,2 m² · Duplex avec garage",
+      "status": "À étudier",
+      "p": {
+        "price": 199500,
+        "agency": 0,
+        "notary": 16394.42,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 50.6,
+        "rent": 945,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 1500,
+        "condo": 1740,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 199500,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · P4 · Orpi · Immo Pontois\nANNONCE · Pont-de-Chéruy · T4 · 95,2 m² · DPE / GES D / B · 199 500 €. Trois chambres, mezzanine, balcon sud, garage et ascenseur. Les 1 740 € de copropriété correspondent à 145 €/mois avant récupération.\nACHAT · Prix de vente affiché de 199 500 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 945 € HC/mois (hypothèse). Un T4 de 93,37 m² à Pont avec cave et deux stationnements est proposé à 995 € CC sur SeLoger. Après déduction des 50 € de provisions, on retient 945 € HC à titre de comparaison. Le garage de P4 ne donne lieu à aucune majoration.\nCOPRO · 1 740 €/an (annonce). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 1 500 €/an (au prorata de P2, 997 € pour 64 m², arrondi à 50 €).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Taxe foncière selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Faire confirmer le prix du mandat, le garage inclus, les appels de fonds et la fraction récupérable des charges. Demander le dernier avis de taxe foncière.\nVente · https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/\nAutre diffusion à recouper · https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/pont-de-cheruy-38230/26BUG9CWLCE8\nSeLoger · Pont · T4 de 93,37 m² · 995 € CC · https://www.seloger.com/annonce/location/auvergne-rhone-alpes/isere-38/pont-de-cheruy-38230/26L1BACSYF3Z",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 199500,
+        "auto": [
+          "propertyTax"
+        ]
+      },
+      "listing": {
+        "example": "sample-P4-20261229",
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "seen": "2026-12-29",
+        "town": "Pont-de-Chéruy",
+        "area": 95.2,
+        "carrez": null,
+        "rooms": 4,
+        "dpe": "D",
+        "ges": "B",
+        "annexes": "Mezzanine, balcon sud et garage. Vérifier son inclusion dans le prix.",
+        "occupancy": "",
+        "lease": "",
+        "workPlan": "",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 199 500 €. Les honoraires sont à la charge du vendeur.",
+            "original": 199500,
+            "at": 199500,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon Orpi. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "Un T4 de 93,37 m² à Pont avec cave et deux stationnements est proposé à 995 € CC sur SeLoger. Après déduction des 50 € de provisions, on retient 945 € HC à titre de comparaison. Le garage de P4 ne donne lieu à aucune majoration.",
+            "original": 945,
+            "at": 945,
+            "url": "https://www.seloger.com/annonce/location/auvergne-rhone-alpes/isere-38/pont-de-cheruy-38230/26L1BACSYF3Z",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "confirmed",
+            "detail": "Budget annuel de copropriété indiqué dans l’annonce, avant récupération. Demander le dernier décompte.",
+            "original": 1740,
+            "at": 1740,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Une seule annonce, sans fourchette. Environ 15,58 €/m²/an × 95,2 m², soit 1 500 €/an après arrondi aux 50 € les plus proches. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 1500,
+            "at": 1500,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 16394.42,
+            "at": 16394.42,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 50.6,
+            "at": 50.6,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "estimated",
+          "dpe": "confirmed",
+          "ges": "confirmed"
+        }
+      }
+    },
+    {
+      "uid": "sample-C1-20261229",
+      "catalogVersion": 3,
+      "name": "C1 · Chavanoz · T2 43,68 m² · T2 loué au village",
+      "status": "À étudier",
+      "p": {
+        "price": 124900,
+        "agency": 0,
+        "notary": 10890.95,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 30.57,
+        "rent": 553,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 600,
+        "condo": 800,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 124900,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · C1 · Recherche Appartement ou Maison · 1154\nANNONCE · Chavanoz · T2 · 43,68 m² · DPE / GES D / B · 124 900 €. Deuxième étage, une chambre, stationnement et stockage. Libération annoncée en octobre 2027, à vérifier. La fiche donne un loyer hors charges.\nACHAT · Prix de vente affiché de 124 900 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 553 € HC/mois (annonce). 553 € HC par mois sont explicitement annoncés. Aucun montant de charges à retrancher. Je conserve ce loyer après le départ éventuel.\nCOPRO · 800 €/an (médiane au m² de C3, P4 et C4, arrondi à 50 €). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 600 €/an (moyenne au m² de deux T3 à Chavanoz, arrondi à 50 €).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Taxe foncière et copropriété selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · SeLoger affiche 43,68 m², le texte évoque 43 m² Carrez et environ 50 m² utiles. Demander le mesurage, le bail, le congé éventuel et le coût de remise en location.\nVente · https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE\nAutre diffusion à recouper · https://www.bienici.com/annonce/vente/chavanoz/appartement/2pieces/immo-facile-60184679",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 124900,
+        "auto": [
+          "propertyTax",
+          "condo"
+        ]
+      },
+      "listing": {
+        "example": "sample-C1-20261229",
+        "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+        "seen": "2026-12-29",
+        "town": "Chavanoz",
+        "area": 43.68,
+        "carrez": 43,
+        "rooms": 2,
+        "dpe": "D",
+        "ges": "B",
+        "annexes": "Stationnement et espace de stockage.",
+        "occupancy": "rented",
+        "lease": "",
+        "workPlan": "Surface Carrez approximative de 43 m² à confirmer par le mesurage. Cuisine à aménager selon la fiche. Chiffrer la remise en location si le départ annoncé en octobre 2027 se confirme. Demander le bail et le congé.",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 124 900 €. Les honoraires sont à la charge du vendeur.",
+            "original": 124900,
+            "at": 124900,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon SeLoger et Bien’ici. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "confirmed",
+            "detail": "553 € HC par mois sont explicitement annoncés. Aucun montant de charges à retrancher. Je conserve ce loyer après le départ éventuel.",
+            "original": 553,
+            "at": 553,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "estimated",
+            "detail": "Médiane des trois annonces au m² des deux communes. Environ 18,28 €/m²/an × 43,68 m², soit 800 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. Budget total avant récupération. Demander le décompte du syndic et la répartition des charges.",
+            "original": 800,
+            "at": 800,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Moyenne des deux annonces de Chavanoz au m². Environ 13,22 €/m²/an × 43,68 m², soit 600 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 600,
+            "at": 600,
+            "url": "https://www.evrovilla.com/chavanoz%2B38%2Bappartement%2Bvente%2Br32529215.html?com=chavanoz&dep=38&marche=1&offset=1&sous_type=1&transaction=1",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 10890.95,
+            "at": 10890.95,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 30.57,
+            "at": 30.57,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "carrez": "estimated",
+          "rooms": "confirmed",
+          "annexes": "confirmed",
+          "dpe": "confirmed",
+          "ges": "confirmed",
+          "occupancy": "confirmed",
+          "workPlan": "estimated"
+        }
+      }
+    },
+    {
+      "uid": "sample-C2-20261229",
+      "catalogVersion": 3,
+      "name": "C2 · Chavanoz · T3 71 m² · T3 loué au village",
+      "status": "À étudier",
+      "p": {
+        "price": 169900,
+        "agency": 0,
+        "notary": 14210.73,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 42.65,
+        "rent": 650,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 950,
+        "condo": 1300,
+        "recovery": 27.692307692307693,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 169900,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · C2 · Recherche Appartement ou Maison · 1152\nANNONCE · Chavanoz · T3 · 71 m² · DPE / GES D / B · 169 900 €. Premier étage, deux chambres et stationnement. Bail annoncé jusqu’au 2 janvier 2029. Logement présenté en bon état.\nACHAT · Prix de vente affiché de 169 900 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 650 € HC/mois (calcul). 680 € CC moins 30 € de provisions donnent 650 € HC. Les 360 € de provisions annuelles servent à approcher la part récupérable, pas le budget total du syndic.\nCOPRO · 1 300 €/an (médiane au m² de C3, P4 et C4, arrondi à 50 €). Provision annoncée de 30 €/mois. Part récupérable estimée à 27,69 % du budget.\nTAXE FONCIÈRE · 950 €/an (moyenne au m² de deux T3 à Chavanoz, arrondi à 50 €).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Taxe foncière et copropriété selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Les deux diffusions situent le bien à Chavanoz. SeLoger donne D/B. Une reprise évoque une dispense de DPE malgré une mesure de 222 kWh/m²/an datée du 09/04/2026. Vérifier le diagnostic, le bail et la régularisation des charges.\nVente · https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU\nAutre diffusion à recouper · https://www.avendrealouer.fr/vente/appartement/isere/chavanoz-38230/loc-4-38097/fd-3269401311",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 169900,
+        "auto": [
+          "propertyTax",
+          "condo"
+        ]
+      },
+      "listing": {
+        "example": "sample-C2-20261229",
+        "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+        "seen": "2026-12-29",
+        "town": "Chavanoz",
+        "area": 71,
+        "carrez": null,
+        "rooms": 3,
+        "dpe": "D",
+        "ges": "B",
+        "annexes": "Stationnement.",
+        "occupancy": "rented",
+        "lease": "2029-01-02",
+        "workPlan": "Bon état annoncé. Demander le DPE original. Une diffusion évoque une dispense malgré une mesure de 222 kWh/m²/an datée du 09/04/2026.",
+        "checks": [],
+        "mode": "cc",
+        "provision": 30,
+        "recoveryMode": "provision",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 169 900 €. Les honoraires sont à la charge du vendeur.",
+            "original": 169900,
+            "at": 169900,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon SeLoger et À Vendre À Louer. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "calculated",
+            "detail": "680 € CC moins 30 € de provisions donnent 650 € HC. Les 360 € de provisions annuelles servent à approcher la part récupérable, pas le budget total du syndic.",
+            "original": 650,
+            "at": 650,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "estimated",
+            "detail": "Médiane des trois annonces au m² des deux communes. Environ 18,28 €/m²/an × 71 m², soit 1 300 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. Budget total avant récupération. Demander le décompte du syndic et la répartition des charges.",
+            "original": 1300,
+            "at": 1300,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Moyenne des deux annonces de Chavanoz au m². Environ 13,22 €/m²/an × 71 m², soit 950 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 950,
+            "at": 950,
+            "url": "https://www.evrovilla.com/chavanoz%2B38%2Bappartement%2Bvente%2Br32529215.html?com=chavanoz&dep=38&marche=1&offset=1&sous_type=1&transaction=1",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "Provision annoncée de 30 €/mois × 12 divisée par le budget annuel estimé. La régularisation des charges peut donner un autre résultat.",
+            "original": 27.692307692307693,
+            "at": 27.692307692307693,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "provision": {
+            "state": "confirmed",
+            "detail": "Provision mensuelle annoncée, comprise dans les 680 € CC. Vérifier le bail et la dernière régularisation.",
+            "original": 30,
+            "at": 30,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 14210.73,
+            "at": 14210.73,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 42.65,
+            "at": 42.65,
+            "url": "",
+            "date": ""
+          },
+          "rentCC": {
+            "state": "confirmed",
+            "detail": "Loyer annoncé de 680 € charges comprises, dont 30 € de provisions mensuelles. Confirmer sur le bail.",
+            "original": 680,
+            "at": 680,
+            "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+            "date": "2026-12-29"
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "confirmed",
+          "dpe": "estimated",
+          "ges": "estimated",
+          "occupancy": "confirmed",
+          "lease": "confirmed",
+          "workPlan": "estimated"
+        }
+      }
+    },
+    {
+      "uid": "sample-C3-20261229",
+      "catalogVersion": 3,
+      "name": "C3 · Chavanoz · T3 59 m² · Terrasse et garage",
+      "status": "À étudier",
+      "p": {
+        "price": 210000,
+        "agency": 9000,
+        "notary": 17169.03,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 55.67,
+        "rent": 715,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 800,
+        "condo": 918,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 210000,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · C3 · effiCity · 228158\nANNONCE · Chavanoz · T3 · 59 m² · DPE / GES C / B · 219 000 €. Résidence de 2012, deux chambres, terrasse, garage et stationnement. Prix affiché de 219 000 € incluant les honoraires acquéreur. 44 lots annoncés.\nACHAT · 210 000 € net vendeur + 9 000 € d’honoraires acquéreur inclus dans les 219 000 € affichés.\nLOYER · 715 € HC/mois (hypothèse). Citya demande 770 € HC + 60 € de provisions pour un T3 de 63,54 m² à Chavanoz. Au prorata de 59 m², on obtient 714,98 €, arrondis à 715 € HC. Le garage ne donne lieu à aucune majoration.\nCOPRO · 918 €/an (annonce). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 800 €/an (moyenne au m² de deux T3 à Chavanoz, arrondi à 50 €).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Taxe foncière selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Vérifier la base des frais d’acte avec le notaire, le mandat et la ventilation des 918 € annuels. Contrôler que le garage est inclus dans la location envisagée.\nVente · https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/\nAutre diffusion à recouper · https://www.avendrealouer.fr/vente/appartement/isere/chavanoz-38230/loc-4-38097/fd-3280968998\nCitya · Chavanoz · T3 de 63,54 m² · 770 € HC · https://www.citya.com/annonces/location/appartement/chavanoz-38230/GES00850013-173",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 4.285714285714286,
+        "agencyMode": "included",
+        "managementRate": 7,
+        "management": false,
+        "asking": 219000,
+        "auto": [
+          "propertyTax"
+        ]
+      },
+      "listing": {
+        "example": "sample-C3-20261229",
+        "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+        "seen": "2026-12-29",
+        "town": "Chavanoz",
+        "area": 59,
+        "carrez": null,
+        "rooms": 3,
+        "dpe": "C",
+        "ges": "B",
+        "annexes": "Terrasse, garage et stationnement. Vérifier si le garage sera loué avec le logement.",
+        "occupancy": "",
+        "lease": "",
+        "workPlan": "",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "calculated",
+            "detail": "Prix affiché de 219 000 € moins 9 000 € d’honoraires acquéreur, soit 210 000 € net vendeur.",
+            "original": 210000,
+            "at": 210000,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Les honoraires acquéreur figurent déjà dans les 219 000 € affichés. Ils ont été retirés du prix net vendeur.",
+            "original": 9000,
+            "at": 9000,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "Citya demande 770 € HC + 60 € de provisions pour un T3 de 63,54 m² à Chavanoz. Au prorata de 59 m², on obtient 714,98 €, arrondis à 715 € HC. Le garage ne donne lieu à aucune majoration.",
+            "original": 715,
+            "at": 715,
+            "url": "https://www.citya.com/annonces/location/appartement/chavanoz-38230/GES00850013-173",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "confirmed",
+            "detail": "Budget annuel de copropriété indiqué dans l’annonce, avant récupération. Demander le dernier décompte.",
+            "original": 918,
+            "at": 918,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Moyenne des deux annonces de Chavanoz au m². Environ 13,22 €/m²/an × 59 m², soit 800 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 800,
+            "at": 800,
+            "url": "https://www.evrovilla.com/chavanoz%2B38%2Bappartement%2Bvente%2Br32529215.html?com=chavanoz&dep=38&marche=1&offset=1&sous_type=1&transaction=1",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 17169.03,
+            "at": 17169.03,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 55.67,
+            "at": 55.67,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "estimated",
+          "dpe": "confirmed",
+          "ges": "confirmed"
+        }
+      }
+    },
+    {
+      "uid": "sample-C4-20261229",
+      "catalogVersion": 3,
+      "name": "C4 · Chavanoz · T4 84,71 m² · Terrasse et jardin",
+      "status": "À étudier",
+      "p": {
+        "price": 241000,
+        "agency": 0,
+        "notary": 19456,
+        "works": 0,
+        "fees": 3500,
+        "down": 17000,
+        "term": 25,
+        "rate": 3.5,
+        "insurance": 61.74,
+        "rent": 950,
+        "vacancy": 2,
+        "gli": 4,
+        "pno": 12,
+        "propertyTax": 1100,
+        "condo": 2320,
+        "recovery": 50,
+        "maintenance": 80,
+        "management": 0,
+        "rentGrowth": 0,
+        "costGrowth": 0,
+        "tmi": 11,
+        "social": 17.2,
+        "regime": "reel",
+        "maintenancePaid": true,
+        "extraYear": 7,
+        "extra": 0,
+        "extraDeductible": false,
+        "mode": "sim",
+        "offer": 0,
+        "otherRent": 0,
+        "plan": {
+          "start": 2027,
+          "rates": {},
+          "events": {}
+        },
+        "rules": {
+          "csg": true,
+          "lossLimit": 10700,
+          "priorLoss": 0,
+          "yearsLeft": 10,
+          "feeDed": 0,
+          "refund": 0,
+          "worksDed": 0,
+          "vacantCondo": true,
+          "teom": 0,
+          "badDebt": 0,
+          "gliCollected": false,
+          "draw": true,
+          "expenseShare": 0,
+          "indexedNotary": true,
+          "indexedFees": false,
+          "indexedAgency": false,
+          "indexedCover": true,
+          "coverRate": 0.3,
+          "market": 241000,
+          "linked": false,
+          "autoTax": true,
+          "acqActual": false,
+          "pvWork": 0,
+          "pvFlat": true,
+          "exitDed": 0,
+          "cashRate": 0,
+          "inflation": 0,
+          "shares": 1,
+          "bracket": 0,
+          "nextRate": 30,
+          "broker20": 139400,
+          "broker25": 139400
+        },
+        "deed": {
+          "area": "38",
+          "auto": true,
+          "rate": 5,
+          "formalities": 1200,
+          "agency": false
+        }
+      },
+      "sale": {
+        "growth": 0,
+        "percent": 0,
+        "fixed": 0,
+        "penalty": 0,
+        "prices": {},
+        "taxes": {},
+        "selected": 25
+      },
+      "sci": {
+        "capital": 1000,
+        "share": 50,
+        "ccaShare": 50,
+        "setup": 500,
+        "books": 900,
+        "legal": 200,
+        "bank": 120,
+        "closing": 1000,
+        "land": 15,
+        "weights": [
+          50,
+          20,
+          15,
+          15
+        ],
+        "lives": [
+          50,
+          25,
+          20,
+          15
+        ],
+        "reduced": true,
+        "low": 15,
+        "limit": 42500,
+        "high": 25,
+        "pfu": 31.4,
+        "social": 18.6,
+        "bar": false,
+        "split": 2.5,
+        "liquidate": true,
+        "workLife": 15,
+        "closeDed": 0
+      },
+      "investRate": 3,
+      "budget": 150,
+      "metric": "mean",
+      "variable": "price",
+      "strategy": 0,
+      "notes": "Catalogue 38230 · 29/12/2026 · C4 · BSK Immobilier · 355020\nANNONCE · Chavanoz · T4 · 84,71 m² · DPE / GES D / B · 241 000 €. Résidence de 2009, trois chambres, ascenseur, terrasse, jardin et stationnement couvert. Charges prévisionnelles élevées de 2 320 €/an.\nACHAT · Prix de vente affiché de 241 000 €. Les honoraires sont à la charge du vendeur. Aucun supplément d’agence pour l’acquéreur.\nLOYER · 950 € HC/mois (hypothèse). Citya demande 950 € HC + 75 € de provisions pour un T4 de 82,73 m² à Pont-de-Chéruy. Le loyer retenu à Chavanoz est une hypothèse entre communes, sans supplément pour le jardin. Rechercher un comparable local.\nCOPRO · 2 320 €/an (annonce). Part récupérable supposée de 50 %.\nTAXE FONCIÈRE · 1 100 €/an (moyenne au m² de deux T3 à Chavanoz, arrondi à 50 €).\nTRAVAUX · 0 € saisi faute de devis. Budget travaux à vérifier.\nESTIMATIONS · Taxe foncière selon la surface. Les montants des annonces restent fixes.\nSIMULATION · Location nue au réel, gestion directe, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net.\nÀ VÉRIFIER · Clarifier les 2 lots vendus, les 19 logements et les 38 lots mentionnés par les diffuseurs. Vérifier les dépenses incluses, la jouissance du jardin et son coût d’entretien.\nVente · https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020\nAutre diffusion à recouper · https://www.safti.fr/annonces/achat/appartement/chavanoz-38230/1652395\nCitya · Pont · T4 de 82,73 m² · 950 € HC · https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00080054-173",
+      "estimation": {
+        "taxRate": null,
+        "condoRate": null,
+        "agencyRate": 5,
+        "agencyMode": "seller",
+        "managementRate": 7,
+        "management": false,
+        "asking": 241000,
+        "auto": [
+          "propertyTax"
+        ]
+      },
+      "listing": {
+        "example": "sample-C4-20261229",
+        "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+        "seen": "2026-12-29",
+        "town": "Chavanoz",
+        "area": 84.71,
+        "carrez": null,
+        "rooms": 4,
+        "dpe": "D",
+        "ges": "B",
+        "annexes": "Terrasse, jardin et stationnement couvert. Vérifier la jouissance du jardin et le coût de son entretien.",
+        "occupancy": "",
+        "lease": "",
+        "workPlan": "",
+        "checks": [],
+        "mode": "hc",
+        "provision": null,
+        "recoveryMode": "manual",
+        "sources": {
+          "price": {
+            "state": "confirmed",
+            "detail": "Prix de vente affiché de 241 000 €. Les honoraires sont à la charge du vendeur.",
+            "original": 241000,
+            "at": 241000,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "agency": {
+            "state": "confirmed",
+            "detail": "Honoraires à la charge du vendeur selon BSK et SAFTI. L’acquéreur ne verse aucun honoraire supplémentaire. La rémunération de l’agence par le vendeur reste inconnue.",
+            "original": 0,
+            "at": 0,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "rent": {
+            "state": "estimated",
+            "detail": "Citya demande 950 € HC + 75 € de provisions pour un T4 de 82,73 m² à Pont-de-Chéruy. Le loyer retenu à Chavanoz est une hypothèse entre communes, sans supplément pour le jardin. Rechercher un comparable local.",
+            "original": 950,
+            "at": 950,
+            "url": "https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00080054-173",
+            "date": "2026-12-29"
+          },
+          "condo": {
+            "state": "confirmed",
+            "detail": "BSK annonce 2 320 € de charges prévisionnelles par an avant récupération. SAFTI donne le même montant. Clarifier les 2 lots vendus, les 19 logements et les 38 lots, puis demander le décompte du syndic.",
+            "original": 2320,
+            "at": 2320,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "propertyTax": {
+            "state": "estimated",
+            "detail": "Moyenne des deux annonces de Chavanoz au m². Environ 13,22 €/m²/an × 84,71 m², soit 1 100 €/an après arrondi aux 50 € les plus proches. Les bornes reprennent les deux extrêmes. La taxe dépend de la valeur locative cadastrale et des taux locaux. Demander le dernier avis.",
+            "original": 1100,
+            "at": 1100,
+            "url": "https://www.evrovilla.com/chavanoz%2B38%2Bappartement%2Bvente%2Br32529215.html?com=chavanoz&dep=38&marche=1&offset=1&sous_type=1&transaction=1",
+            "date": "2026-12-29"
+          },
+          "recovery": {
+            "state": "estimated",
+            "detail": "La moitié du budget annuel est supposée récupérable en pleine occupation. Vérifier la ventilation du syndic.",
+            "original": 50,
+            "at": 50,
+            "url": "",
+            "date": ""
+          },
+          "provision": {
+            "state": "missing",
+            "detail": "Provision mensuelle inconnue. Le loyer est directement saisi hors charges.",
+            "original": null,
+            "at": null,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "works": {
+            "state": "missing",
+            "detail": "Pas de devis à l’achat. Zéro est une valeur provisoire, les travaux restent à chiffrer.",
+            "original": 0,
+            "at": 0,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "extra": {
+            "state": "missing",
+            "detail": "Pas de dépense exceptionnelle chiffrée. Vérifier les travaux futurs et les décisions de copropriété.",
+            "original": 0,
+            "at": 0,
+            "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+            "date": "2026-12-29"
+          },
+          "notary": {
+            "state": "calculated",
+            "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+            "original": 19456,
+            "at": 19456,
+            "url": "",
+            "date": ""
+          },
+          "insurance": {
+            "state": "calculated",
+            "detail": "Prime mensuelle obtenue à partir de 0,30 % du capital emprunté initial par an, divisé par douze. Aucun devis d’assurance.",
+            "original": 61.74,
+            "at": 61.74,
+            "url": "",
+            "date": ""
+          },
+          "down": {
+            "state": "estimated",
+            "detail": "Apport personnel commun aux huit simulations.",
+            "original": 17000,
+            "at": 17000,
+            "url": "",
+            "date": ""
+          },
+          "fees": {
+            "state": "estimated",
+            "detail": "Frais de financement supposés. Demander une offre bancaire.",
+            "original": 3500,
+            "at": 3500,
+            "url": "",
+            "date": ""
+          },
+          "term": {
+            "state": "estimated",
+            "detail": "Durée du prêt en années retenue pour comparer les huit biens.",
+            "original": 25,
+            "at": 25,
+            "url": "",
+            "date": ""
+          },
+          "rate": {
+            "state": "estimated",
+            "detail": "Taux annuel du crédit hors assurance. Aucune offre bancaire reçue.",
+            "original": 3.5,
+            "at": 3.5,
+            "url": "",
+            "date": ""
+          },
+          "vacancy": {
+            "state": "estimated",
+            "detail": "Fraction annuelle de loyers perdue pour vacance, identique pour les huit logements.",
+            "original": 2,
+            "at": 2,
+            "url": "",
+            "date": ""
+          },
+          "gli": {
+            "state": "estimated",
+            "detail": "Garantie des loyers impayés simulée sur le loyer théorique annuel, sans devis.",
+            "original": 4,
+            "at": 4,
+            "url": "",
+            "date": ""
+          },
+          "pno": {
+            "state": "estimated",
+            "detail": "Coût mensuel supposé de l’assurance propriétaire non occupant, sans devis.",
+            "original": 12,
+            "at": 12,
+            "url": "",
+            "date": ""
+          },
+          "maintenance": {
+            "state": "estimated",
+            "detail": "Entretien courant mensuel supposé effectivement payé, distinct des travaux exceptionnels.",
+            "original": 80,
+            "at": 80,
+            "url": "",
+            "date": ""
+          },
+          "management": {
+            "state": "estimated",
+            "detail": "Gestion directe supposée, sans honoraires de gestion.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "rentGrowth": {
+            "state": "estimated",
+            "detail": "Loyer supposé constant, y compris après un changement de locataire.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "costGrowth": {
+            "state": "estimated",
+            "detail": "Charges supposées constantes sur la durée de la projection.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "tmi": {
+            "state": "estimated",
+            "detail": "Tranche marginale du scénario commun, à remplacer selon le foyer.",
+            "original": 11,
+            "at": 11,
+            "url": "",
+            "date": ""
+          },
+          "social": {
+            "state": "estimated",
+            "detail": "Taux de prélèvements sociaux retenu par le simulateur pour ce scénario.",
+            "original": 17.2,
+            "at": 17.2,
+            "url": "",
+            "date": ""
+          },
+          "otherRent": {
+            "state": "estimated",
+            "detail": "Aucun autre revenu foncier renseigné pour ce scénario.",
+            "original": 0,
+            "at": 0,
+            "url": "",
+            "date": ""
+          },
+          "extraYear": {
+            "state": "estimated",
+            "detail": "Année par défaut, sans effet tant que la dépense exceptionnelle est à zéro.",
+            "original": 7,
+            "at": 7,
+            "url": "",
+            "date": ""
+          }
+        },
+        "quality": {
+          "town": "confirmed",
+          "area": "confirmed",
+          "rooms": "confirmed",
+          "annexes": "estimated",
+          "dpe": "confirmed",
+          "ges": "confirmed"
+        }
+      }
+    }
+  ]
+}

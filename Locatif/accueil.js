@@ -93,5 +93,71 @@
   }
   return {current,price:lo,at:score(lo)};
  }
- globalThis.Accueil=Object.freeze({project,compare,effort,ceiling});
+ // Le pic vient des versements mensuels effectifs. Les moyennes annuelles
+ // masquent notamment les travaux de janvier et le renouvellement du mobilier.
+ function exposure(a,budget){
+  const n=a.years.length;
+  let peak=null,over=0;
+  for(let i=0;i<n;i++){
+   const row=a.scenario.annual[i],y=a.proj.years[i];
+   row.deposits.forEach((value,j)=>{
+    if(budget>=0&&value>budget+eps)over++;
+    if(!peak||value>peak.value+eps){
+     peak={value,year:i+1,date:a.years[i].date,month:j+1,
+      works:j===0?y.extra:0,furniture:j===0?(row.refresh||0):0};
+    }
+   });
+  }
+  return {mean:effort(a,'mean',0),peak,over:budget>=0?over:null,months:n*12,meanMonths:a.proj.budgetYears*12};
+ }
+ // Comparer les plafonds sur le même dossier en conservant le financement
+ // actif. En SCI, le prêt dédié est réappliqué lors de chaque projection.
+ function limits(a,d,id){
+  const request=m=>{
+   const args={...d,metric:m};
+   try{
+    const q=ceiling(a,args,id);
+    if(q.error)return q;
+    const offer=Engine.atPrice(a.p,q.price);
+    return {...q,total:offer.price+offer.agency,fees:offer.agency};
+   }catch(e){return {error:e.message,current:effort(a,m,d.budget)}}
+  };
+  const now=exposure(a,d.budget);
+  const mean=request('mean'),month=request('month');
+  const selected=d.metric==='mean'?mean:d.metric==='month'?month:request(d.metric);
+  const asking=a.p.price+a.p.agency;
+  const difference=mean.total!=null&&month.total!=null?mean.total-month.total:null;
+  // Le prix d'essai est le plafond exact, même si le bien est déjà moins cher.
+  let atMean=null;
+  if(mean.price!=null){
+   const b=project(Engine.atPrice(a.p,mean.price),d,id);
+   atMean=exposure(b,d.budget);
+  }
+  return {asking,now,mean,month,selected,atMean,difference};
+ }
+ // Variantes de lecture seule. La date de revente et le régime restent ceux
+ // du dossier. Les charges, amortissements et impôts sont recalculés.
+ function sensitivity(params,d,id){
+  const a=project(params,d,id),income=d.budget<0;
+  const calc=b=>({effort:effort(b,'mean',d.budget),peak:exposure(b).peak.value,gain:b.gain});
+  const base=calc(a),rows=[];
+  function variant(key,edit={},options={}){
+   try{
+    const b=project({...params,...edit},{...d,...options},id);
+    const v=calc(b);
+    rows.push({key,...v,change:v.effort-base.effort,changeGain:v.gain-base.gain});
+   }catch(e){rows.push({key,error:e.message})}
+  }
+  const rent=params.rent+(a.meuble?a.x.premium:0);
+  // Un supplément meublé positif peut dépasser le loyer de base.
+  const drop=Math.min(params.rent,rent*.1);
+  variant('rent',{rent:params.rent-drop},a.meuble?{furnished:{...a.x,premium:a.x.premium-rent*.1+drop}}:{});
+  variant('vacancy',{vacancy:Math.min(100,params.vacancy+100/12)});
+  variant('costs',{condo:params.condo*1.2,propertyTax:params.propertyTax*1.2,recovery:params.recovery/1.2});
+  variant('management',{management:params.management===0?7:0});
+  variant('maintenance',{maintenancePaid:!params.maintenancePaid,rules:{...params.rules,expenseShare:0}});
+  variant('sale',{}, {sale:{...d.sale,percent:d.sale.percent>=5?0:5}});
+  return {base,rows,income};
+ }
+ globalThis.Accueil=Object.freeze({project,compare,effort,ceiling,exposure,limits,sensitivity});
 })();

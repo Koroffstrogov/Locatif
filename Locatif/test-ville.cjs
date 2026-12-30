@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
-const file=process.env.LOCATIF_HTML||['../outputs/Locatif-V3.0.html','Locatif-V3.0.html'].find(f=>fs.existsSync(f));
+const file=process.env.LOCATIF_HTML||['../outputs/Locatif-V4.0.html','Locatif-V4.0.html'].find(f=>fs.existsSync(f));
 
 async function test(local){
  const browser=await chromium.launch({executablePath:process.env.LOCATIF_BROWSER,args:local?['--disable-webgl']:['--enable-unsafe-swiftshader']});

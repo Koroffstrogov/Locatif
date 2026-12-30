@@ -1,9 +1,10 @@
 // Accueil de la simulation. Les champs du bien utilisent le circuit de saisie
 // commun aux écrans détaillés. Seule la période consultée reste locale à la vue.
-let homeYear=1,homeData=null,homeQuote=null,homeTimer,homeSurplus=false;
+let homeYear=1,homeData=null,homeQuote=null,homeLimits=null,homeTimer,homeSurplus=false;
 function homeCancel(){
  clearTimeout(homeTimer);
  homeQuote=null;
+ homeLimits=null;
  homeData=null;
 }
 function homeReset(){
@@ -13,8 +14,8 @@ function homeReset(){
 }
 function homeField(k,title=names[k]){
  const [min,max]=limits[k]||[0,1e8];
- const value=p[k];
- return `<label class="hmField">${title}<span><input aria-label="${title}" type="number" step="${k==='term'?1:'any'}" inputmode="${k==='term'?'numeric':'decimal'}" required min="${min}" max="${max}" data-key="${k}" value="${value}"><small>${units[k]||'€'}</small></span></label>`;
+ const value=k==='recovery'?Number(p[k].toFixed(2)):p[k];
+ return `<div class="hmEntry"><label class="hmField">${title}<span><input aria-label="${title}" type="number" step="${k==='term'?1:'any'}" inputmode="${k==='term'?'numeric':'decimal'}" required min="${min}" max="${max}" data-key="${k}" value="${value}"><small>${units[k]||'€'}</small></span></label>${sourceTag(k)}</div>`;
 }
 function homeInputs(){
  const separate=v3Regime>=4&&d.sciLoan;
@@ -22,26 +23,33 @@ function homeInputs(){
  const custom=separate||fixed;
  const credit=custom?`<div class="hmFull hmCustom">${separate?btn('sc-edit','Prêt propre à la SCI','bank','link'):btn('go:acq','Offre bancaire fixe','bank','link')}<span id="homeLoan"></span></div>`:
   homeField('down','Apport')+homeField('term')+homeField('rate','Taux du prêt')+
-  (p.rules.indexedCover?`<div class="hmAuto">Assurance indexée${btn('go:rules','<span id="homeInsurance"></span>','edit','link')}</div>`:homeField('insurance','Assurance'));
+  (p.rules.indexedCover?`<div class="hmAuto">Assurance indexée${btn('go:rules','<span id="homeInsurance"></span>','edit','link')}${sourceTag('insurance')}</div>`:homeField('insurance','Assurance'));
  return `<section class="hmCard hmInputs">
   <div class="hmHead"><h2>Mon bien</h2>${btn('go:project','Tous les réglages','settings','link')}</div>
+  <div id="listingSummary"></div>
+  <div id="estimateBar"></div>
   <div class="hmGrid">
    ${homeField('price')}${homeField('rent',v3Regime===2||v3Regime===3?'Loyer de base HC':'Loyer hors charges')}
    ${credit}
   </div>
   <div class="hmCosts">
    <div class="hmHead"><h2>Charges</h2><button id="homeCosts" data-act="homeCosts:1" aria-label="Détail des charges de la première année"></button></div>
-   <p>Première année, hors crédit et impôts.</p>
+   <div class="chHome"><p>Hors crédit et impôts · an 1</p>${btn('chargeLesson:1','Qui paie quoi ?','play','link')}</div>
+   <div id="rentalSummary"></div>
    <div class="hmGrid">
     ${homeField('condo','Copropriété')}${homeField('recovery','Part récupérable')}
     ${homeField('maintenance','Entretien')}${homeField('pno','Assurance PNO')}
    </div>
+   <label class="rkMaintenance">Entretien mensuel
+    ${choice('Traitement de l’entretien',{paid:'Dépense payée',reserve:'Somme mise de côté',...(p.rules.expenseShare>0?{mixed:pct(p.rules.expenseShare)+' dépensés'}:{})},p.maintenancePaid?'paid':p.rules.expenseShare?'mixed':'reserve','','id="homeMaintenance"')}
+   </label>
+   <div id="homeReserve" class="rkSmall"></div>
   </div>
   <details id="homeDetails"><summary>Autres charges, impôts et frais${ic('chev')}</summary>
    <div class="hmGrid">
     ${homeField('propertyTax','Taxe foncière')}${homeField('vacancy','Vacance')}
     ${homeField('gli','Loyers impayés')}${homeField('management','Gestion locative')}
-    ${homeField('agency','Agence')}${p.deed?.auto?`<div class="hmAuto">Notaire estimé${btn('go:acq','<span id="deedTotal">'+cash(p.notary)+'</span>','edit','link')}</div>`:homeField('notary')}
+    ${homeField('agency','Agence')}${p.deed?.auto?`<div class="hmAuto">Notaire estimé${btn('go:acq','<span id="deedTotal">'+cash(p.notary)+'</span>','edit','link')}${sourceTag('notary')}</div>`:homeField('notary')}
     ${homeField('works')}${custom?'':homeField('fees','Frais de prêt')}
     ${homeField('rentGrowth','Hausse du loyer')}${homeField('costGrowth','Hausse des charges')}
    </div>
@@ -73,12 +81,17 @@ function homePrice(){
  if(!homeData)return;
  const a=homeData;
  const el=$('homeOffer');
+ const controls=$('homeRisk');
+ try{
+  homeLimits=Accueil.limits(a,d,v3Regime);
+  controls.innerHTML=riskBoard(homeLimits);
+ }catch(e){controls.textContent=el.textContent=e.message;return}
  if(a.p.mode==='offer'){
   el.innerHTML='<p>Le prix est lié à une offre bancaire fixe. Pour le faire varier, utilise un prêt simulé.</p>'+btn('simulate','Créer une copie au taux équivalent','copy','hmTry');
   return;
  }
  try{
-  homeQuote=Accueil.ceiling(a,d,v3Regime);
+  homeQuote=homeLimits.selected;
   const {price,current,error}=homeQuote;
   const cost=current<-.005?'d’excédent':d.budget<0?'de déficit':'à ajouter';
   const period={mean:'En moyenne',first:'La première année',peak:'L’année la plus coûteuse',month:'Le mois le plus coûteux'}[d.metric];
@@ -87,9 +100,9 @@ function homePrice(){
    el.innerHTML='<p>'+safe(error)+'</p>'+today;
    return;
   }
-  const discount=p.price-price;
-  const reduction=discount>.004?`Baisse de <b>${eur(discount,Number.isInteger(discount)?0:2)}</b> (${pct(discount*100/p.price,1)})`:'Le prix saisi respecte ton objectif.';
-  $('homeCap').innerHTML=`<div class="hmQuote"><strong>${eur(price)}</strong><span>net vendeur<br>maximum</span></div>`;
+  const discount=homeLimits.asking-homeQuote.total;
+  const reduction=discount>.004?`Baisse de <b>${eur(discount,Number.isInteger(discount)?0:2)}</b> (${pct(discount*100/homeLimits.asking,1)})`:'Le prix saisi respecte ton objectif.';
+  $('homeCap').innerHTML=`<div class="hmQuote"><strong>${eur(price)}</strong><span>net vendeur<br>maximum</span></div>${homeQuote.fees||a.p.agency?'<div class="rkFees">'+riskPrice(homeQuote.total)+' avec '+riskPrice(homeQuote.fees)+' d’honoraires acquéreur</div>':''}`;
   el.innerHTML=`<div class="hmDiscount">${reduction}</div>${today}
    ${discount>.004?btn('homeTry','Tester ce prix sur une copie','copy','hmTry'):''}`;
  }catch(e){el.textContent=e.message}
@@ -98,7 +111,9 @@ function homeSchedule(immediate=false){
  $('homeCap').textContent='';
  clearTimeout(homeTimer);
  homeQuote=null;
+ homeLimits=null;
  if(!homeData)return;
+ $('homeRisk').textContent='Calcul des plafonds…';
  if(immediate)homePrice();
  else{
   $('homeOffer').innerHTML='<p>Calcul du prix…</p>';
@@ -117,7 +132,7 @@ function homeHelp(){
  const a=homeData;
  const length=a?yearsLabel(a.proj.budgetYears):'du prêt';
  show('Quel prix correspond à mon objectif ?',`<div class="vManual">
-  <p>Le prix affiché est le plafond <b>net vendeur</b> pour ton objectif mensuel. Le simulateur recalcule le prêt, les frais liés au prix et les impôts à chaque essai. Les autres paramètres restent fixés.</p>
+  <p>Le prix à négocier est le plafond <b>net vendeur</b>. Les deux plafonds du budget et le pourcentage de baisse incluent les honoraires acquéreur. Le simulateur recalcule le prêt, les frais liés au prix et les impôts à chaque essai. Les autres paramètres restent fixés.</p>
   <h3>Je peux ajouter</h3><p>Le calcul additionne les versements nécessaires quand les loyers ne suffisent pas. Avec une limite de 0 €, le projet doit se financer sans complément mensuel. L’apport de départ reste à part.</p>
   <h3>Je veux dégager</h3><p>Indique un montant positif. Les excédents compensent ici les mois déficitaires sur la période choisie.${a?.sci?' En SCI, seuls les remboursements et distributions nets reçus par les associés en fin d’année comptent face aux avances. L’argent conservé dans la société reste dans la société.':''}</p>
   <h3>Période de calcul</h3><p>La moyenne porte sur la durée du prêt avant la vente${a?' ('+length+')':''}. Tu peux aussi exiger que le montant soit respecté en moyenne la première année, en moyenne chaque année ou chaque mois séparément. La revente est exclue de cet objectif.</p>
@@ -147,7 +162,8 @@ function homeCostDetail(period){
  for(const y of list){
   const i=y.n-1,b=scenario.annual[i],entry=proj.years[i],factor=(1+p.costGrowth/100)**i;
   add('Copropriété après récupération',entry.condo);
-  add('Entretien et réserve',12*p.maintenance*factor);
+  add('Entretien payé',12*p.maintenance*factor-entry.contribution);
+  add('Versement à la réserve',entry.contribution);
   add('Assurance propriétaire',12*p.pno*factor);
   add('Garantie loyers impayés',entry.gli);
   add('Gestion locative',entry.rent*p.management/100);
@@ -164,6 +180,7 @@ function homeCostDetail(period){
   <div class="hmSum"><span>Charges nettes</span><b>${cash(total)}</b></div>
   <div><span>Moyenne par mois</span><b>${cash(total/(12*list.length))}</b></div>
   <p>La taxe foncière figure dans les impôts. L’assurance du prêt est comprise dans le crédit.</p>
+  ${btn('chargeLesson:'+list[0].n,'Voir qui paie quoi','play','btn primary')}
   ${btn('go:ope','Location et charges','settings','link')}
  </div>`);
 }
@@ -253,8 +270,8 @@ function homeReturns(a){
   }
   const advantage=abs(delta)<.005?'Les deux options sont à égalité.':
    (delta>0?'Immobilier':'Placement')+' · '+eur(abs(delta),abs(delta)<1?2:0)+' de plus';
-  const caveat=b.incomplete?'La SCI reste ouverte. Le bilan du foyer exclut le capital conservé dans la société.':
-   b.taxMissing?'Impôt à la revente non renseigné.':row.risk?'Statut LMNP à vérifier.':'';
+  const caveat=row.microWarning|| (b.incomplete?'La SCI reste ouverte. Le bilan du foyer exclut le capital conservé dans la société.':
+   b.taxMissing?'Impôt à la revente non renseigné.':row.risk?'Statut LMNP à vérifier.':'');
   const message=caveat||advantage;
   return `<div class="hmExit ${atEnd?'hmTerm':'hmSelected'}">
    ${atEnd?'':'<h3>Revente à la date choisie</h3>'}
@@ -263,10 +280,11 @@ function homeReturns(a){
     <span>${eur(b.contributed)} versés au total</span>
    </div>
    <div class="hmDuel">
-    <small></small><span></span><small>Récupéré</small><small>Gain net</small>
+    <small></small><span></span><small>${propertyCapital<-.004?'Solde net':'Récupéré'}</small><small>Gain net</small>
     ${result('Immobilier',propertyCapital,propertyGain,'hmRealEstate')}
     ${result('Placement',fundCapital,fundGain,'hmFund')}
    </div>
+   ${propertyCapital<-.004?'<p class="rkNote rkAlert"><b>'+cash(-propertyCapital)+' à payer pour solder.</b> Ce manque est déjà inclus dans le gain net.</p>':''}
    <div class="hmDecision"><b>${message}</b>
     ${!caveat&&Number.isFinite(tri)?'<span>Équilibre ≈ '+pct(tri)+' net/an</span>':''}
     <div>${detail(b,atEnd)}</div>
@@ -324,7 +342,7 @@ function homeCompare(n){
   item('Clôture et droits de partage',-row.closing-row.rights)+item('Fiscalité des associés à la sortie',-row.exitTax)+
   item('Capital conservé dans la SCI',-row.residual)+item('Déjà reçu par le foyer',row.received):
   item('Impôts à la vente',-row.exit)+item('Réserve et excédents accumulés',row.reserve+row.liquid);
- const note=b.incomplete?'La SCI reste ouverte. Le solde conservé par la société est exclu des sommes récupérées.':
+ const note=row.microWarning?row.microWarning:b.incomplete?'La SCI reste ouverte. Le solde conservé par la société est exclu des sommes récupérées.':
   b.taxMissing?'Renseigne l’impôt à la revente pour comparer les gains après fiscalité.':
   row.risk?'Le statut LMNP doit être vérifié avant de comparer les gains.':
   (abs(delta)<.005?'Les deux options sont à égalité.':(delta>0?'L’immobilier':'Le placement')+' rapporte '+cash(abs(delta))+' de plus.')+
@@ -334,7 +352,7 @@ function homeCompare(n){
   <p>Le placement reçoit le montant initial puis chaque complément à la fin du mois où tu le verses. Les excédents du bien restent du côté immobilier.</p>
   ${entry('Versement initial',row.down)}${entry('Compléments pendant la location',row.paid)}${entry('Total versé',contributed,true)}
   <h3>Immobilier · ${v3Names[v3Regime]}</h3>
-  ${fees+sold}${entry('Total récupéré par le foyer',propertyCapital,true)}${entry('Gain après déduction des versements',propertyGain)}
+  ${fees+sold}${propertyCapital<-.004?entry('Reste à payer pour solder',-propertyCapital,true):entry('Total récupéré par le foyer',propertyCapital,true)}${entry('Gain après déduction des versements',propertyGain)}
   <h3>Placement à ${invRate(d.investRate)} net par an</h3>
   ${entry('Total versé',contributed)}${entry('Gain du placement',fundGain)}${entry('Capital final',fundCapital,true)}
   <p>${note} Les écarts sont calculés avant arrondi.</p>
@@ -368,8 +386,17 @@ function homeUpdate(first=false){
  homeCancel();
  const panel=$('homeResults');
  $('homeCosts').textContent=$('homeCap').textContent='';
+ const paid=p.maintenance*(p.maintenancePaid?1:p.rules.expenseShare/100);
+ $('homeReserve').textContent=p.maintenancePaid?cash(paid)+' dépensés par mois. Au réel, vérifie la déductibilité des factures.':cash(paid)+' payés et '+cash(p.maintenance-paid)+' mis de côté par mois. La réserve reste disponible, sans déduction immédiate.';
  document.querySelector('.hmLeft .hmConfig')?.remove();
  if(first){
+  $('homeMaintenance').onchange=e=>{
+   p.maintenancePaid=e.target.value==='paid';
+   if(e.target.value==='reserve')p.rules.expenseShare=0;
+   if(e.target.value==='mixed')p.rules.expenseShare=+e.target.dataset.share;
+   refresh();
+  };
+  $('homeMaintenance').dataset.share=p.rules.expenseShare;
   $('homeLimit').oninput=e=>homeGoalChange(e.target);
   $('homeLimit').onblur=e=>{
    if(!e.target.validity.valid){
@@ -393,7 +420,7 @@ function homeUpdate(first=false){
   homeYear=Math.min(homeYear,a.years.length);
   const warnings=[];
   if(a.sci&&a.last.shortfall>.005)warnings.push('La vente laisse un manque de '+eur(a.last.shortfall)+' dans la SCI.');
-  panel.innerHTML=homeFlows(a)+homeBalance(a)+homeConfig(a)+warnings.map(w=>notice(w,'caution')).join('');
+  panel.innerHTML='<section id="homeRisk" class="hmCard rkBudget" aria-label="Budget et risque mensuel" aria-live="polite"></section>'+homeFlows(a)+homeBalance(a)+homeConfig(a)+warnings.map(w=>notice(w,'caution')).join('');
   if(panel.querySelector('.hmSelected'))document.querySelector('.hmLeft').append(panel.querySelector('.hmConfig'));
   $('homeRate').oninput=e=>homeEditRate(e.target);
   $('homeRate').onblur=e=>{
@@ -411,6 +438,14 @@ function homeUpdate(first=false){
 function homeAction(k,v){
  if(k==='homeHelp')return homeHelp();
  if(!homeData)return;
+ if(k==='homePeriod'){
+  $('homeMetric').value=v;
+  homeGoalChange($('homeMetric'));
+  document.querySelector('[data-act="homePeriod:'+v+'"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(k==='homeStress'&&homeLimits)return homeStress();
+ if(k==='homeBudgetFocus'){$('homeLimit').focus();$('homeLimit').select();return}
  if(k==='homeYear'){
   const table=$('dialog').open;
   const fromMenu=document.activeElement?.id==='homeYear';
@@ -439,6 +474,7 @@ function homeAction(k,v){
  }
  if(k==='homeTry'&&homeQuote?.price){
   const copy=duplicate(d,'Offre '+eur(homeQuote.price));
+  stopEstimate(copy,'price');
   copy.p=E.atPrice(copy.p,homeQuote.price);
   add(copy,'home');
   toast('Copie créée au prix négocié. Le projet initial est conservé.');

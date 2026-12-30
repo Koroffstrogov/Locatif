@@ -24,6 +24,7 @@ const V3Bridge=(()=>{
  const cents=n=>Math.round(n*100);
  function ledger(q,c,sci,id,n){
   const company=id>=4,meuble=id===2||id===3,t=company?sci.sets[id-4]:c.sets[id],rows=t.annual.slice(0,n),z=rows[n-1];
+  if(meuble&&q.rent+c.x.premium<0)throw Error('Le loyer meublé ne peut pas être négatif.');
   const proj=Engine.run({...q,rent:q.rent+(meuble?c.x.premium:0),regime:id===1?'micro':'reel'},n);
   const sum=(k,arr=rows)=>arr.reduce((v,y)=>v+y[k],0),base=k=>sum(k,proj.years);
   const charges=company?0:sum('books')+sum('cfe')+sum('refresh');

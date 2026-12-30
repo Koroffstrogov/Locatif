@@ -1,0 +1,134 @@
+/* Comparateur des projets enregistrés et des huit annonces de référence. */
+.pcPanel{min-width:0;background:#fff;border:1px solid #d8e4de;border-radius:17px;overflow:hidden;font-variant-numeric:tabular-nums;box-shadow:0 2px 4px #163c3110;container:projects / inline-size}
+.pcTop,.pcTabs,.pcGoal,.pcGoal span,.pcGoal label,.pcFoot,.pcLead,.pcTinySort{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcTop,.pcLead,.pcFoot{justify-content:space-between}
+.pcTop{padding:17px 20px 10px}
+.pcLead{padding:0 20px 14px;color:#57716c;font-size:13px}
+.pcLead b{color:#193d36;font-weight:650}
+.pcTabs{gap:4px;padding:4px;border-radius:12px;background:#edf2ef}
+.pcTabs button{border-radius:8px;gap:7px;padding:7px 12px;color:#365853;font-weight:610}
+.pcTabs button span{font-size:12px;background:#dce7e1;color:#214c40;min-width:19px;border-radius:7px;padding:1px 5px}
+.pcTabs button[aria-pressed=true]{color:white;background:#103e36;box-shadow:0 1px 3px #162b2330}
+.pcTabs button[aria-pressed=true] span{background:#d2f29c;color:#173b34}
+.pcGoal{gap:8px;color:#375a56;font-size:14px}
+.pcGoal .i{height:17px;width:17px;color:var(--accent)}
+.pcGoal label{font-weight:620;gap:6px}
+.pcGoal span{gap:5px;background:#fbfdf8;border:1px solid #abcbba;border-radius:9px;padding:6px 10px;color:#265450}
+.pcGoal span:focus-within{outline:2px solid var(--accent)}
+.pcGoal input{font-size:16px;text-align:right;font-weight:680;outline:none;border:none;background:none;width:75px;padding:0;color:#153a34;appearance:textfield}
+.pcGoal input::-webkit-inner-spin-button{appearance:none}
+.pcGoal .select,.pcTinySort .select{width:auto;min-height:36px;font-size:13px;max-width:100%;padding-block:7px}
+#pcClear,.pcFoot button{font-size:13px;color:var(--accent);gap:5px}
+.pcFoot .i{height:16px;width:16px}
+.pcFoot{padding:13px 20px;background:#fcfdfc;color:#536b68;font-size:12px}
+.pcTinySort{display:none}
+#pcTable{font-size:14px;color:var(--ink);white-space:normal;table-layout:fixed}
+#pcTable td,#pcTable th{padding:9px 10px;text-align:right;border-bottom:1px solid #e6ede8;line-height:1.28;position:static;background:#fff;overflow-wrap:anywhere;vertical-align:middle}
+#pcTable th:first-child{text-align:left;padding-left:20px;width:25%;z-index:auto;box-shadow:none}
+#pcTable th:last-child{width:55px}
+#pcTable th:nth-child(4){width:20%}
+#pcTable thead th{padding-block:10px;color:#45605a;border-block:1px solid #dee9e2;background:#f1f6f2}
+#pcTable thead button{gap:4px;font-size:13px;line-height:1.3}
+#pcTable thead button:hover,#pcTable th[aria-sort=ascending] button,#pcTable th[aria-sort=descending] button{color:var(--accent)}
+#pcTable thead span{font-size:16px}
+#pcTable thead span:empty{display:none}
+#pcTable tbody tr:hover>*{background:#f6faf8}
+#pcTable small{display:block;color:#637572;font-size:12px;font-weight:430;margin-top:3px}
+#pcTable .pcName{text-align:left;gap:10px;max-width:100%;justify-content:start}
+.pcName b{font-size:14px;font-weight:640}
+.pcName:hover b{text-decoration:underline;text-underline-offset:3px}
+.pcCode{flex-shrink:0;display:grid;place-items:center;min-width:34px;height:34px;padding:3px;border-radius:10px;background:#e6f4eb;color:#16604d;font-size:13px}
+[data-pc-code^=P] .pcCode{color:#2c5983;background:#e9f1fb}
+#pcTable .pcCost>div{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.pcCost strong{font-size:16px;letter-spacing:-.03em;color:#173630}
+.pcScale{flex:1;background:#e5efeb;position:relative;height:7px;border-radius:5px}
+.pcScale i{background:#369581;display:block;height:100%;border-radius:5px}
+.pcScale em{position:absolute;background:#143f36;width:2px;height:13px;top:-3px;border-radius:2px;box-shadow:0 0 0 1px #ffffff90}
+.pcWithin .pcScale i{background:#76b53f}
+#pcTable .pcOffer{background:#f4faf6}
+#pcTable .pcOffer button{font-size:16px;color:#08674e;font-weight:700;letter-spacing:-.025em}
+.pcOffer button:hover{text-decoration:underline;text-underline-offset:3px}
+.pcOk,.pcIssue{font-size:13px;font-weight:600;color:#097358}
+.pcIssue{color:#965119}
+.pcCut b{font-size:14px;color:#995023;font-weight:620}
+.pcOpen button{background:#f1f6f4;border-radius:50%;width:30px;height:30px;color:#175849}
+.pcOpen button:hover{background:#d9eddd}
+.pcOpen button .i{width:16px;height:16px}
+.pcDetail p{color:#48635e;font-size:14px;margin:12px 0}
+.pcDetail h3{margin:18px 0 8px}
+.pcDetail .line{flex-wrap:wrap}
+.pcFolders{margin-top:7px}
+#pcTable .pcOther{background:#f3f7fa}
+#pcTable .pcOther button{font-size:15px;letter-spacing:-.02em;color:#205878;font-weight:680;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#pcTable .pcOther button.pcIssue{font-size:13px;color:#995023}
+#pcTable .pcOther button:hover{text-decoration:underline}
+#pcTable small.pcAlert b{display:block;font-weight:600}
+#pcTable small.pcAlert{font-size:11.5px;line-height:1.28;color:#984715;font-weight:550}
+#pcTable .pcOffer button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#pcTable thead button{white-space:normal}
+@container projects (min-width:801px){
+ #pcTable th:first-child{width:21%}
+ #pcTable th:nth-child(4){width:16%}
+ #pcTable th:nth-child(5),#pcTable th:nth-child(6){width:14%}
+ #pcTable td,#pcTable th{padding-inline:7px}
+}
+@container projects (min-width:646px) and (max-width:800px){
+ #pcTable th:first-child{width:22%}
+ #pcTable .pcOffer button,#pcTable .pcOther button{font-size:13px}
+}
+@container projects (max-width:980px){
+ #pcTable th:first-child{width:24%;padding-left:12px}
+ #pcTable td,#pcTable th{padding-inline:7px}
+ #pcTable .pcName{gap:7px}
+ #pcTable th:nth-child(4){width:17%}
+ #pcTable .pcOffer button,.pcCost strong{font-size:15px}
+ #pcTable .pcCost>div{align-items:flex-end;flex-direction:column;gap:6px}
+ .pcScale{flex:auto;width:min(95px,100%);height:5px}
+ .pcScale em{height:9px;top:-2px}
+ .pcName b{font-size:13px}
+ .pcCode{min-width:28px;height:28px}
+ #pcTable th:last-child{width:43px}
+}
+@container projects (max-width:800px){
+ .pcTop,.pcLead,.pcFoot{padding-inline:14px}
+ #pcTable .pcFirst,#pcTable thead th:nth-child(3){display:none}
+ #pcTable th:first-child{width:27%}
+ #pcTable th:nth-child(4){width:19%}
+ #pcTable td,#pcTable th{padding-inline:6px}
+ .pcGoal{flex:1 1 100%}
+}
+@container projects (max-width:645px){
+ .pcTop{padding:12px;gap:12px}
+ .pcTabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px}
+ .pcTabs button{padding:8px 3px;gap:4px;font-size:13px}
+ .pcGoal{gap:7px;font-size:13px}
+ .pcGoal span{margin-left:auto}
+ .pcGoal .select{flex:1 1 150px}
+ .pcLead{gap:8px;padding:0 12px 10px}
+ .pcTinySort{display:flex;gap:5px}
+ .pcTinySort .select{min-height:29px;font-size:12px;padding-block:4px}
+ .pcTinySort button{font-size:17px;color:#195242;width:30px;min-height:29px;background:#eef5f1;border-radius:7px}
+ #pcTable,#pcTable tbody{display:block;width:100%}
+ #pcTable thead{display:none}
+ #pcTable tbody tr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px;padding:13px 12px;border-top:1px solid #deebe4}
+ #pcTable tbody tr:last-child{border-bottom:1px solid #deebe4}
+ #pcTable th:first-child{grid-column:span 2;width:auto;padding:0 40px 2px 0}
+ #pcTable td,#pcTable th{border:0;padding:0;background:none;text-align:left}
+ #pcTable .pcOther{grid-row:3;grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;text-align:left;background:#f3f7fa;border-radius:8px;padding:8px}
+ #pcTable .pcOther small{flex-basis:100%}
+ #pcTable .pcOther br{display:none}
+ #pcTable .pcOpen{position:absolute;top:11px;right:12px;z-index:1}
+ #pcTable .pcCost,#pcTable .pcOffer{grid-row:2;padding:8px;background:#f2f7f4}
+ #pcTable .pcCost{border-radius:9px 0 0 9px}
+ #pcTable .pcOffer{border-radius:0 9px 9px 0}
+ #pcTable .pcCost>div{align-items:flex-start}
+ .pcScale{display:none}
+ #pcTable .pcName{gap:10px}
+ .pcName b{font-size:14px}
+ #pcTable .pcName small{margin-top:2px}
+ #pcTable td[data-label]:before{display:block;font-size:12px;font-weight:460;color:#4f6b65;content:attr(data-label);margin-bottom:3px}
+ #pcTable .pcPrice,#pcTable .pcCut{padding-inline:8px}
+ #pcTable .pcCut small{display:inline-block;margin-left:5px}
+ #pcTable .pcCut small:before{content:"("}#pcTable .pcCut small:after{content:")"}
+ .pcFoot{padding:12px}
+}

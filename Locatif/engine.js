@@ -115,7 +115,7 @@
     vacantCondo:true,teom:0,badDebt:0,gliCollected:false,draw:true,expenseShare:0,
     indexedNotary:true,indexedFees:false,indexedAgency:false,indexedCover:false,coverRate:0,
     market:0,linked:false,autoTax:true,acqActual:false,pvWork:0,pvFlat:true,exitDed:0,
-    cashRate:0,inflation:0,shares:1,bracket:0,nextRate:30,
+    cashRate:0,inflation:0,shares:1,indivision:false,bracket:0,nextRate:30,
     broker20:139400,broker25:139400
   });
   const limits={lossLimit:10700,yearsLeft:10,badDebt:100,expenseShare:100,coverRate:100,cashRate:100,inflation:100,shares:20,nextRate:100};
@@ -136,7 +136,9 @@
   }
   function charges(p){
     const c=p.deed||deed(),amount=p.price+(c.agency?p.agency:0);
-    const dept=cents(amount*c.rate/100),town=cents(amount*.012),state=cents(dept*.0237),csi=amount?Math.max(15,cents(amount*.001)):0;
+    // Arrondir chaque ligne de l'acte. Pour les prélèvements sur les droits
+    // départementaux, partir de centimes entiers évite de perdre un demi-centime.
+    const dept=cents(amount*c.rate/100),town=cents(amount*.012),state=Math.round(Math.round(dept*100)*237/10000)/100,csi=amount?Math.max(15,cents(amount*.001)):0;
     const ht=Math.min(amount,6500)*.03870+Math.max(0,Math.min(amount,17000)-6500)*.01596+Math.max(0,Math.min(amount,60000)-17000)*.01064+Math.max(0,amount-60000)*.00799;
     const fees=cents(ht*1.2),formalities=amount?c.formalities:0;
     return {amount,dept,town,state,csi,fees,formalities,total:cents(dept+town+state+csi+fees+formalities)};

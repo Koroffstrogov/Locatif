@@ -1,0 +1,36 @@
+/* Comparaison des deux contraintes de trésorerie et de leurs plafonds. */
+.rkBudget{container:rk / inline-size;font-variant-numeric:tabular-nums}
+.rkPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.rkOption{display:grid;justify-items:start;justify-content:stretch;align-content:start;gap:3px;min-width:0;background:#f9fbfa;border-radius:12px;border:1px solid #d6e4df;padding:11px 14px;color:#23483f;font-size:13px;font-weight:600;line-height:1.28;text-align:left;overflow-wrap:anywhere}
+.rkOption:hover{border-color:#168372;background:#f3fbf7}
+.rkOption[aria-pressed=true]{border-color:#13765f;background:#eaf7f0;box-shadow:inset 0 0 0 1px #13765f}
+.rkOption[aria-pressed=true] span:before{content:'✓';margin-right:5px;color:#08765c}
+.rkOption strong{font-size:clamp(20px,2.1vw,27px);letter-spacing:-.04em;color:#104938;font-weight:690}
+.rkOption small,.rkSmall,.rkMeta,.rkNote,.rkScenario small{font-size:13px;font-weight:440;line-height:1.42;color:#526962}
+.rkNote{margin:9px 0 0}
+.rkAlert{background:#fff3df;color:#804015;border-radius:8px;padding:8px 11px;border-left:3px solid #d28a3b}
+.rkMeta,.rkMaintenance,.rkScenario{display:flex;justify-content:space-between;align-items:center;gap:5px 12px;flex-wrap:wrap}
+.rkMeta{margin-top:8px}
+.rkCaveat{margin:4px 0 0;color:#526962;font-size:12px;line-height:1.35}
+.rkFees{font-size:13px;line-height:1.35;color:#e3efea;margin-top:3px}
+.rkMaintenance{font-size:13px;color:#385850;font-weight:580}
+.rkMaintenance select{font-size:13px;min-height:33px;width:auto;max-width:100%;padding-block:5px}
+.rkSmall{margin-top:5px;font-size:12px}
+.rkDialog,.pcDetail{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rkDialog h3{margin:18px 0 8px}
+.rkDialog p{margin:9px 0;color:#465f59;font-size:14px}
+.rkDialog .line{flex-wrap:wrap}
+.rkScenario{border-bottom:1px solid #dde7e2;padding:12px 3px;font-size:14px}
+.rkScenario strong{color:#0a6551}
+.rkScenario small{flex:1 0 100%}
+.rkScenario .hmMinus{color:#a44920}
+.rkScenario .hmPlus{color:#08634b}
+@media(max-width:760px){.rkBudget{order:1}}
+@container rk (max-width:500px){
+ .rkPair{gap:6px}
+ .rkOption{padding:9px;gap:4px}
+ .rkOption span,.rkOption small,.rkMeta,.rkNote{font-size:12px}
+ .rkOption span{min-height:2.55em}
+ .rkOption strong{font-size:clamp(16px,5.1cqw,20px)}
+}
+@container rk (max-width:295px){.rkPair{grid-template-columns:1fr}.rkOption span{min-height:0}}

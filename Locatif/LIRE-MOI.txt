@@ -1,12 +1,84 @@
-LOCATIF V3.0
-Location longue durée · 29 décembre 2026
+LOCATIF V4.0
+Location longue durée · 30 décembre 2026
 
-PRISE EN MAIN DE LA V3.0
+BUDGET ET RISQUES
 
-Ouvrir Locatif-V3.0.html dans un navigateur moderne. Les maquettes et les pièces
+L’accueil compare deux prix incluant les honoraires acquéreur. Cliquer sur
+l’un des deux pour modifier l’objectif du projet. Le plafond moyen utilise
+les versements sur le prêt, jusqu’à la vente si elle a lieu avant son terme.
+Le plafond strict limite chaque versement jusqu’à la vente, travaux compris.
+La simulation lisse les dépenses récurrentes et les impôts. Prévoir aussi
+la trésorerie nécessaire pour les paiements annuels, l’apport et la revente.
+
+Tester les risques recalcule six variantes temporaires. Vérifier les postes
+estimés avant toute offre. Dans Charges, choisir si la somme pour l’entretien
+est dépensée ou reste disponible dans la réserve. La mise en réserve ne crée
+aucune déduction immédiate. La réserve déjà utilisée n’est pas récupérée à la vente.
+
+Sur C1, le prix de 89 755 € correspond à 150 € par mois en moyenne avec
+144 dépassements en 300 mois. Le plafond strict est de 83 140 €. Les 10 000 €
+de travaux prévus sur P1 rendent la limite stricte impossible avec cet apport.
+Les fiches distinguent les sept annonces aux frais d’agence payés par le vendeur
+et C3, dont les 9 000 € d’honoraires acquéreur sont inclus dans le prix publié.
+
+Les deux années antérieures du micro-BIC sont facultatives. Une année laissée
+vide est présumée compatible. Vérifier les recettes et le statut du loueur.
+La case d’indivision à parts égales est désactivée par défaut. La sélectionner
+uniquement si elle décrit la détention réelle. Une revente à perte peut imposer
+un versement complémentaire déjà intégré dans le bilan.
+
+PRISE EN MAIN DE LA V4.0
+
+Ouvrir Locatif-V4.0.html dans un navigateur moderne. Les maquettes et les pièces
 utilisent Three.js r158, intégré au fichier. Sans WebGL, une projection locale
 des mêmes décors prend le relais. La simulation et ses animations fonctionnent hors ligne.
 Les liens des sources officielles nécessitent Internet.
+
+Mes projets s’ouvre sur Pessimiste. Le prix à négocier vise 150 € maximum
+pour chacun des 300 mois avec les risques cumulés et une réserve de vacance
+en plus des 17 000 € d’apport. Un janvier sans loyer chaque année est testé.
+Les onze mois loués reconstituent la réserve. Sans cette avance, aucune des
+huit annonces ne tient ce budget. Même avec réserve, les travaux de P1
+dépassent la limite. Les impôts et charges récurrents sont lissés sur 12 mois.
+Pour acheter au prix affiché, lire l’apport minimal en bleu. Le montant en
+dessous est l’écart par rapport aux 17 000 € prévus. La colonne suivante
+ajoute la réserve de vacance à cet apport. Le prix en vert correspond
+à une négociation en gardant les 17 000 €. Cliquer sur l’apport ou sur le
+prix pour vérifier le calcul et tester le financement sur une copie.
+Les annonces d’origine et les simulations personnelles restent disponibles.
+
+Dans Mes projets, le tableau Catalogue affiche les huit appartements classés
+par effort mensuel. Cliquer sur un bien pour retrouver les montants retenus,
+sur la flèche pour ouvrir la simulation ou sur Exemples pour tous les ajouter.
+Le tableau reprend les annonces déjà enregistrées et actualise les anciennes
+estimations inchangées. Les montants justifiés et les saisies restent prioritaires.
+
+Le prix à négocier inclut les honoraires acquéreur connus. Pour C3, les 9 000 €
+sont déjà compris dans le prix affiché. L’effort moyen exclut la revente.
+Modifier le budget du tableau permet de tester une limite commune sans toucher
+aux dossiers. Les liens des annonces nécessitent Internet et peuvent expirer.
+
+Dans Estimer les frais, choisir les montants à appliquer. Les fiches vierges
+utilisent la surface et les références locales de Chavanoz ou Pont-de-Chéruy.
+Ailleurs, indiquer les montants par m² de biens comparables. Demander l’avis
+de taxe foncière et le décompte du syndic. Une saisie manuelle interrompt
+le suivi automatique du montant. Pour l’agence, préciser le payeur et vérifier
+si le prix affiché inclut les honoraires. Le taux d’achat de 5 % du prix vendeur
+et le taux de gestion de 7 % des loyers hors charges sont des hypothèses.
+
+Dans Comprendre, choisir Charges · Qui paie quoi ? Les cinq étapes suivent
+les versements, la récupération et les déductions pour le régime sélectionné.
+Avec C2, tester 20 € puis 40 € de provisions au lieu de 30 € pour observer
+la régularisation sur douze mois occupés. Les essais de provisions et de TEOM
+restent limités à l’illustration. La dernière étape détaille le revenu imposable.
+
+Sur l’accueil, Modifier la fiche permet de noter le lien, les surfaces, le bail,
+les diagnostics, les travaux et les documents reçus. Cliquer sur la mention
+sous un montant pour voir son origine ou renseigner un justificatif.
+Dans Loyer CC et provisions, saisir le loyer mensuel et les provisions. La
+simulation utilise le loyer hors charges. Le budget annuel du syndic reste
+indépendant. Cocher l’estimation de la part récupérable uniquement lorsque les
+provisions correspondent aux dépenses récupérables de copropriété.
 
 Accueil s’ouvre sur la dernière simulation enregistrée. Saisir le prix, le loyer,
 l’apport et le prêt. Le bloc Charges affiche la moyenne mensuelle de la première
@@ -72,8 +144,8 @@ la location nue en direct, sauf mention explicite. Pour simuler un autre bien
 loué nu, indiquer l’année de début, les loyers et les charges dans la frise.
 Seule son incidence fiscale est calculée. L’emprunt et le patrimoine de ce
 second bien ne sont pas inclus dans le gain du projet.
-Mes projets conserve une copie locale des études. Exporter le JSON de la V2.2
-puis l’importer dans la V3 si le navigateur n’a pas repris ses données.
+Mes projets conserve une copie locale des études. Exporter le JSON de la V3.0 ou de la V2.2
+puis l’importer dans la V4 si le navigateur n’a pas repris ses données.
 
 
 
@@ -125,12 +197,13 @@ Les travaux programmés sont payés en janvier. Vérifie leur part déductible e
 En copropriété, renseigne la régularisation initiale puis vérifie la reprise en
 N+1 selon les comptes approuvés. La projection s’arrête à la vente.
 
-Ouvrir Locatif-V3.0.html dans un navigateur. Le fichier fonctionne hors ligne.
+Ouvrir Locatif-V4.0.html dans un navigateur. Le fichier fonctionne hors ligne.
 Les données sont personnelles. Conserver le fichier et les exports en lieu sûr.
 Dans la V2.2, Exporter → Tous mes projets permet de garder une sauvegarde JSON.
-Dans la V3.0, Mes projets → Importer ajoute les dossiers sans les remplacer.
+Mes projets → Importer laisse en place les dossiers existants, ignore les
+doublons identiques et conserve les variantes dans Enregistrés.
 Si les études précédentes apparaissent déjà, il est inutile de les réimporter.
-À la première ouverture dans le même espace de stockage du navigateur, la V3.0
+À la première ouverture dans le même espace de stockage du navigateur, la V4.0
 reprend la base précédente dans une sauvegarde distincte. Un fichier HTML ouvert
 depuis un autre chemin peut utiliser un espace de stockage différent.
 
@@ -185,7 +258,7 @@ Frais de formalités et débours estimés à 1 200 €, commission hors assiette
 Montants ajustables ou saisie d’un devis. La négociation recalcule le barème.
 Les offres de prêt figées peuvent présenter un écart de financement.
 
-NU OU MEUBLÉ · V3.0
+NU OU MEUBLÉ · V4.0
 Utiliser le détail de la section Comparer pour comparer le nu au réel, le
 micro-foncier, le LMNP au réel et le micro-BIC aux différentes dates de vente.
 Le comparateur reprend le projet, le prêt, la fiscalité du foyer et les prix
@@ -339,8 +412,12 @@ engine.js, resale.js, investment.js et deal.js portent les calculs. Le mode
 sans rules reproduit l’ancien moteur pour les contrôles historiques.
 policy.js et policy.css portent les réglages et la comparaison.
 Tests autonomes avec Node, depuis le dossier contenant le HTML
-node --test test-accueil.cjs test-bridge.cjs test-flux.cjs test-circuits.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
+node --test test-project-compare.cjs test-estimates.cjs test-charges.cjs test-listing.cjs test-accueil.cjs test-bridge.cjs test-flux.cjs test-circuits.cjs test-sci.cjs test-fiscal21.cjs test-engine.cjs test-resale.cjs test-investment.cjs test-deal.cjs test-rules.cjs test-house.cjs test-personal.cjs test-timeline.cjs test-regimes.cjs test-horizon.cjs
 Test facultatif avec Playwright, Chromium et Node
+node test-projects-ui.cjs
+node test-estimates-ui.cjs
+node test-charges-ui.cjs
+node test-listing-ui.cjs
 node test-accueil-ui.cjs
 node test-v3-ui.cjs
 node test-ville.cjs

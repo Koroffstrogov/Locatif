@@ -29,7 +29,11 @@ test('Équipement financé au comptant et renouvelé',()=>{
 });
 test('Seuils de loyer et avertissements',()=>{
  assert.equal(RegimeStudy.target(p,{},s,25),14);assert.equal(RegimeStudy.target(p,{renew:7},s,25),68);
- assert.ok(go({...p,rent:1800})[1][0].blocked);assert.ok(go(p,{other:75000})[3][0].blocked);assert.equal(RegimeStudy.target(p,{other:30000},s,25),null);
+ assert.ok(go({...p,rent:1800})[1][0].blocked);
+ const micro=go(p,{other:75000})[3];
+ assert.ok(micro[0].microWarning&&!micro[0].blocked&&!micro[1].blocked);
+ assert.match(micro[2].blocked,/année 3/);
+ assert.equal(RegimeStudy.target(p,{other:30000},s,25),null);
 });
 test('Règles de cession et prix spécifiques',()=>{
  const a=go(p,{}, {...s,taxes:{25:10000},prices:{25:180000}});eq(a[0][24].exit,10000);eq(a[1][24].exit,10000);eq(go(p,{},{...s,prices:{25:180000}})[0][24].exit,(180000-171500)*.45*.172);eq(a[2][24].extraExit,a[2][24].imm*.45*.172);

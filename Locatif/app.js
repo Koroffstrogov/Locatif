@@ -45,19 +45,27 @@ const limits={term:[1,50],extraYear:[1,50],rate:[0,100],vacancy:[0,100],gli:[0,1
 const units={term:'ans',extraYear:'an',rate:'%',vacancy:'%',management:'%',gli:'%',recovery:'%',rentGrowth:'% / an',costGrowth:'% / an',tmi:'%',social:'%',pno:'€/mois',rent:'€/mois',insurance:'€/mois',maintenance:'€/mois',propertyTax:'€/an',condo:'€/an',otherRent:'€/an',budget:'€/mois'};
 const fields=ks=>`<div class="fields">${ks.map(k=>field(k)).join('')}</div>`;
 function field(k,title=names[k],wide=false){
- const [min,max]=limits[k]||[0,100000000];const n=k==='budget'?d.budget:p[k];if(k==='insurance'&&p.rules.indexedCover)return btn('go:rules','Assurance sur capital initial','settings','link');
- return `<div class="field ${wide?'wide':''}"><div class="fieldhead"><label for="entry-${k}">${title}</label>${aid(k,title)}</div><span class="editor"><input id="entry-${k}" required type="number" step="${k==='term'||k==='extraYear'?1:k==='rate'||k==='vacancy'?'any':.01}" inputmode="decimal" min="${min}" max="${max}" data-key="${k}" value="${n}"><span class="unit">${units[k]||'€'}</span></span></div>`;
+ const [min,max]=limits[k]||[0,100000000];const n=k==='budget'?d.budget:k==='recovery'?+p[k].toFixed(2):p[k];if(k==='insurance'&&p.rules.indexedCover)return btn('go:rules','Assurance sur capital initial','settings','link');
+ return `<div class="field ${wide?'wide':''}"><div class="fieldhead"><label for="entry-${k}">${title}</label>${aid(k,title)}</div><span class="editor"><input id="entry-${k}" required type="number" step="${k==='term'||k==='extraYear'?1:['rate','vacancy','recovery'].includes(k)?'any':.01}" inputmode="decimal" min="${min}" max="${max}" data-key="${k}" value="${n}"><span class="unit">${units[k]||'€'}</span></span>${sourceTag(k)}</div>`;
 }
 const check=(k,txt)=>`<label class="check wide"><input type="checkbox" data-flag="${k}" ${p[k]?'checked':''}>${txt}</label>`;
 const wrap=(t,body)=>`<section class="box"><h2>${t}</h2>${body}</section>`;
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-const fresh=(name='Appartement · 140 000 €')=>({uid:id(),name,sci:Sci.clean(),p:{...E.base,rules:E.rules()},sale:{...Resale.defaults(),selected:25},investRate:Investment.defaultRate,budget:150,metric:'mean',variable:'price',notes:'',status:'À étudier'});
+const fresh=(name='Appartement · 140 000 €')=>({uid:id(),name,sci:Sci.clean(),listing:Listing.clean(),p:{...E.base,rules:E.rules()},sale:{...Resale.defaults(),selected:25},investRate:Investment.defaultRate,budget:150,metric:'mean',variable:'price',notes:'',status:'À étudier'});
 function personalItem(){const x=fresh();x.p=E.personal(x.p);return x}
 const version='locatif.v1.1',blank=personalItem(),statusList=['À étudier','Visite prévue','Visité','Offre envisagée','Offre déposée','Acquis','Abandonné'];
 let projects=[blank],d=blank,p=d.p,r=studyProjection(),view='home',year=1,graph='effort',period='years',db=null,useLocal=false,storage='Initialisation',isSaved=false,timer,watcher;
 function setCurrent(item){v3Session(item);scAt=1;scMode=0;invMetric='gain';saleMetric='gain';d=item;p=d.p;year=1;r=studyProjection()}
-const storageKey='base-v30',localKey='locatif.v3.0';
+// La V4 reprend les données de la V3 et écrit dans une base distincte.
+const storageKey='base-v40',localKey='locatif.v4.0';
 const snapshot=()=>({version,current:d.uid,projects});
+const exampleProjects=/*CATALOGUE*/[];
+/*CATALOGUE_UPDATE*/
+function isExample(project,example){
+ if(project.catalogCopy===true)return false;
+ return project.listing?.example===example.uid||
+  (typeof project.notes==='string'&&project.notes.includes(example.notes.split('\n')[0])&&project.notes.includes(example.listing.url));
+}
 function clean(item){
  if(!item||!item.p||typeof item.name!=='string'||!item.name.trim())throw Error('Dossier incomplet.');
  const x=fresh(item.name.trim().slice(0,90));x.sale=Resale.clean(item.sale);x.investRate=Investment.cleanRate(item.investRate);
@@ -92,6 +100,7 @@ function clean(item){
  if(Deal.valid(item.savedTrial))x.savedTrial=clone(item.savedTrial);
  backupRules(x);
  E.sync(x.p);
+ restoreListing(x,item);
  if(statusList.includes(item.status))x.status=item.status;
  return x;
 }
@@ -110,26 +119,34 @@ async function load(){
  try{
  db=await new Promise((ok,no)=>{const a=indexedDB.open('locatif-offline-v1',1);a.onupgradeneeded=()=>a.result.createObjectStore('locatif');a.onsuccess=()=>ok(a.result);a.onerror=no;a.onblocked=no});
  const readState=key=>new Promise((ok,no)=>{const a=db.transaction('locatif').objectStore('locatif').get(key);a.onsuccess=()=>ok(a.result);a.onerror=no});
-  items=(await readState(storageKey))??(await readState('base-v22'))??(await readState('base-v21'))??(await readState('base-v20'))??(await readState('base'));
- }catch{db=null;try{items=JSON.parse(localStorage.getItem(localKey)||localStorage.getItem('locatif.v2.2')||localStorage.getItem('locatif.v2.1')||localStorage.getItem('locatif.v2.0')||localStorage.getItem(version)||'null');useLocal=true}catch{}}
+  items=(await readState(storageKey))??(await readState('base-v30'))??(await readState('base-v22'))??(await readState('base-v21'))??(await readState('base-v20'))??(await readState('base'));
+ }catch{db=null;try{items=JSON.parse(localStorage.getItem(localKey)||localStorage.getItem('locatif.v3.0')||localStorage.getItem('locatif.v2.2')||localStorage.getItem('locatif.v2.1')||localStorage.getItem('locatif.v2.0')||localStorage.getItem(version)||'null');useLocal=true}catch{}}
  if(items?.version===version&&Array.isArray(items.projects)&&items.projects.length){try{projects=items.projects.map(clean);setCurrent(projects.find(x=>x.uid===items.current)||projects[0])}catch{db=null;useLocal=false;toast('Sauvegarde non reconnue. Les données existantes sont conservées.')}}
  render();save();
 }
 function renderNav(){
  const nav=keys=>keys.split(' ').map(k=>btn('go:'+k,pages[k][0],pages[k][1],v3Parent(view)===k?'on':'')).join('');
- $('rail').innerHTML=`<div class="brand"><svg aria-hidden="true" width="36" height="37" viewBox="0 0 36 37" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif<small>V3.0</small></div><nav aria-label="Espaces">${nav('home project learn duel opt projects')}</nav><div class="railfoot"><div class="rule"></div>${btn('go:info','Méthode et sources','help','vNavFoot')}</div>`;
+ $('rail').innerHTML=`<div class="brand"><svg aria-hidden="true" width="36" height="37" viewBox="0 0 36 37" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif<small>V4.0</small></div><nav aria-label="Espaces">${nav('home project learn duel opt projects')}</nav><div class="railfoot"><div class="rule"></div>${btn('go:info','Méthode et sources','help','vNavFoot')}</div>`;
  $('toolbar').innerHTML=`<div class="crumb">${btn('menu','','menu','ico mobile','Navigation')}${btn('go:projects','Mes projets','folder','folder')}${ic('chev')}${btn('edit','<span class="ellipsis">'+safe(d.name)+'</span>','edit','name','Modifier la fiche du projet')}</div><div class="actions"><span id="state" class="row sm save-label">${isSaved?ic('check'):''}${storage}</span>${btn('guide','<span class="short">Guide</span>','help','btn guidebtn','Guide du simulateur')}${btn('export','Exporter','download','btn primary')}</div>`;
 }
 function header(){
  if(['home','project','learn','duel','opt'].includes(view)){v3Header();return}
 
- const subtitles={sci:'De la trésorerie de la société à l’argent qui revient à ton foyer.',study:'Quatre régimes en direct et deux stratégies en SCI pour le même bien.',timeline:'Choisis une année pour y placer un événement ou ajuster ta tranche marginale d’imposition.',rules:'Ajuste les données incertaines à partir de tes devis, avis et justificatifs.',audit:'Compare les règles de la V1.4 et de la V3.0 avec le prêt et la date de revente du projet.',deal:'Quel prix respecte mon budget et me rapporte au moins autant que le placement ?',invest:'Que rapporte le même apport avec les mêmes versements mensuels ?',sale:'Combien me reste-t-il une fois le prêt soldé, l’apport et les versements déduits ?',dash:'Location nue · '+(p.regime==='reel'?'Régime réel':'Micro-foncier demandé')+' · Revente après '+yearsLabel(r.horizon),acq:'Que dois-je emprunter une fois les frais ajoutés et mon apport déduit ?',ope:'Que me reste-t-il du loyer pour payer le prêt et les impôts ?',tax:'Retrouve le coût fiscal de la location et les hypothèses de ton foyer.',schedule:'Suis le remboursement du prêt et les entrées et sorties d’argent.',solve:'Quel prix, quel apport ou quel loyer me permet de respecter mon budget ?',compare:'Même logement et mêmes hypothèses de location pour chaque financement.',projects:'Les dossiers sont conservés dans le navigateur de cet appareil.',info:'Hypothèses, limites de la simulation et données du classeur.'};
- let action=view==='sci'&&d.sciLoan?btn('sc-edit','Prêt propre à la SCI','bank'):['sci','study','timeline','dash','acq','ope','tax','schedule','solve','sale','invest','deal','rules','audit'].includes(view)?loanSelect():view==='projects'?btn('import','Importer','upload')+btn('new','Nouveau projet','plus','btn primary'):view==='compare'?btn('go:acq','Modifier le prêt','settings'):btn('reference','Recharger le cas Excel','copy');
+ const subtitles={sci:'De la trésorerie de la société à l’argent qui revient à ton foyer.',study:'Quatre régimes en direct et deux stratégies en SCI pour le même bien.',timeline:'Choisis une année pour y placer un événement ou ajuster ta tranche marginale d’imposition.',rules:'Ajuste les données incertaines à partir de tes devis, avis et justificatifs.',audit:'Compare les règles de la V1.4 et de la V4.0 avec le prêt et la date de revente du projet.',deal:'Quel prix respecte mon budget et me rapporte au moins autant que le placement ?',invest:'Que rapporte le même apport avec les mêmes versements mensuels ?',sale:'Combien me reste-t-il une fois le prêt soldé, l’apport et les versements déduits ?',dash:'Location nue · '+(p.regime==='reel'?'Régime réel':'Micro-foncier demandé')+' · Revente après '+yearsLabel(r.horizon),acq:'Que dois-je emprunter une fois les frais ajoutés et mon apport déduit ?',ope:'Que me reste-t-il du loyer pour payer le prêt et les impôts ?',tax:'Retrouve le coût fiscal de la location et les hypothèses de ton foyer.',schedule:'Suis le remboursement du prêt et les entrées et sorties d’argent.',solve:'Quel prix, quel apport ou quel loyer me permet de respecter mon budget ?',compare:'Même logement et mêmes hypothèses de location pour chaque financement.',projects:'Compare l’apport nécessaire au prix affiché et le prix à négocier avec ton apport actuel.',info:'Hypothèses, limites de la simulation et données du classeur.'};
+ let action=view==='sci'&&d.sciLoan?btn('sc-edit','Prêt propre à la SCI','bank'):['sci','study','timeline','dash','acq','ope','tax','schedule','solve','sale','invest','deal','rules','audit'].includes(view)?loanSelect():view==='projects'?btn('examples','Exemples','home')+btn('import','Importer','upload')+btn('new','Nouveau projet','plus','btn primary'):view==='compare'?btn('go:acq','Modifier le prêt','settings'):btn('reference','Recharger le cas Excel','copy');
  $('heading').innerHTML=`<div class="top between"><div class="pageHero">${['acq','ope','tax','solve','schedule','compare','sale','invest'].includes(view)?illustr(({acq:0,ope:1,tax:2,solve:3,schedule:2,compare:0,sale:0,invest:3})[view]):''}<div><h1>${view==='dash'?'Mon projet en clair':view==='sale'?'Mon gain à la revente':view==='invest'?'<span class="invTitle">Immobilier ou placement ?</span>':pages[view][0]}</h1><p class="sub">${subtitles[view]}</p></div></div><div class="row">${action}</div></div>`+holdBar();
+}
+function loadExamples(){
+ const missing=exampleProjects.filter(example=>!projects.some(item=>isExample(item,example)));
+ const intro='Pont-de-Chéruy et Chavanoz · 29 décembre 2026. Les fiches distinguent les données des annonces et les hypothèses à vérifier.';
+ if(!missing.length)return show('Les 8 exemples sont déjà présents','<p>'+intro+'</p><p class="note">Tes modifications sont conservées.</p>');
+ confirmDo('Les 8 appartements du catalogue',intro+' '+missing.length+' projet(s) à ajouter. Les dossiers existants seront conservés.','Ajouter',()=>{
+  const ready=missing.map(example=>({...clean(example),uid:id()}));
+  projects=ready.concat(projects);current(ready[0],'projects');
+ });
 }
 function alerts(){
  if(['home','project','learn','duel','opt'].includes(view)){$('alert').innerHTML='';return}
-
  const visible=!['projects','info','compare'].includes(view);
  const fiscal=r.errors.some(s=>/TMI|imposition|tranche/.test(s));
  const where=fiscal?btn('go:tax','Ouvrir la fiscalité','','link'):btn('go:acq','Ouvrir le financement','','link');
@@ -278,7 +295,7 @@ const sales=()=>Resale.project(p,r,d.sale);
 const getSaleRow=s=>s.rows.find(row=>row.year===s.selected);
 const signedSale=(v,n=0)=>(v>=.5/10**n?'+':v<=-.5/10**n?'−':'')+eur(abs(v),n);
 const saleClass=v=>v<=-.005?'loss':v>=.005?'profit':'even';
-const metricsSale={gain:'Gain ou perte',proceeds:'Somme récupérée',invested:'Argent investi',balance:'Dette'};
+const metricsSale={gain:'Gain ou perte',proceeds:'Solde de vente',invested:'Argent investi',balance:'Dette'};
 let saleMetric='gain';
 function saleLimits(s){
  const t=s.rows.filter(x=>x.taxSet).length;
@@ -373,7 +390,7 @@ function invDetails(c){
  const extra=p.extra>0&&p.extraYear<=x.year?c.months[(p.extraYear-1)*12]:null;
  return `<div class="grid">
  ${box('Si je revends dans '+yearsLabel(x.year),`<div class="lines compact">${line('Prix de revente',cash(x.price))+line('Capital restant dû',cash(-x.balance))+line('Frais, indemnité et impôt',cash(-(x.price-x.balance+x.refund-x.proceeds)))+(x.adjustment?line('Régularisation du déficit',cash(-x.adjustment)):'')+(x.refund?line('Garantie récupérée',cash(x.refund)):'')+line('Solde de vente',cash(x.proceeds),true)}</div>
- <div class="inset">${line('Excédents locatifs conservés',cash(x.surplus))+line('Réserve d’entretien disponible',cash(x.reserve))+line('Capital disponible',cash(x.propertyCapital))+line('Total versé',cash(-x.contributed))+line('Gain immobilier',signedSale(x.propertyGain,2),true)}</div>
+ <div class="inset">${line('Excédents locatifs conservés',cash(x.surplus))+line('Réserve d’entretien disponible',cash(x.reserve))+line(x.propertyCapital<-.005?'Solde à financer':'Capital disponible',cash(x.propertyCapital))+line('Total versé',cash(-x.contributed))+line('Gain immobilier',signedSale(x.propertyGain,2),true)}</div>
  <p class="note">${x.taxSet?'La fiscalité de cession est incluse, après saisie ou estimation.':'L’impôt de cession n’a pas été renseigné pour cette date. Il est exclu du calcul.'}</p>`,'Les excédents suivent le taux net indiqué dans Hypothèses.')}
  ${box('Si je place mon argent '+yearsLabel(x.year),`<div class="lines compact">${line('Apport placé dès le départ',cash(x.down))+line('Versements cumulés',cash(x.deposits))+line('Gains sur l’apport',signedSale(x.downGain,2))+line('Gains sur les versements',signedSale(x.depositsGain,2))}</div>
  <div class="inset">${line('Capital disponible',cash(x.fundCapital))+line('Total versé',cash(-x.contributed))+line('Gain financier',signedSale(x.fundGain,2),true)}</div>
@@ -442,7 +459,7 @@ function investmentImage(){
   g.fillStyle=fill;g.beginPath();if(r&&g.roundRect)g.roundRect(x,y,w,h,Math.min(w/2,r));else g.rect(x,y,w,h);g.fill();
  }
  rect(0,0,W,H,'white');rect(0,0,W,7,teal);
- label('LOCATIF    /    V3.0',38,40,15,700,teal);label('Comparaison à versements identiques',1022,40,16,520,muted,'right');
+ label('LOCATIF    /    V4.0',38,40,15,700,teal);label('Comparaison à versements identiques',1022,40,16,520,muted,'right');
  label('Immobilier ou placement à '+invRate(c.rate)+' net par an ?',38,83,34,680);
  label(saleScene(s)+'   ·   Apport de '+eur(r.down)+'   ·   Prêt sur '+r.term+(r.term===1?' an':' ans'),38,124,18,450,muted);
  const vals=c.rows.flatMap(a=>[a.propertyGain,a.fundGain]),lo=Math.min(0,...vals),hi=Math.max(0,...vals),scale=405/(hi-lo||1),axis=hi===lo?332:128-lo*scale;
@@ -489,7 +506,7 @@ function saleChart(s){
  gain:s.first?(s.uniform?'Premier gain en fin d’année <b>'+s.first+'</b>.':'La première date présentée avec un gain positif est <b>'+s.first+' ans</b>.'):(s.uniform?'Aucune fin d’année ne dégage de gain sur la période affichée.':'Aucune date présentée ne dégage de gain.'),
  balance:'Après la dernière mensualité de l’année '+a.year+', '+(a.balance>.005?'il reste <b>'+cash(a.balance)+'</b> à rembourser à la banque.':'le capital du prêt est entièrement remboursé.'),
  invested:'L’apport est versé une seule fois. Les mensualités non couvertes par les loyers après charges et impôts augmentent la somme investie. Les excédents la réduisent.',
- proceeds:'Ce montant correspond à ce qui reste du prix après remboursement du prêt et frais de sortie saisis. Une valeur négative signifie que tu dois compléter la vente avec ton épargne.'
+ proceeds:'Ce montant correspond à ce qui reste du prix après remboursement du prêt et frais de sortie saisis. Un solde négatif indique un manque avant prise en compte des réserves et des excédents.'
  };
  return `<div class="between"><h2>Si je vends dans…</h2>${btn('saleHelp','Lire le graphique','help','link')}</div>
  <div class="saleTrend"><div><p class="sub">${saleScene(s)}</p></div>${s.rows.every(x=>x.manualPrice)?'':`<div class="presets" role="group" aria-label="Évolution du prix par an">${[-1,0,1,2].map(n=>btn('growth:'+n,n===0?'Stable':(n>0?'+':'')+n+' %/an','','preset')).join('')}</div>`}</div>${tabs('saleMetric',metricsSale,saleMetric)}
@@ -502,25 +519,28 @@ function saleLedger(s){
  const prefix=x.gain<-.004999?'Perte':sep?'Équilibre':'Gain';
  const diff=x.price-p.price;
  const detail=Resale.taxAt(p,s.settings,x.year,x.price,true);
- const label=x.proceeds<-.005?'À verser lors de la vente':'Récupéré à la vente';
+ const savings=x.reserve+x.liquid,netExit=x.proceeds+savings;
+ const label=x.proceeds<-.005?savings>.005?'Manque avant réserve et excédents':'Complément à verser':'Récupéré à la vente';
+ const need=savings>.005?'Après prise en compte des réserves et excédents, '+(netExit<-.005?'il reste '+cash(-netExit)+' à verser.':'le solde disponible est de '+cash(netExit)+'.'):'La vente ne couvre pas le prêt et les frais.';
  const take=x.invested<-.005?'Excédents nets dès avant la vente':'Investissement net';
  return `<div class="saleLead ${q}"><span>${prefix} à ${yearsLabel(x.year)}</span><strong>${signedSale(x.gain,2)}</strong>
  <small>${x.taxSet?'Impôt de cession inclus':'Hors impôt de cession'} · euros courants</small></div>
  <div class="saleLedger">
- ${line('Prix de revente',cash(x.price))+line('Capital restant dû',cash(-x.balance))+line('Frais de vente',cash(-x.fees))+(x.penalty?line('Indemnité à la banque',cash(-x.penalty)):'')+line('Impôt à la vente',x.taxSet?cash(-x.tax):'Non saisi')+(x.adjustment?line('Régularisation du déficit',cash(-x.adjustment)):'')+(x.refund?line('Garantie récupérée',cash(x.refund)):'')+line(label,cash(cashBack),true)}
+ ${line('Prix de revente',cash(x.price))+line('Capital restant dû',cash(-x.balance))+line('Frais de vente',cash(-x.fees))+(x.penalty?line('Indemnité à la banque',cash(-x.penalty)):'')+line('Impôt à la vente',x.taxSet?cash(-x.tax):'Non saisi')+(x.adjustment?line('Régularisation du déficit',cash(-x.adjustment)):'')+(x.refund?line('Garantie récupérée',cash(x.refund)):'')+line(label,cash(abs(cashBack)),true)}
  ${typeof detail==='object'?'<details class="fold"><summary>Calcul de la plus-value</summary>'+line('Prix majoré des frais',cash(detail.purchase))+line('Travaux retenus',cash(detail.extra))+line('Plus-value brute',cash(detail.gain))+line('IR après abattement',cash(detail.ir*.19))+line('Prélèvements sociaux',cash(detail.ps*.172))+line('Surtaxe',cash(detail.surtax))+line('Total estimé',cash(detail.total),true)+'</details>':'<p class="note">'+(x.manualTax?'Impôt manuel prioritaire pour cette durée.':x.taxSet?'Cession de faible montant, estimation nulle.':'Calcul automatique désactivé.')+'</p>'}
  <div class="rule"></div>
  ${line('Apport de départ',cash(x.down))+line('Versements cumulés',cash(x.paid))+(x.liquid?line('Excédents capitalisés',cash(-x.liquid)):'')+(x.reserve?line('Réserve encore disponible',cash(-x.reserve)):'')+line(take,cash(x.invested),true)}
  <div class="saleFormula"><div>${x.proceeds<0?'Solde de vente':'Récupéré'} − investissement net</div><b>${cash(x.proceeds)} − ${x.invested<0?'('+cash(x.invested)+')':cash(x.invested)}</b></div>
- <p class="note">${abs(diff)<.005?'Le prix est identique au prix net vendeur de départ.':'Le prix de vente est '+(diff>0?'supérieur':'inférieur')+' de '+cash(abs(diff))+' au prix d’achat.'} ${x.proceeds<-.005?'La vente ne couvre pas le prêt et les frais.':x.proceeds>.005&&x.gain<-.005?'La vente te rend une partie de ce que tu as versé. Le bilan reste négatif.':'Le gain tient aussi compte de la location.'}</p>
+ <p class="note">${abs(diff)<.005?'Le prix est identique au prix net vendeur de départ.':'Le prix de vente est '+(diff>0?'supérieur':'inférieur')+' de '+cash(abs(diff))+' au prix d’achat.'} ${x.proceeds<-.005?need:x.proceeds>.005&&x.gain<-.005?'La vente te rend une partie de ce que tu as versé. Le bilan reste négatif.':'Le gain tient aussi compte de la location.'}</p>
  </div>`;
 }
 function saleBreak(s){
  const x=getSaleRow(s),above=x.gain>=-.004999;
  if(x.breakeven==null)return notice('Aucun seuil de revente trouvé avec ces taux de frais et d’imposition.','caution');const gap=abs(x.breakeven-x.price);
+ const warning=x.breakGap? 'Une hausse au-delà de <b>'+cash(x.breakGap.after)+'</b> peut recréer une perte. '+(x.breakGap.next==null?'Aucun autre seuil d’équilibre n’a été trouvé.':'Le prochain seuil d’équilibre est de <b>'+cash(x.breakGap.next)+'</b>.'):'';
  return `<div class="saleFloor">${illustr(0)}<div><h2>Prix d’équilibre à ${yearsLabel(x.year)}</h2>
  <strong>${cash(x.breakeven)}</strong>
- <p>${!x.breakeven?'Les excédents cumulés couvrent déjà la somme investie et les coûts saisis.':gap<.005?'Le scénario est à l’équilibre.':above?'Ton prix de vente dépasse ce seuil de <b>'+cash(gap)+'</b>.':'Il faudrait vendre <b>'+cash(gap)+'</b> plus cher pour rentrer dans tes frais.'}</p>
+ <p>${warning||(!x.breakeven?'Les excédents cumulés couvrent déjà la somme investie et les coûts saisis.':gap<.005?'Le scénario est à l’équilibre.':above?'Ton prix de vente dépasse ce seuil de <b>'+cash(gap)+'</b>.':'Il faudrait vendre <b>'+cash(gap)+'</b> plus cher pour rentrer dans tes frais.')}</p>
  <small>À paramètres de vente constants. L’impôt automatique suit le prix.</small></div></div>`;
 }
 function saleTable(s){
@@ -557,7 +577,7 @@ function salePage(){
 }
 function saleNotes(){
  return `<div class="text explainSale">
- <p><b>À la vente</b>, le prix sert d’abord à solder le crédit et à payer les frais et l’impôt de cession estimé ou saisi. Le montant restant est ce que tu récupères ou, s’il est négatif, ce que tu dois encore verser.</p>
+ <p><b>À la vente</b>, le prix sert d’abord à solder le crédit et à payer les frais et l’impôt de cession estimé ou saisi. Un solde négatif indique le manque à financer avant utilisation de la réserve et des excédents disponibles.</p>
  <p><b>Sur toute la période</b>, on retire ensuite ton apport et l’effort cumulé après impôts locatifs. Les excédents sont ajoutés. Les frais d’achat sont déjà compris dans le prêt et l’apport. Le capital remboursé a déjà diminué la dette.</p>
  <p>La vente intervient après la dernière mensualité de l’année choisie. ${r.term<Math.max(25,d.sale.selected)?'Après '+r.term+' ans, les loyers, charges, travaux et impôts se poursuivent sans crédit ni assurance emprunteur. ':''}${p.mode==='offer'?'La dette est estimée à partir de la mensualité de l’offre. ':''}${!p.maintenancePaid?'Seul le solde de la réserve après retraits est ajouté à la sortie. ':''}Le gain est exprimé en euros courants, hors rendement d’un autre placement.</p>
  <p>L’impôt de cession est estimé selon tes réglages dans Hypothèses. Tu peux saisir une estimation du notaire pour chaque date. L’indemnité bancaire reste manuelle.</p>
@@ -602,12 +622,12 @@ function saleImage(){
   c.fillStyle=fill;c.beginPath();if(r&&c.roundRect)c.roundRect(x,y,w,h,Math.min(w/2,r));else c.rect(x,y,w,h);c.fill();
  }
  rect(0,0,W,H,'white');rect(0,0,W,7,teal);
- textAt('GAIN OU PERTE À LA REVENTE',36,46,16,700,teal);textAt('Locatif   /   V3.0',964,46,16,600,muted,'right');
+ textAt('GAIN OU PERTE À LA REVENTE',36,46,16,700,teal);textAt('Locatif   /   V4.0',964,46,16,600,muted,'right');
  textAt(saleScene(s),36,88,31,680,ink,'left',924);
  textAt('Prêt sur '+r.term+(r.term===1?' an':' ans')+'   ·   Apport de '+eur(r.down)+'   ·   Après impôts locatifs',36,126,18,450,muted);
  const lo=Math.min(0,...s.rows.map(x=>x.gain)),hi=Math.max(0,...s.rows.map(x=>x.gain)),scale=354/(hi-lo||1),axis=hi===lo?324:147-lo*scale;
  textAt('Durée',36,173,16,620,muted);textAt('0 €',axis,173,15,650,muted,'center');
- for(const [x,label] of [[636,'Récupéré¹'],[791,'Investi²'],[964,'Gain ou perte']])textAt(label,x,173,16,640,muted,'right');
+ for(const [x,label] of [[636,'Solde¹'],[791,'Investi²'],[964,'Gain ou perte']])textAt(label,x,173,16,640,muted,'right');
  for(const [i,x] of s.rows.entries()){
   const y=216+i*(s.rows.length>5?42:52);
   if(i%2===0)rect(22,y-(s.rows.length>5?20:24),956,s.rows.length>5?40:48,'#f3f7f5',7);
@@ -654,7 +674,7 @@ function ring(parts,label,sub){
 }
 
 function slider(k,label,lo,hi,step){
- const v=p[k];return `<label class="slide"><span class="between">${label}<output class="money" id="o-${k}">${k==='rate'?pct(v):eur(v)}</output></span><input type="range" min="${Math.min(lo,v)}" max="${Math.max(hi,v)}" step="any" data-jump="${step}" value="${v}" data-slide="${k}"></label>`;
+ const v=p[k];return `<label class="slide"><span class="between">${label}<output class="money" id="o-${k}">${k==='rate'?pct(v):eur(v)}</output></span><input type="range" min="${Math.min(lo,v)}" max="${Math.max(hi,v)}" step="any" data-jump="${step}" value="${v}" data-slide="${k}"></label>${sourceTag(k)}`;
 }
 function quick(){
  return `<section class="box quick"><div class="between"><h2>Réglages rapides</h2>${btn('resetQuick','','reset','ico','Rétablir ces réglages du classeur')}</div>${p.mode==='sim'?slider('price','Prix net vendeur',50000,350000,500)+slider('rent','Loyer hors charges',300,2000,5)+slider('down','Apport personnel',0,r.cost,500)+slider('rate','Taux du crédit',0,8,.05):slider('rent','Loyer hors charges',300,2000,5)+slider('maintenance','Entretien mensuel',0,300,5)+slider('vacancy','Vacance (%)',0,20,.5).replace(eur(p.vacancy),pct(p.vacancy,1))+notice('Les conditions bancaires de l’offre sont figées.')}${growthSlide()}${marketBox()}${btn('go:acq','Achat et financement','settings','link')}</section>`;
@@ -754,7 +774,7 @@ function acqResult(){
  (ok?box('Crédit sur la durée contractuelle',`<div class="lines">${line('Échéances cumulées',cash(r.payment*r.term*12))+(p.mode==='sim'?line('Intérêts',cash(r.totalInterest))+line('Assurance',cash(r.totalInsurance)):line('Intérêts et assurance estimés',cash(r.totalInterest)))+line('Frais nets de restitution',cash(r.fees-r.returned))+line('Coût du financement',cash(r.totalInterest+r.totalInsurance+r.fees-r.returned),true)}</div>`):'')+btn('go:compare','Comparer les financements','compare','btn');
 }
 function operation(){
- return `<div class="grid"><div class="stack">${box('Loyers et occupation',fields(['rent','vacancy','gli','management','rentGrowth','costGrowth']), 'Les évolutions annuelles commencent en deuxième année.')}${box('Dépenses du bailleur',fields(['propertyTax','pno','condo','recovery','maintenance'])+'<div class="fields">'+check('maintenancePaid','Entretien payé et déductible au réel')+'</div><p class="note">Décoche pour répartir cette somme entre dépenses réelles et réserve dans Hypothèses. Seule la part payée est déduite au réel.</p>')}${advancedPanel()}${box('Travaux exceptionnels',fields(['extra','extraYear'])+'<div class="fields">'+check('extraDeductible','Dépense déductible au réel')+'</div>','Paiement en janvier. Les réserves déjà constituées sont utilisées si cette option est active.')}</div><div id="live" class="stack">${opeResult()}</div></div>`;
+ return `<div class="grid"><div class="stack">${box('Loyers et occupation','<div id="rentalSummary">'+rentalSummary()+'</div>'+fields(['rent','vacancy','gli','management','rentGrowth','costGrowth']), 'Les évolutions annuelles commencent en deuxième année.')}${box('Dépenses du bailleur',fields(['propertyTax','pno','condo','recovery','maintenance'])+'<div class="fields">'+check('maintenancePaid','Entretien payé et déductible au réel')+'</div><p class="note">Décoche pour répartir cette somme entre dépenses réelles et réserve dans Hypothèses. Seule la part payée est déduite au réel.</p>')}${advancedPanel()}${box('Travaux exceptionnels',fields(['extra','extraYear'])+'<div class="fields">'+check('extraDeductible','Dépense déductible au réel')+'</div>','Paiement en janvier. Les réserves déjà constituées sont utilisées si cette option est active.')}</div><div id="live" class="stack">${opeResult()}</div></div>`;
 }
 function opeResult(){
  const y=r.years[0];return kpi('Disponible avant crédit · An 1',cash(y.net/12),'Moyenne mensuelle après charges','wallet',true)+
@@ -805,14 +825,26 @@ function compare(){
  return `<div class="stack">${compareLoans(candidates)}${box('Financements comparés',tbl(['Financement','Apport','Emprunt','Mensualité','Solde avant impôt · an 1','Effort an 1','Effort moyen','Effort maximal'],body)+'<p class="note">Les offres incluent l’assurance. Les intérêts sont reconstitués. Le capital des deux offres du courtier est estimé. Chaque moyenne porte sur les années de crédit précédant la vente. Les frais implicites de l’offre initiale sont de 1 609 €, contre 3 500 € supposés chez le courtier.</p>','Les efforts mensuels incluent les impôts. Sélectionne un financement pour l’étudier.',btn('quote','Ajouter une offre','plus','link'))}${!r.errors.length?box('Tester un imprévu',tbl(['Hypothèse','Effort an 1','Moyenne','Pic','Année du pic','Écart / mois'],test)+'<p class="note">Chaque test remplace uniquement le paramètre indiqué. Sélectionne un test pour en créer une copie indépendante. Les travaux de l’an 7 ne sont pas déduits.</p>',safe(by(p.mode==='sim'?'sim':p.offer))+' · Effort mensuel après impôts.') :notice(safe(r.errors.join(' ')),'danger')}</div>`;
 }
 
+/*PROJECTS_UI*/
 function projectsView(){
- return `<div class="stack"><div class="grid">${projects.map(item=>{
- const a=E.run(item.p,item.sale.selected),on=item===d;
- return `<section class="project box ${on?'current':''}"><div class="between">${tag(safe(item.status))}${on?'<span class="green sm">Projet actif</span>':''}</div><h2>${safe(item.name)}</h2><p class="muted">${safe(item.p.mode==='sim'?'Prêt simulé · '+a.term+' ans':quotes(item.p)[item.p.offer].name)} · ${regimes[item.p.regime]}</p><div class="projstats"><span><small>Prix vendeur</small><strong>${eur(item.p.price)}</strong></span><span><small>Loyer hors charges</small><strong>${eur(item.p.rent)}</strong></span><span><small>Effort moyen</small><strong>${a.errors.length?'À vérifier':cash(a.mean)}</strong></span></div>${item.notes?'<p class="muted" style="white-space:pre-wrap">'+safe(item.notes)+'</p>':''}<div class="actions">${btn('open:'+item.uid,'Ouvrir','','btn primary')+btn('copy:'+item.uid,'Dupliquer','copy')+btn('edit:'+item.uid,'','edit','ico','Modifier la fiche')+btn('delete:'+item.uid,'','trash','ico dangerbtn','Supprimer le projet')}</div></section>`
+ const counts=new Map();
+ for(const x of projects)counts.set(x.name,(counts.get(x.name)||0)+1);
+ return `<div class="stack">${pcPanel()}<h2 class="pcFolders">Mes dossiers enregistrés</h2><div class="grid">${projects.map((item,index)=>{
+ const strategy=item.strategy??(item.p.regime==='micro'?1:0),on=item===d;
+ const furnished=strategy===2||strategy===3,base=item.p.rent,rent=base+(furnished?item.furnished?.premium||0:0);
+ const folder=counts.get(item.name)>1?'<small class="muted">Dossier n° '+(index+1)+'</small>':'';
+ let average=null;
+ try{if(item.p.price>0)average=Accueil.effort(Accueil.project(item.p,item,strategy),'mean',item.budget)}catch{ /* Dossier incomplet */ }
+ const effort=average<-.005?'Surplus moyen':item.budget<0&&average>.005?'Déficit moyen':'Effort moyen';
+ return `<section class="project box ${on?'current':''}"><div class="between">${tag(safe(item.status))}${on?'<span class="green sm">Projet actif</span>':''}</div>${folder}<h2>${safe(item.name)}</h2>${ficheSummary(item)}<p class="muted">${safe(item.p.mode==='sim'?'Prêt simulé · '+(strategy>=4&&item.sciLoan?item.sciLoan.term:item.p.term)+' ans':quotes(item.p)[item.p.offer].name)} · ${v3Names[strategy]}</p><div class="projstats">
+  <span><small>Prix net vendeur</small><strong>${pcMoney(item.p.price)}</strong>${item.p.agency?'<small>Avec agence '+pcMoney(item.p.price+item.p.agency)+'</small>':''}</span>
+  <span><small>${furnished?'Loyer meublé HC':'Loyer HC'} / mois</small><strong>${rent<0?'À vérifier':pcMoney(rent)}</strong>${rent!==base?'<small>Base HC '+pcMoney(base)+'</small>':''}</span>
+  <span><small>${effort} / mois</small><strong>${average===null?'À vérifier':cash(abs(average))}</strong></span>
+ </div>${item.notes?'<details class="listingNotes"><summary>Notes et sources</summary><p class="muted">'+safe(item.notes)+'</p></details>':''}<div class="actions">${btn('open:'+item.uid,'Ouvrir','','btn primary')+btn('copy:'+item.uid,'Dupliquer','copy')+btn('delete:'+item.uid,'','trash','ico dangerbtn','Supprimer le projet')}</div></section>`
  }).join('')}</div>${notice('Pour conserver tes études ou les transférer vers un autre appareil, utilise « Exporter » puis « Tous mes projets ». Le fichier JSON contient tes hypothèses et tes notes.')}<div class="row">${btn('reference','Ajouter le projet Excel d’origine','plus')}</div></div>`
 }
 function info(){
- return `<div class="stack">${box('Comparer un placement à l’immobilier',invNotes())}${box('Revente et gain du projet',saleNotes())}${box('Contrôle sur le classeur d’origine',`<p class="sub">Calcul_Location.xlsx · Feuille Loc. Les résultats ci-dessous sont recalculés sur les données initiales, indépendamment de tes changements.</p>${tbl(['Contrôle','Référence','Calcul V3.0'],[[ 'Coût d’acquisition · C5',156900,E.base.price+E.base.notary+E.base.agency],['Encaissement · C13',931,E.run(E.base).years[0].rent/12],['Charges mensuelles · C30',255,E.run(E.base).years[0].expenses/12],['Net avant crédit · C32',676,E.run(E.base).years[0].net/12],['Capital théorique · C40',143400,E.run(E.base).principal],['Solde avant impôt · offre 22 ans, C46',-60.51,E.run({...E.base,mode:'offer'}).years[0].before/12]].map(([label,v,x])=>'<tr><td>'+label+'</td><td>'+cash(v)+'</td><td>'+cash(x)+' '+(abs(v-x)<.005?'✓':'à vérifier')+'</td></tr>').join(''))}<p class="foot">Les cellules C42 et C43 reprenaient la mensualité de l’offre sur 22 ans. Le prêt simulé utilise C34 à C40, soit 143 400 € sur 25 ans à 3,50 % et 126,46 € d’assurance mensuelle. L’offre à 736,51 € reste indépendante. Le taux moyen de 3,9 % en C51 est purement informatif.</p>`)}
+ return `<div class="stack">${box('Comparer un placement à l’immobilier',invNotes())}${box('Revente et gain du projet',saleNotes())}${box('Contrôle sur le classeur d’origine',`<p class="sub">Calcul_Location.xlsx · Feuille Loc. Les résultats ci-dessous sont recalculés sur les données initiales, indépendamment de tes changements.</p>${tbl(['Contrôle','Référence','Calcul V4.0'],[[ 'Coût d’acquisition · C5',156900,E.base.price+E.base.notary+E.base.agency],['Encaissement · C13',931,E.run(E.base).years[0].rent/12],['Charges mensuelles · C30',255,E.run(E.base).years[0].expenses/12],['Net avant crédit · C32',676,E.run(E.base).years[0].net/12],['Capital théorique · C40',143400,E.run(E.base).principal],['Solde avant impôt · offre 22 ans, C46',-60.51,E.run({...E.base,mode:'offer'}).years[0].before/12]].map(([label,v,x])=>'<tr><td>'+label+'</td><td>'+cash(v)+'</td><td>'+cash(x)+' '+(abs(v-x)<.005?'✓':'à vérifier')+'</td></tr>').join(''))}<p class="foot">Les cellules C42 et C43 reprenaient la mensualité de l’offre sur 22 ans. Le prêt simulé utilise C34 à C40, soit 143 400 € sur 25 ans à 3,50 % et 126,46 € d’assurance mensuelle. L’offre à 736,51 € reste indépendante. Le taux moyen de 3,9 % en C51 est purement informatif.</p>`)}
  <div class="grid">${box('Trésorerie et financement',`<div class="text"><p>Les projections débutent au premier mois du prêt avec une année complète de location. La mensualité comprend l’assurance. Le capital est remboursé mensuellement, avec des calculs non arrondis avant affichage.</p><p>Le rendement brut correspond au loyer annuel théorique divisé par le coût total, frais et travaux inclus. Le rendement net utilise le solde d’exploitation de l’année 1, avant crédit et fiscalité.</p><p>Une réserve réduit la trésorerie disponible, sans constituer une dépense fiscale. La réserve des années précédentes peut financer les travaux ponctuels.</p><p>Les flux sont lissés mensuellement sauf travaux. Le budget additionne les versements positifs sans compensation par les excédents. Les graphiques de trésorerie présentent les soldes nets. Son cumul exclut l’apport. Le pic correspond à l’année qui impose l’effort mensuel moyen le plus élevé.</p><p>Pour les devis figés, la mensualité assurée permet d’estimer une ventilation au taux global implicite. Vérifie l’échéancier bancaire, les garanties et la quotité. Les 1 609 € de frais de l’offre initiale résultent de l’écart entre les ressources et les 156 900 € d’acquisition.</p></div>`)}
  ${box('Fiscalité de la location nue',`<div class="text"><p>Repères fiscaux 2026 pour un foyer imposé en France. Le mode manuel utilise la TMI choisie. Le mode foyer compare deux calculs au barème avant réductions et crédits d’impôt. L’application n’effectue pas le calcul complet de l’impôt du foyer.</p><p>Le modèle suppose l’éligibilité des charges retenues et une copropriété en régime de croisière. L’option pour le réel engage normalement trois ans. Le micro est comparé année par année, sous réserve d’éligibilité.</p><p>Les intérêts et frais assimilés excédant les loyers alimentent le report foncier. L’imputation sur le revenu global est plafonnée. Les autres biens nus peuvent être intégrés au réel. Les déficits globaux et régimes dérogatoires restent exclus. Le micro ne permet aucune déduction des charges payées. Les frais réels et travaux de revente doivent être justifiés et sans double emploi. La TMI suit les années de la frise. Le taux de prélèvements sociaux reste constant. Les estimations ne sont pas une déclaration fiscale.</p>
  <a href="https://www.impots.gouv.fr/particulier/questions/je-mets-en-location-un-logement-vide-comment-declarer-les-loyers-percus" target="_blank" rel="noopener noreferrer">Impôts · Régimes de location nue</a>
@@ -845,7 +877,9 @@ function render(){
  document.body.dataset.space=view;
  if(v3Parent(view)!==view&&view!=='info')$('heading').insertAdjacentHTML('afterbegin','<div class="vReturn">'+btn('go:'+v3Parent(view),'Retour · '+pages[v3Parent(view)][0],'chev','link')+'</div>');
  $('page').innerHTML=(view==='duel'&&r.errors.length?v3Error():views[view]())+(!['projects','info'].includes(view)?'<p class="foot">Estimation indicative · situation individuelle simplifiée, règles 2026 supposées constantes. '+btn('go:info','Méthode et limites','','link')+'</p>':'');
+ refreshListing();
  if(view==='home')homeUpdate(true);
+ if(view==='projects')pcMount();
  if(view==='learn')v3Mount();if(view==='project')paintSliders();priceExtras();if(view==='timeline')alignTimeline();if(view==='rules')syncOptions();if(view==='sale')highlightPresets();if(view==='invest')updateRateWidgets();
  if($('plot')){
   paintSliders();drawGraph();
@@ -854,6 +888,7 @@ function render(){
 }
 function refresh(){demoTax=false;updateDeed();
  r=studyProjection();year=Math.min(year,r.horizon);alerts();header();priceExtras();if(v3Parent(view)!==view&&view!=='info')$('heading').insertAdjacentHTML('afterbegin','<div class="vReturn">'+btn('go:'+v3Parent(view),'Retour · '+pages[v3Parent(view)][0],'chev','link')+'</div>');
+ refreshListing();
  if(view==='home')homeUpdate();
  if(view==='project'){const sl=document.querySelector('[data-slide=down]');if(sl)sl.max=Math.max(p.down,r.cost);paintSliders();$('vQuickSummary').innerHTML=v3Summary()}
  if(view==='dash'){
@@ -871,22 +906,9 @@ function show(title,html){
 function current(item,screen='project'){setCurrent(item);save();go(screen)}
 function add(item,screen='project'){projects.unshift(item);current(item,screen)}
 function duplicate(from,tag){
- const item=clone(from);item.uid=id();item.name=(from.name.slice(0,58)+' · '+tag).slice(0,90);return item;
+ const item=clone(from);if(item.listing?.example)item.catalogCopy=true;item.uid=id();item.name=(from.name.slice(0,58)+' · '+tag).slice(0,90);return item;
 }
-function edit(item){
- const creating=!item;
- show(creating?'Nouveau projet':'Fiche du projet',`<form id="fileform" class="stack"><label class="field">Nom du projet<span class="editor"><input id="title" maxlength="90" value="${safe(item?.name||'')}" placeholder="Ex. T3 centre-ville" required></span></label>
- ${creating?'<label class="field">Point de départ'+choice('Modèle',{blank:'Nouveau bien · même foyer et même horizon',model:'Données du classeur à 140 000 €',active:'Copie du projet actif'},'blank','','id="model"')+'</label>':''}
- <label class="field">Statut${choice('Statut',Object.fromEntries(statusList.map(s=>[s,s])),item?.status||statusList[0],'','id="status"')}</label>
- <label class="field">Adresse et notes<span class="editor"><textarea id="notes" rows="3" maxlength="3000">${safe(item?.notes||'')}</textarea></span></label>
- <div class="actions">${btn('close','Annuler')}<button class="btn primary" type="submit">${creating?'Créer le projet':'Enregistrer'}</button></div></form>`);
- $('fileform').onsubmit=e=>{
-  e.preventDefault();const title=$('title').value.trim();if(!title){$('title').focus();return}
-  const x=item||($('model').value==='active'?duplicate(d,'Copie'):$('model').value==='blank'?newListing():personalItem());
-  x.name=title;x.notes=$('notes').value;x.status=$('status').value;$('dialog').close();
-  if(creating)add(x,'home');else{save();render()}
- };
-}
+/*LISTINGUI*/
 function confirmDo(question,body,label,action){
  show(question,`<p>${safe(body)}</p><div class="actions">${btn('close','Annuler')}<button id="confirm" type="button" class="btn primary">${safe(label)}</button></div>`);
  $('confirm').onclick=()=>{$('dialog').close();action()};
@@ -895,14 +917,40 @@ function downloadJSON(){
  const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Locatif-projets-v1.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
+// Deux sauvegardes peuvent décrire le même projet sous des identifiants
+// différents. Une différence de notes, de source ou de scénario crée une variante.
+function importKey(item){
+ const {uid,...value}=item;
+ value.strategy??=item.p.regime==='micro'?1:0;
+ return JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+}
 $('reader').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
  try{
   if(file.size>5e6)throw Error('Fichier supérieur à 5 Mo.');
   const obj=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
   if(obj?.version!==version||!Array.isArray(obj.projects)||!obj.projects.length||obj.projects.length>500)throw Error('Format de sauvegarde Locatif V1 attendu.');
-  const checked=obj.projects.map(clean),pos=Math.max(0,checked.findIndex(x=>x.uid===obj.current));checked.forEach(x=>{x.uid=id()});
-  confirmDo('Importer les projets',checked.length+' projet(s) seront ajoutés aux dossiers actuels. Aucun dossier existant ne sera remplacé.','Importer',()=>{projects=checked.concat(projects);current(checked[pos],'projects')});
+  const checked=obj.projects.map(clean),pos=Math.max(0,checked.findIndex(x=>x.uid===obj.current));
+  const known=new Map(),additions=[];
+  for(const item of projects){
+   // Normaliser comme à la lecture JSON, sans toucher au dossier ouvert.
+   let key;
+   try{key=importKey(clean(item))}catch{continue}
+   if(!known.has(key)||item===d)known.set(key,item);
+  }
+  const selection=checked.map(item=>{
+   const key=importKey(item);
+   if(known.has(key))return known.get(key);
+   item.uid=id();additions.push(item);known.set(key,item);return item;
+  })[pos];
+  const skipped=checked.length-additions.length;
+  const message=(additions.length?'Dossiers à ajouter · '+additions.length+'. ':'')+
+   (skipped?'Dossiers identiques déjà présents ou répétés dans le fichier · '+skipped+'. ':'')+
+   'Tes dossiers existants sont conservés.';
+  confirmDo('Importer les projets',message,additions.length?'Importer':'Retrouver le projet',()=>{
+   projects=projects.concat(additions);current(selection,'projects')
+  });
  }catch(err){show('Import impossible',notice(safe(err.message),'danger'))}
 };
 function exportModal(){
@@ -929,6 +977,14 @@ function quoteEdit(index){
 }
 function handler(a){
  const [k,v]=a.split(':'),item=projects.find(x=>x.uid===v);
+ if(k==='source')return sourceEdit(v);
+ if(k==='estimates')return estimatesDialog();
+ if(k==='chargeLesson'){
+  chargeMode=v!=='off';
+  if(chargeMode){v3Phase='year';if(+v>0){chargeStep=0;v3N=Math.min(+v,r.horizon)}}
+  return go('learn');
+ }
+ if(k==='rental')return rentalForm();
  if(k.startsWith('bridge'))return v3CompareAction(k,v);
  if(k.startsWith('home'))return homeAction(k,v);
  if(k.startsWith('v3'))return v3Act(k,v);
@@ -978,6 +1034,7 @@ function handler(a){
  case 'copy':return add(duplicate(item,'Copie'));
  case 'reference':return add(fresh());
  case 'edit':return edit(item||d);
+ case 'examples':return loadExamples();
  case 'new':return edit(null);
  case 'delete':return confirmDo('Supprimer ce dossier ?',item.name+' sera supprimé de cet appareil.','Supprimer',()=>{projects=projects.filter(i=>i!==item);if(!projects.length)projects=[personalItem()];current(item===d?projects[0]:d,'projects')});
  case 'fxDemo':demoTax=!demoTax;demoYear=14;pickFiscal(demoTax?14:year,'[data-act="fxDemo:toggle"]');return;
@@ -998,11 +1055,11 @@ function handler(a){
  }
  case 'apply':{
   const a=E.solve(p,d.variable,d.metric,d.budget,d.sale.selected);if(!a.result)return;
-  const x=duplicate(d,names[d.variable]+' '+eur(a.value));if(d.variable==='price'){if(!x.p.rules.linked&&!x.p.rules.market)x.p.rules.market=p.price;x.p=E.atPrice(x.p,a.value)}else x.p[d.variable]=a.value;delete x.deal;delete x.independent;add(x);toast('Copie créée. Le projet initial est conservé.');return
+  const x=duplicate(d,names[d.variable]+' '+eur(a.value));if(d.variable==='price'){if(!x.p.rules.linked&&!x.p.rules.market)x.p.rules.market=p.price;stopEstimate(x,'price');x.p=E.atPrice(x.p,a.value)}else x.p[d.variable]=a.value;if(d.variable==='rent')x.listing.mode='hc';delete x.deal;delete x.independent;add(x);toast('Copie créée. Le projet initial est conservé.');return
  }
  case 'variant':{
   const changes=[null,{vacancy:+(100/12).toFixed(8)},{extra:8000,extraYear:7,extraDeductible:false},{rent:+(p.rent*.90).toFixed(2)},{costGrowth:3}];
-  const x=duplicate(d,['','Vacance','Travaux','Loyer réduit','Hausse des charges'][+v]);Object.assign(x.p,changes[+v]);return add(x)
+  const x=duplicate(d,['','Vacance','Travaux','Loyer réduit','Hausse des charges'][+v]);Object.assign(x.p,changes[+v]);if(+v===3)x.listing.mode='hc';return add(x)
  }
  }
 }
@@ -1038,7 +1095,7 @@ document.addEventListener('focusout',e=>{const el=e.target;
   toast('Valeur non retenue. La valeur précédente a été rétablie.');return
  }
  if(el.dataset?.key&&!el.validity.valid){
- const k=el.dataset.key;el.value=k==='budget'?d.budget:p[k];toast('Valeur non retenue. Saisis un nombre de '+el.min+' à '+el.max+'.')
+ const k=el.dataset.key;el.value=k==='budget'?d.budget:k==='recovery'?+p[k].toFixed(2):p[k];toast(k==='condo'&&d.listing.recoveryMode==='provision'?'Le budget du syndic doit couvrir les provisions liées. Vérifie « Loyer CC et provisions ».':'Valeur non retenue. Saisis un nombre de '+el.min+' à '+el.max+'.')
 }});
 document.addEventListener('change',e=>{
  const el=e.target;

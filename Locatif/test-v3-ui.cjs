@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.LOCATIF_BROWSER,args:['--enable-unsafe-swiftshader']});
 try{
- const file='Locatif-V3.0.html',root=fs.existsSync(file)?'.':'../outputs';
+ const file='Locatif-V4.0.html',root=fs.existsSync(file)?'.':'../outputs';
  const pathFor=name=>pathToFileURL(path.resolve(root,name)).href;
  const p=await browser.newPage({viewport:{width:1366,height:900}}),errors=[];
  p.setDefaultTimeout(5200);p.on('pageerror',err=>{errors.push(err.message);console.error(err.message)});
@@ -52,6 +52,6 @@ try{
   const after=await download(),item=after.projects.find(x=>x.uid===after.current);
   assert.deepEqual(item.p,old.projects[0].p);assert.deepEqual(item.sci,old.projects[0].sci);console.log('Import V2.2 OK');
  }
- assert.deepEqual(errors,[]);console.log('Interface V3 OK');
+ assert.deepEqual(errors,[]);console.log('Interface V4 OK');
 }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)})

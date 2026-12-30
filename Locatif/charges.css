@@ -1,0 +1,132 @@
+/* Lecture guidée des charges, indépendante de la chronologie de la ville. */
+.chHome,.chSwitch,.chSteps,.chHeading,.chControls,.chMeta,.chSources,.chAction,.chTrial label,.chRow,#chBanner,.chLedgerLine>div:first-child{display:flex;align-items:center;gap:10px}
+.chHome{justify-content:space-between;flex-wrap:wrap;gap:5px}
+.chHome .link,.chSwitch button:last-child .i,#chPlay .i{fill:currentColor}
+.chHome .link{font-size:12px}
+.chSwitch{margin:0 0 15px;gap:3px;padding:4px;background:#e4eae6;border-radius:13px;width:fit-content;max-width:100%}
+.chSwitch button{font-weight:620;color:#47605d;padding:9px 16px;border-radius:10px;line-height:1.28}
+.chSwitch button[aria-pressed=true]{background:white;color:#0c6151;box-shadow:0 2px 6px #0e3c2b13}
+.chSwitch .i{width:17px;height:17px}
+.chLesson{background:white;border-radius:19px;border:1px solid #dfe6e2;padding:clamp(14px,1.5vw,25px);--a:#087761;--pur:#7246ab}
+.chSteps{gap:7px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.chSteps button{padding:10px 6px;border-radius:11px;background:#f2f5f2;color:#435e59;font-size:14px;min-height:44px}
+.chSteps button i{border-radius:100%;display:grid;place-items:center;min-width:23px;height:23px;background:#dfe8e3;color:#315b52;font-style:normal;font-size:12px}
+.chSteps button:hover{background:#e2eee8}
+.chSteps button[aria-pressed=true]{background:#10493e;color:white}
+.chSteps button[aria-pressed=true] i{background:#d6f29e;color:#154238}
+.chSteps button:last-child[aria-pressed=true]{background:#513675}
+.chHeading{margin:21px 0 16px;justify-content:space-between}
+.chHeading h2{font-size:clamp(19px,1.65vw,27px);line-height:1.23;letter-spacing:-.03em;color:#183a36;margin:0}
+.chHeading .select{width:auto;min-width:156px;font-size:14px;padding-block:6px;min-height:35px}
+.chGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(303px,1fr);gap:clamp(14px,2vw,32px)}
+.chFilm,#chExplain{min-width:0}
+#chDisplay{border:1px solid #cfe4df;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 42% 35%,#f8fffb96,transparent 71%),linear-gradient(170deg,#eaf5ee 0%,#d1ebe7 70%,#c1e3df 100%)}
+#chDisplay.chFiscal{border-color:#e5dcf2;background:linear-gradient(155deg,#fbf8ff,#ede7f7)}
+#chBanner{padding:16px 21px 0;align-items:start;justify-content:space-between;position:relative;z-index:1}
+#chBanner small{display:block;color:#42645e;font-weight:550;font-size:13px}
+#chBanner b{display:block;font-size:clamp(25px,2.4vw,36px);line-height:1.2;color:#145448;letter-spacing:-.04em;margin-top:3px;overflow-wrap:anywhere}
+.chFiscal #chBanner b,.chFiscal #chBanner small{color:#57397b}
+#chBanner strong{flex-shrink:0;color:#26564e;font-size:12px;font-weight:600;background:#ffffffa8;padding:6px 11px;border-radius:20px}
+#chWorld{position:relative;height:clamp(290px,22vw,355px);isolation:isolate;background-image:radial-gradient(#47746f22 .9px,transparent 1px);background-size:18px 18px}
+.chBlocked .chGrid,.chBlocked .chSteps,.chBlocked #chFoot,#chWorld[hidden],#chLedger[hidden]{display:none}
+#chCanvas,#chLabels{position:absolute;inset:0;pointer-events:none}
+#chLabels{z-index:1}
+#chLabels>span{display:block;position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.25;color:#163d38;font-size:14px;text-align:center}
+#chLabels .chActor{font-weight:680;max-width:32%;white-space:normal;text-shadow:0 1px white}
+#chLabels .chFlowLabel{padding:6px 11px;background:#ffffffeb;border-radius:10px;font-size:12px;font-weight:520;color:#425853;box-shadow:0 2px 6px #19463f12;max-width:36%;overflow-wrap:anywhere;white-space:normal;width:max-content}
+.chFlowLabel i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 5px 2px 0}
+.chFlowLabel b{display:block;white-space:nowrap;font-size:16px;letter-spacing:-.02em;color:#183e3a;margin-top:2px}
+#chStrip{padding:10px 16px 13px;background:#ffffff80;color:#355852;font-weight:560;font-size:13px;position:relative}
+#chStrip i{height:3px;background:var(--a);position:absolute;bottom:0;left:0}
+.chFiscal #chStrip i{background:var(--pur)}
+.chFiscal #chStrip{color:#5d467c}
+#chLedger{min-height:clamp(290px,22vw,355px);padding:22px;display:grid;align-content:center;gap:17px}
+.chLedgerLine>div:first-child{justify-content:space-between;font-size:14px;margin-bottom:6px}
+.chLedgerLine>div:last-child{height:12px;border-radius:9px;background:#e1daeb;overflow:hidden}
+.chLedgerLine i{display:block;height:100%;border-radius:9px;transform-origin:left}
+.chPending{opacity:.55}
+.chControls{margin-top:13px;gap:8px}
+.chControls button{border-radius:10px;min-height:38px;min-width:36px;font-size:14px;background:#edf3ef;color:#19483e;padding:7px 10px}
+.chControls .i{width:16px;height:16px}
+.chControls #chPlay{background:#0b705c;color:white;min-width:97px}
+#chTime{min-width:32px;flex:auto;width:0;margin-inline:6px;accent-color:var(--a)}
+.chMeta{margin-top:8px;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.chMeta label{display:flex;align-items:center;gap:5px;font-size:13px;color:#425e58;cursor:pointer}
+.chMeta input{width:15px;height:15px;margin:0;accent-color:var(--a)}
+#chSpeed{font-size:13px;width:auto;min-height:31px;padding-block:4px}
+.chKicker{text-transform:uppercase;letter-spacing:.1em;color:var(--a);font-weight:700;font-size:11px}
+#chExplain h3{margin:5px 0 15px;line-height:1.25;font-size:20px;letter-spacing:-.025em}
+#chExplain p,.chGuide p{font-size:14px;color:#42605a;line-height:1.55;margin:13px 0}
+.chRow{padding:10px 0;justify-content:space-between;line-height:1.35;font-size:14px;color:#354f4d;border-bottom:1px solid #e3ebe5;flex-wrap:wrap;gap:6px}
+.chRow b{font-size:15px;color:var(--ink);font-weight:650}
+.chRow span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--ch-color);margin-right:7px}
+.chRow.chStrong{background:#f0f5f2;padding:12px;border:none;border-radius:11px;margin-top:6px;font-weight:640}
+.chStrong b{font-size:18px;letter-spacing:-.025em}
+.chTrial{border:1px solid #d9e3df;border-radius:12px;padding:12px;font-size:13px}
+.chTrial label{justify-content:space-between;font-weight:620;gap:6px;flex-wrap:wrap}
+.chTrial input{border-radius:7px;border:1px solid #c7d7d0;padding:6px;font-weight:600;width:87px;color:#194e46;background:#f8fbf9;font-size:16px}
+.chTrial>div{display:flex;gap:12px;align-items:center;margin-top:8px}
+.chTrial button,#chExplain .link{font-size:13px;color:#096b58;font-weight:650}
+.chTrial #chTry,.chTrial #chTestTax{background:#e3f3ed;padding:6px 14px;border-radius:7px}
+.chTrial small{display:block;margin-top:7px;font-size:12px;color:#46605b}
+.chAction{margin-top:10px}
+.chAction .i{width:16px;height:16px}
+.chPoint{background:#f1f6ef;margin-top:17px;border-radius:12px;padding:15px 19px;font-size:14px;display:grid;grid-template-columns:minmax(112px,17%) 1fr;gap:18px;line-height:1.52;color:#2e514d}
+.chPoint b{color:#194d43}
+.chKey{font-size:12px;color:#586d69;margin:10px 0 0}
+.chDetails{padding:16px 0 0}
+.chDetails h3{margin:0 0 8px;color:#513675;font-size:17px}
+.chDetails p{margin:10px 0 0;font-size:14px;line-height:1.55;color:#42605a}
+.chGuide{margin-top:15px;padding-top:14px;border-top:1px solid #e0e7e2}
+.chGuide summary{font-weight:630;cursor:pointer;font-size:15px;color:#176455}
+.chTable>div{display:grid;grid-template-columns:1fr .8fr 1.15fr;padding:11px;gap:15px;font-size:14px;border-bottom:1px solid #e4ece8}
+.chTable>div:first-child{background:#eff4f1}
+.chSources{flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.chSources a{text-underline-offset:3px}
+@media(max-width:1060px){
+ .chGrid{grid-template-columns:minmax(0,1.5fr) minmax(262px,1fr);gap:16px}
+ .chSteps button{font-size:13px;gap:5px}
+ #chLabels .chFlowLabel{padding:5px 8px;font-size:11px}
+ .chFlowLabel b{font-size:14px}
+ #chLabels .chActor{font-size:12px}
+}
+@media(max-width:820px){
+ .chGrid{grid-template-columns:minmax(0,1fr)}
+ .chSteps button{flex-direction:column;line-height:1.25;font-size:12px}
+ .chHeading{flex-wrap:wrap;gap:9px;margin:14px 0}
+ .chPoint{grid-template-columns:minmax(0,1fr);gap:6px}
+ .chControls{gap:5px}
+ #chLedger{padding:14px}
+ .chTable>div{font-size:13px;gap:8px}
+}
+@media(max-width:580px){
+ .chSwitch{display:grid;grid-template-columns:1fr 1.6fr}
+ .chSwitch button{padding:8px 5px;font-size:13px;gap:5px}
+ .chSwitch .i{display:none}
+ .chLesson{padding:11px}
+ .chSteps{gap:4px}
+ .chSteps button{padding:6px 1px;font-size:11px;overflow-wrap:anywhere;letter-spacing:-.02em}
+ .chSteps button i{height:20px;min-width:20px}
+ .chHeading h2{font-size:18px}
+ .chHeading .select{font-size:13px;min-height:33px;padding-block:4px}
+ #chBanner{padding:10px 10px 0;display:grid;gap:3px}
+ #chBanner small{font-size:12px}
+ #chBanner strong{font-size:11px;position:absolute;right:9px;bottom:4px;padding:3px 7px}
+ #chBanner b{font-size:clamp(18px,5.6vw,23px);padding-right:119px}
+ #chWorld{height:245px}
+ #chStrip{font-size:12px;padding:8px 10px}
+ #chLabels .chActor{font-size:12px}
+ .chFlowLabel b{font-size:13px}
+ #chLabels .chFlowLabel{padding:5px 6px;max-width:36%}
+ .chControls button{padding:6px 8px;gap:5px;font-size:13px}
+ .chControls #chPlay{min-width:83px}
+ #chTime{margin:0}
+ .chMeta label{font-size:12px}
+ .chLedgerLine>div:first-child{font-size:13px;gap:5px;flex-wrap:wrap}
+ .chTable>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .chTable>div:first-child{display:none}
+ .chTable span:first-of-type:before{content:'Payé par · ';font-weight:620}
+ .chTable span:last-child:before{content:'Fiscalité · ';font-weight:620}
+}
+@media(max-width:365px){.chSteps button{font-size:10px}.chControls .i{display:none}.chControls #chPrev .i{display:block}.chControls #chPlay{min-width:57px}.chLesson{padding:8px}.chFlowLabel i{display:none}#chLabels .chActor{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.chControls button,.chSteps button{transition:none}}

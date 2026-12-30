@@ -13,7 +13,7 @@ class Local(http.server.SimpleHTTPRequestHandler):
 if __name__=='__main__':
     with http.server.ThreadingHTTPServer(('127.0.0.1',8764),Local) as server:
         url='http://127.0.0.1:8764/'
-        print('Locatif V3.0   '+url,flush=True)
+        print('Locatif V4.0   '+url,flush=True)
         print('Fermez cette fenêtre pour arrêter le serveur local.',flush=True)
         if '--test' not in sys.argv:
             threading.Timer(.35,lambda:webbrowser.open(url)).start()

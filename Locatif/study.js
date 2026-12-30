@@ -5,20 +5,26 @@ function rgConfig(){
  const x=RegimeStudy.clean(d.furnished);
  const fields=items=>items.map(([k,label])=>{
   const [min,max]=RegimeStudy.limits[k]||[0,1e8];
-  return `<label>${label}<input type="number" step="${['years','renew','life'].includes(k)?1:'any'}" required min="${min}" max="${max}" data-rg="${k}" value="${x[k]}"></label>`;
+  const optional=k==='priorReceipts'||k==='prior2Receipts';
+  return `<label>${label}<input type="number" step="${['years','renew','life'].includes(k)?1:'any'}" ${optional?'placeholder="Inconnu"':'required'} min="${min}" max="${max}" data-rg="${k}" value="${x[k]??''}"></label>`;
  }).join('');
- show('Hypothèses du meublé',`<form id="rgForm"><p>Ces réglages concernent uniquement le comparateur. Les montants proposés sont illustratifs.</p>
+ show('Hypothèses du meublé',`<form id="rgForm"><p>Ces réglages s’appliquent aux comparaisons et à l’accueil lorsque la stratégie active est une location meublée. Les montants proposés sont illustratifs.</p>
  <h3>Location et équipement</h3><div class="rgFields">${fields([['premium','Écart de loyer hors charges (€/mois)'],['furniture','Mobilier initial payé comptant (€)'],['years','Durée du mobilier (ans)'],['renew','Remplacement tous les … ans (0 = jamais)']])}</div>
  <h3>Coûts et fiscalité</h3><div class="rgFields">${fields([['firstCfe','CFE de la première année (€)'],['cfe','CFE annuelle à partir de l’an 2 (€)'],['books','Comptabilité au réel (€/an)'],['accountMicro','Suivi au micro-BIC (€/an)'],['social','Prélèvements sociaux du meublé (%)'],['other','Autres recettes meublées du foyer (€/an)']])}</div>
+ <h3>Micro-BIC · années précédant le projet</h3>
+ <div class="rgFields">${fields([['priorReceipts','Recettes meublées totales en N−1 (€)'],['prior2Receipts','Recettes meublées totales en N−2 (€)']])}</div>
+ <p class="note">Indique les recettes de référence, charges comprises, sans ajouter deux fois les autres locations. Si un montant est inconnu, laisse la case vide. La simulation suppose alors cette année compatible avec le micro-BIC.</p>
  <h3>Amortissement du bâtiment</h3><div class="rgFields">${fields([['land','Terrain exclu du prix (%)'],['life','Durée moyenne du bâti (ans)'],['extraBasis','Frais immobilisés hors terrain (€)']])}</div>
  <p class="note">Les frais immobilisés doivent déjà figurer dans le financement. Ne reprends aucune dépense déduite ailleurs. Les autres recettes servent uniquement à signaler les seuils.</p><p id="rgError" role="alert"></p>
- <div class="tlband">${btn('rgSave','Appliquer au comparateur','check','btn primary')}${btn('rgReset','Valeurs illustratives','','link')}</div></form>`);
+ <div class="tlband">${btn('rgSave','Appliquer au projet','check','btn primary')}${btn('rgReset','Valeurs illustratives','','link')}</div></form>`);
  $('rgForm').onsubmit=e=>{e.preventDefault();studyAction('rgSave')};
 }
 function studyPage(){
  if(r.errors.length)return notice('Corrige les paramètres de financement avant la comparaison.','caution');
  let c;try{c=RegimeStudy.compare(p,d.furnished,d.sale)}catch(e){return notice(safe(e.message),'caution')+btn('rgConfig','Modifier les hypothèses')}
- const n=rgYears(),x=c.x,rows=c.sets.map(o=>o.annual[n-1]),a=rows[2],diff=a.gain-rows[0].gain;
+ const n=rgYears(),x=c.x,rows=c.sets.map(o=>o.annual[n-1]),a=rows[2];
+ if(a.blocked)return scPatrimoine(c)+notice(safe(a.blocked),'caution')+btn('rgConfig','Modifier les hypothèses du meublé');
+ const diff=a.gain-rows[0].gain;
  const ids=[0,1,2,3].filter(i=>!rows[i].blocked).sort((i,j)=>rows[j].gain-rows[i].gain);
  const winner=ids[0],best=rows[winner],gap=best.gain-rows[ids[1]].gain;
  const detail=a.detail,ages=Resale.datesFor(n);
@@ -34,6 +40,7 @@ function studyPage(){
  const breakdown=tbl(['À '+n+' ans',...rgNames],table.map(([name,k])=>`<tr class="${['gain','total'].includes(k)?'rgSum':''}"><td>${name}</td>${rows.map((b,j)=>`<td class="${j===winner?'rgHi':''}">${b.blocked?'—':cash(typeof k==='function'?k(b):b[k])}</td>`).join('')}</tr>`).join(''));
  const annual=tbl(['An','Recettes CC','Avant amort.','Dotation','Bâti déduit','Mobilier déduit','Amort. en attente','Déficits restants','BIC imposable','IR + PS'],c.sets[2].annual.slice(0,n).map(b=>`<tr><td>${b.n}</td>${[b.receipts,b.margin,b.dotI+b.dotM,b.cutI,b.cutM,b.stock,b.pool,b.taxable,b.tax].map(v=>'<td>'+cash(v)+'</td>').join('')}</tr>`).join(''));
  const caution=[...new Set(rows.map(b=>b.blocked).filter(Boolean))];if(a.risk)caution.push('Recettes meublées du foyer supérieures à 23 000 €. Vérifie le statut LMNP selon les autres revenus professionnels. Si tu es LMP, le classement ne s’applique pas.');
+ if(rows[3].microWarning)caution.push(rows[3].microWarning);
  if(!p.rules.autoTax&&c.s.taxes[n]==null)caution.push('Impôt à la vente non renseigné pour le nu. Le classement peut favoriser la location nue.');
  if(!p.rules.autoTax||Object.keys(c.s.taxes).length)caution.push('Les deux régimes nus conservent les montants de cession saisis dans Revente. Le meublé recalcule sa propre fiscalité. Vérifie la comparabilité des montants avant de conclure.');
  if(p.works>0||p.extra>0)caution.push('Les dépenses de travaux suivent les options du projet. Les travaux immobilisables ne sont pas amortis séparément. Vérifie leur traitement avant de conclure.');
@@ -59,8 +66,10 @@ function studyPage(){
  <details class="tlhelp"><summary>Tableau des amortissements · ${n} années</summary>${annual}</details>
  <details class="tlhelp rgMethod"><summary>Hypothèses fiscales, limites et sources</summary>
  <p>Le supplément mensuel est estimé par recherche du point d’équilibre entre les gains du LMNP réel et du nu réel. Test à l’euro supérieur entre 0 et 2 000 €, arrêté au seuil de vigilance de 23 000 € de recettes. L’estimation suppose une progression du gain avec le loyer et ne préjuge ni du marché ni des plafonds de loyer.</p>
- <p>Comparaison indépendante en location longue durée, en direct, en France métropolitaine. Les autres onglets conservent la location nue. Financement, prix, vacance, charges, TMI ou barème et calendrier de revente viennent du projet. Les prix de vente personnalisés sont conservés. Une dérogation d’impôt saisie pour la location nue ne vaut pas pour le meublé. L’estimation suppose des régimes constants et des règles 2026 inchangées.</p>
- <p>Micro-foncier · abattement de 30 % sous condition de ressources foncières. Micro-BIC classique · 50 % (minimum de 305 €) sur les recettes charges comprises. Les charges récupérées sont estimées selon la copropriété, la taxe d’enlèvement des ordures, la vacance et les impayés. Au réel, leur produit et leur coût se compensent. Par prudence, la comparaison écarte le micro dès qu’une année dépasse 15 000 € en nu ou 83 600 € en meublé. Vérifier les années antérieures et les conditions réelles d’option.</p>
+ <p>Location longue durée, en direct, en France métropolitaine. Le projet fournit le financement, les loyers, les charges et les prix de revente. Une dérogation d’impôt saisie pour la location nue ne vaut pas pour le meublé. L’estimation conserve les règles 2026 et compare des régimes constants sur la durée choisie.</p>
+ <p>Micro-foncier · abattement de 30 % si les conditions sont remplies. Le comparateur écarte ce régime dès que les recettes foncières dépassent 15 000 € sur une année.</p>
+ <p>Micro-BIC classique · abattement de 50 % (minimum de 305 €) sur les recettes charges comprises. Les charges récupérées reprennent la copropriété et la taxe d’enlèvement des ordures du budget. Au réel, leur produit et leur coût se compensent.</p>
+ <p>Le seuil de 83 600 € s’apprécie sur les deux années précédentes. Un dépassement isolé déclenche une alerte. Deux dépassements consécutifs excluent le scénario micro-BIC à partir de l’année suivante. Le meublé en indivision exclut également ce régime. La comparaison ne simule pas de changement de régime en cours de projet. <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006302446" target="_blank" rel="noopener">CGI · article 50-0</a></p>
  <p>Mobilier payé comptant, sans valeur résiduelle à la vente. CFE et honoraires suivent les charges. Amortissement linéaire simplifié, année pleine, ventilation indicative entre bâti et mobilier au prorata des dotations. Les dotations courantes sont plafonnées, puis les déficits LMNP sur dix ans et les amortissements différés sont imputés sur le bénéfice disponible. Pas d’imputation sur le revenu global en LMNP. Aucun stock antérieur de BIC. Le calcul professionnel par composants et les écritures de sortie du mobilier restent à vérifier.</p>
  <p>Revente d’un logement ordinaire hors résidences dérogatoires. Le prix d’acquisition est minoré des amortissements immobiliers déduits. Abattements pour durée de détention, IR de 19 %, prélèvements sociaux de 17,2 % et éventuelle surtaxe. Le forfait travaux de 15 % après cinq ans dépend des options de revente du projet. Hors LMP, cotisations professionnelles, TVA, courte durée et changement de régime.</p>
  <p><a href="https://www.impots.gouv.fr/particulier/les-regimes-dimposition" target="_blank" rel="noopener">Impôts · location meublée</a> · <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033815727/" target="_blank" rel="noopener">CGI · article 150 VB</a></p></details>
@@ -70,7 +79,12 @@ function studyAction(k,v){
  if(k==='rgConfig')return rgConfig();
  if(k==='rgSave'){
   if(!$('rgForm').reportValidity())return;
-  try{const x=RegimeStudy.clean(Object.fromEntries(all('[data-rg]').map(e=>[e.dataset.rg,e.valueAsNumber])));RegimeStudy.compare(p,x,d.sale);d.furnished=x}catch(e){$('rgError').textContent=e.message;return}
+  try{
+   const x=RegimeStudy.clean(Object.fromEntries(all('[data-rg]').map(e=>[e.dataset.rg,e.value===''?null:e.valueAsNumber])));
+   const error=RegimeStudy.compare(p,x,d.sale).sets[2].annual[0].blocked;
+   if(error)throw Error(error);
+   d.furnished=x;
+  }catch(e){$('rgError').textContent=e.message;return}
   $('dialog').close();
  }
  if(k==='rgReset'){delete d.furnished;$('dialog').close()}
@@ -80,7 +94,7 @@ function studyAction(k,v){
  if(k==='rgMode')rgMode=v;
  if(k==='rgCsv'){
   const c=RegimeStudy.compare(p,d.furnished,d.sale),head='Régime;An;Recettes;Base imposable;IR;PS;CFE;Comptabilité;Dotation bâti;Dotation mobilier;Déduit bâti annuel;Déduit mobilier annuel;Stock amortissements;Stock déficits LMNP;Bâti déduit cumulé;IR et PS cumulés;Prix;Dette;Impôt vente;Versements cumulés;Gain;Alerte';
-  const lines=c.sets.flatMap(t=>t.annual.map(b=>[t.name,b.n,...['receipts','taxable','ir','ps','cfe','books','dotI','dotM','cutI','cutM','stock','pool','imm','taxes','price','balance','exit','paid','gain'].map(key=>b.blocked?'':b[key].toFixed(2).replace('.',',')),b.blocked||(b.risk?'Vérifier LMNP':'')].join(';')));
+  const lines=c.sets.flatMap(t=>t.annual.map(b=>[t.name,b.n,...['receipts','taxable','ir','ps','cfe','books','dotI','dotM','cutI','cutM','stock','pool','imm','taxes','price','balance','exit','paid','gain'].map(key=>b.blocked?'':b[key].toFixed(2).replace('.',',')),b.blocked||[b.risk?'Vérifier LMNP':'',b.microWarning].filter(Boolean).join(' ')].join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[head,...lines].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Locatif-4-regimes.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return;
  }
  render();save();

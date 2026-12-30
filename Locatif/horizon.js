@@ -40,6 +40,7 @@ function growthSlide(){
  <div class="growthFoot"><span>−5 %</span>${btn('go:sale','Détail de la revente','','link')}<span>+5 %</span></div>`;
 }
 function setProjectInput(k,v){
+ if(p[k]!==v)stopEstimate(d,k);
  if(k==='price'){
   const q=E.atPrice(p,v);
   if(!q.prorata)delete p.prorata;
@@ -51,6 +52,11 @@ function setProjectInput(k,v){
  }else{
   if(p.prorata)delete p.prorata[k];
   p[k]=v;
+  if(k==='rent')d.listing.mode='hc';
+  if(k==='recovery')d.listing.recoveryMode='manual';
+  if(k==='condo'&&d.listing.recoveryMode==='provision'){
+   p.recovery=Math.min(100,d.listing.provision*1200/v);
+  }
  }
 }
 function priceExtras(){
@@ -84,6 +90,7 @@ function backupRules(item){
 }
 function newListing(){
  const x=personalItem(),q=x.p;
+ x.listing=Listing.empty();
  Object.assign(q,{price:0,agency:0,notary:0,fees:0,down:0,insurance:0,rent:0,vacancy:0,gli:0,pno:0,propertyTax:0,condo:0,recovery:0,maintenance:0});
  // Copie du foyer sans référence mutable, sans notes privées ni prix ou impôts de revente.
  for(const k of ['preset','house','priorProfile']){

@@ -13,6 +13,7 @@ function projection(params,d,id,n){
  const raw=sci&&d.sciLoan?{...params,...d.sciLoan,mode:'sim',rules:{...params.rules,indexedCover:false,indexedFees:false}}:params;
  const p=Engine.sync({...Engine.base,...raw,rules:Engine.rules(raw.rules)});
  const comp=sci?Sci.compare(p,d.sci,s):RegimeStudy.compare(p,d.furnished,s),x=comp.x;
+ if(meuble&&p.rent+x.premium<0)throw Error('Le loyer meublé ne peut pas être négatif.');
  const scenario=comp.sets.find(t=>t.id===id);
  const proj=Engine.run({...p,rent:p.rent+(meuble?x.premium:0),regime:id===1?'micro':'reel'},n);
  if(proj.errors.length)throw Error(proj.errors[0]);
@@ -36,7 +37,7 @@ function model(params,d,id,phase,n){
  const exit=sci?b.net:b.proceeds+liquidity;
  const noteKids=hasProfile?kids+' enfant'+(kids>1?'s':'')+' à charge, '+number(parts)+' part'+(parts>1?'s':'')+' et une tranche marginale de '+number(tmi)+' % avant le projet.':'Tranche marginale saisie de '+number(tmi)+' %. Le profil familial automatique est désactivé.';
  const manual=!sci&&!meuble&&s.taxes[n]!=null;
- const risk=b.risk?'Recettes meublées du foyer supérieures à 23 000 €. Vérifie le statut LMNP avant de retenir ce calcul.':sale&&!sci&&!meuble&&!manual&&!p.rules.autoTax?'La fiscalité de la vente en direct est désactivée et aucun montant n’est saisi pour cette date.':sci&&capital!==x.capital?'Capital limité au versement de départ. Vérifie les réglages de la SCI.':'';
+ const risk=[b.microWarning,b.risk?'Recettes meublées du foyer supérieures à 23 000 €. Vérifie le statut LMNP avant de retenir ce calcul.':sale&&!sci&&!meuble&&!manual&&!p.rules.autoTax?'La fiscalité de la vente en direct est désactivée et aucun montant n’est saisi pour cette date.':sci&&capital!==x.capital?'Capital limité au versement de départ. Vérifie les réglages de la SCI.':''].filter(Boolean).join(' ');
  function add(from,to,amount,label,detail){
   if(!Number.isFinite(amount))throw Error('Montant indisponible pour '+label);
   if(Math.abs(amount)<1e-8)return;
@@ -153,11 +154,14 @@ function model(params,d,id,phase,n){
    add('home','state',b.exit,b.exit<0?'Correction fiscale':'Fiscalité de cession',manual?'Montant manuel saisi pour cette échéance, avec régularisation éventuelle du déficit.':'Impôt estimé sur la plus-value et éventuelle régularisation des déficits fonciers.');
   }
   const baseSale=typeof b.detail==='object'?b.detail:null;
-  metrics.cash=[m('Prix de vente',b.price,'Somme versée par l’acquéreur.'),m('Dette soldée',b.balance,'Capital restant à régler à la banque.'),m('Net à la sortie',exit,sci?'Somme revenant au foyer après cession et prélèvements, hors versements déjà reçus.':'Produit net de vente augmenté de la réserve et des excédents accumulés.')];
+  const missing=exit<-.005;
+  const settlement=missing?'Le foyer doit ajouter '+money(-exit)+' pour régler les dettes et les frais de sortie.':sci?'Somme revenant au foyer après cession et prélèvements, hors versements déjà reçus.':'Produit net de vente augmenté de la réserve et des excédents accumulés.';
+  metrics.cash=[m('Prix de vente',b.price,'Somme versée par l’acquéreur.'),m('Dette soldée',b.balance,'Capital restant à régler à la banque.'),m(missing?'Solde à financer':'Net à la sortie',exit,settlement)];
   metrics.book=sci?[m('Valeur nette comptable',b.vnc,'Coût immobilisé diminué des amortissements cumulés.'),m('Plus-value brute',b.pv,'Prix de cession moins valeur nette comptable avant frais.'),m('Base IS avec vente',b.exitBase,'Résultat courant avec cession après frais déductibles et reports.')]:[m('Écart de prix',b.price-p.price,'Prix de vente moins prix d’achat avant frais, distinct de la plus-value fiscale.'),m('Amortissements du bâti',b.imm,'Cumul déduit en LMNP au réel et réintégré dans la simulation de cession.'),m('Frais de vente',b.fees,'Frais et indemnités prévus à cette échéance.')];
   metrics.tax=sci?[m('Variation d’IS',b.exitIS,'IS avec vente moins IS hors vente.'),m('Partage et associés',b.rights+b.exitTax,'Droit de partage et fiscalité personnelle de sortie.'),m('Impôts cumulés',b.total,'IS, fiscalité des associés et partage, hors taxe foncière.')]:[...(baseSale?[m('Plus-value calculée',baseSale.gain,'Base avant abattements pour durée de détention.')]:[]),m('Impôt à la vente',b.exit,'Inclut une éventuelle régularisation du déficit.'),m('Impôts cumulés',b.total,'Fiscalité des revenus et de la vente, hors taxe foncière et CFE.')];
-  metrics.wealth=[m('Total versé',b.down+b.paid,'Apport initial et compléments versés pendant la détention.'),m('Total récupéré',exit+held,'Sortie nette et sommes déjà reçues par le foyer.'),m('Gain du foyer',b.gain,'Total récupéré moins total versé.')];
-  note='Le foyer récupère '+money(exit+held)+' au total pour '+money(b.down+b.paid)+' versés. '+(b.gain<0?'Perte de ':'Gain de ')+money(Math.abs(b.gain))+'.';
+  metrics.wealth=[m(missing?'Versé avant la vente':'Total versé',b.down+b.paid,'Apport initial et compléments versés pendant la détention.'),m(missing?'Solde net du foyer':'Total récupéré',exit+held,missing?'Sommes déjà reçues moins le complément dû à la vente.':'Sortie nette et sommes déjà reçues par le foyer.'),m('Gain du foyer',b.gain,missing?'Solde net moins les versements antérieurs à la vente.':'Total récupéré moins total versé.')];
+  note=missing?settlement+(held?' Il a déjà reçu '+money(held)+' de la SCI.':'')+' Avant la vente, il avait versé '+money(b.down+b.paid)+'.':
+   'Le foyer récupère '+money(exit+held)+' au total. Il a versé '+money(b.down+b.paid)+' depuis l’achat.';
  }
  return {flows,kids,sci,phase,actors,metrics,note,events,blocked:b.blocked||'',risk,parts,adults,tmi,hasProfile,calendar,net:b.gain,effort:efforts,periodTax,clock:buy?proj.principal:b.balance,capitalPaid:y.principal,amort,row:b};
 }

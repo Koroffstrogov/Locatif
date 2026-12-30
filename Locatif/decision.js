@@ -84,7 +84,7 @@ function dcAction(k,v){
  }
  if(k==='dcCopy'){
   const a=Deal.evaluate(p,d.sale,z),b=a.result?.best;if(!b||b.sale>1e9)return;
-  const item=duplicate(d,'Offre '+eur(b.price));item.name='Offre · '+eur(b.price)+' · '+d.name.slice(0,55);item.p=E.atPrice(item.p,b.price);if(!item.p.rules.linked&&!item.p.rules.market)item.p.rules.market=p.price;item.metric=z.metric;
+  const item=duplicate(d,'Offre '+eur(b.price));item.name='Offre · '+eur(b.price)+' · '+d.name.slice(0,55);stopEstimate(item,'price');item.p=E.atPrice(item.p,b.price);if(!item.p.rules.linked&&!item.p.rules.market)item.p.rules.market=p.price;item.metric=z.metric;
   item.sale.selected=z.year;item.sale.growth=z.growth;item.investRate=z.rate;
   if(!z.manual)delete item.sale.prices[z.year];
   delete item.independent;delete item.savedTrial;delete item.deal;

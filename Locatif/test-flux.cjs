@@ -29,6 +29,26 @@ test('Les flux de chaque vente reconstituent le gain du comparateur',()=>{
   if(n===25)near(z.net,expected[id]);
  }
 });
+test('Une vente déficitaire exige un complément en direct comme en SCI',()=>{
+ for(let id=0;id<6;id++){
+  const z=go(id,'sale',1,{sale:{prices:{1:1000}}});
+  const [paid,recovered,gain]=z.metrics.wealth,exit=z.metrics.cash[2];
+  assert.ok(exit.value<0);
+  assert.equal(exit.label,'Solde à financer');
+  assert.match(z.note,/Le foyer doit ajouter/);
+  assert.doesNotMatch(z.note,/récupère -/);
+  near(exit.value,net(z,'home'));
+  near(recovered.value-paid.value,gain.value);
+  near(gain.value,z.net);
+ }
+});
+test('Le loyer du scénario meublé doit rester positif ou nul et son seuil est signalé',()=>{
+ const d={furnished:{premium:-p.rent-1}};
+ for(const id of [2,3])assert.throws(()=>go(id,'year',1,d),/loyer meublé/);
+ for(const id of [0,1,4,5])assert.doesNotThrow(()=>go(id,'year',1,d));
+ const z=go(3,'year',1,{},{...p,rent:7500});
+ assert.ok(z.row.microWarning&&z.risk.includes(z.row.microWarning));
+});
 test('Copropriété, travaux, réserve, coûts, épargne et prêt distinct équilibrent la trésorerie',()=>{
  const q={...p,maintenancePaid:false,rent:1400,rate:2,costGrowth:1.5,rules:Engine.rules({cashRate:2,refund:200}),fiscal21:{copro:true,calls:[{year:2,paid:1800,reverse:1510}],jobs:[{year:2,amount:2500,ded:2000}]}};
  const d={furnished:{renew:7,premium:50},sciLoan:{term:10,down:30000,rate:2,insurance:45,fees:1500},sci:{bar:true,liquidate:false}};

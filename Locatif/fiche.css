@@ -1,0 +1,67 @@
+/* Fiche du projet et rappel des caractéristiques du bien. */
+.fiSummary,.fiEmpty {font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.fiSummary {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:12px 14px 7px;background:#f4f8f6;border-radius:11px}
+.fiCompact {margin-top:7px;padding:9px 11px 4px;gap:4px}
+.fiEmpty .link,.fiActions .link,.fiLink {display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--accent);font-weight:620}
+.fiEmpty .link .i,.fiActions .link .i,.fiLink .i {width:16px;height:16px}
+.fiLink {text-decoration:none}
+.fiLink:hover,.fiLink:focus-visible {text-decoration:underline;text-underline-offset:3px}
+.fiSummary b {color:#31534f}
+.fiFacts,.fiFlags,.fiActions {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.fiFacts,.fiActions {justify-content:space-between}
+.fiFacts b {color:var(--forest);font-size:14px}
+.fiFacts strong {color:#08634f;font-size:14px;white-space:nowrap}
+.fiGrade,#fiCount {background:#d9efe8;color:#175146;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:650}
+.fiGrade[data-grade=C] {background:#e2f0d7;color:#335a1f}
+.fiGrade[data-grade=D] {background:#fff1b7;color:#6b5209}
+.fiGrade[data-grade=E] {background:#ffe5c4;color:#883e08}
+.fiGrade:is([data-grade=F],[data-grade=G]) {background:#ffe1d9;color:#952c1d}
+
+#dialog:has(#fileform) {width:min(710px,95vw);padding-bottom:0;scroll-padding-bottom:80px}
+#fileform {grid-template-columns:minmax(0,1fr);gap:16px}
+#fileform .fiBlock {display:grid;gap:11px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:15px}
+#fileform .fiBlock h3 {color:var(--forest);font-size:17px;letter-spacing:-.02em}
+#fileform .fiGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:11px 14px}
+#fileform .fiLarge {grid-column:span 2}
+#fileform .fiPairs {grid-template-columns:repeat(2,minmax(0,1fr))}
+#fileform .field {gap:5px;line-height:1.35}
+#fileform .editor :is(input,textarea) {font-family:inherit;padding:10px 11px;font-weight:520}
+#fileform .editor textarea {resize:vertical;min-height:62px;line-height:1.4}
+#fileform .editor:has(#title:placeholder-shown) {border-color:#cedbda}
+#fileform .editor:has(#title:focus) {border-color:var(--accent)}
+#fileform .editor :is(input,textarea)::placeholder {color:#708281;font-weight:420}
+#fileform .select {min-width:0;min-height:44px;padding-left:11px}
+#fileform .fiQuality {min-height:24px;width:fit-content;max-width:100%;padding:0 16px 0 0;background:none;border:0;border-radius:4px;appearance:auto;font-size:12px;line-height:1.35;font-weight:600;cursor:pointer;color:#46605b}
+#fileform .fiQuality:has([value="confirmed"]:checked){color:#08715a}
+#fileform .fiQuality:has([value="estimated"]:checked){color:#935008}
+#fileform .fiQuality:has([value="calculated"]:checked){color:#345daa}
+#fileform .fiQuality:has([value="missing"]:checked){color:#a03946}
+#fileform .fiQuality:disabled{opacity:1;appearance:none;cursor:default}
+#fileform small {line-height:1.45;margin-top:-3px}
+#fiLink {font-size:0}
+#fiPrice {display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;color:#436762;background:#ebf6f1;border-radius:10px;padding:10px 13px;font-size:13px}
+#fiPrice strong {font-size:16px;color:#0b5b4b}
+#fiPrice span {flex:1 1 270px}
+.fiChecks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.fiChecks label {display:flex;align-items:center;gap:9px;min-height:34px;color:#385754;cursor:pointer;font-size:14px}
+.fiChecks label:has(:checked) {color:var(--accent);font-weight:580}
+#fileform .actions {position:sticky;bottom:0;background:#fff;margin:0;padding:13px 0 16px;border-top:1px solid var(--line)}
+@media(max-width:600px){
+ #fileform .fiGrid:not(.fiPairs) {grid-template-columns:minmax(0,1fr)}
+ #fileform .fiLarge {grid-column:auto}
+ #fileform .fiGrid {gap:10px}
+ #fileform .select {font-size:16px}
+ #fileform .field {font-size:13px}
+ #fileform .fiChecks {grid-template-columns:minmax(0,1fr);gap:0}
+ #fileform .fiChecks label {min-height:40px}
+ #fileform .actions {padding:10px 0}
+ #fileform .btn {padding:8px 11px}
+ #fileform .fiBlock>.fiPairs:has(#fi-occupancy) {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:370px){
+ #fileform .fiBlock>.fiPairs {grid-template-columns:minmax(0,1fr)}
+ #fileform .btn {padding:8px;font-size:13px}
+}
+@media(max-height:430px){
+ #fileform .actions {position:static}
+}

@@ -381,7 +381,7 @@
     const regimen = p.regime === 'micro' ? 'Micro-foncier demandé' : 'Régime réel';
 
     const credit=(offer?'Offre bancaire':'Prêt simulé')+' · '+yearsText(r.term);
-    const head=`<header><div><strong><svg class="brand" viewBox="0 0 36 37" fill="none" stroke="#087963" stroke-width="2.7" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif</strong>Étude personnelle · V3.0</div><div>Location nue · ${date}</div></header>`;
+    const head=`<header><div><strong><svg class="brand" viewBox="0 0 36 37" fill="none" stroke="#087963" stroke-width="2.7" stroke-linejoin="round"><path d="M3 32V15L18 3l15 12v19H3Zm7 0V19l8-6 8 6v14m-8 0V21"/></svg>Locatif</strong>Étude personnelle · V4.0</div><div>Location nue · ${date}</div></header>`;
     const foot=i=>`<div class="tail"></div><footer><span>${credit} · ${regimen} · Estimations en euros courants</span><b>${i} / ${pages+introPages}</b></footer>`;
     const metric=(label,value,detail)=>
       `<div class="kpi"><span>${label}</span><b>${value}</b><small>${detail}</small></div>`;

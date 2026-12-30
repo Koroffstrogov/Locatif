@@ -1,5 +1,7 @@
 outputs/
 *.json
+!Locatif/catalogue-38230.json
+!Locatif/catalogue-v1-ref.json
 *.csv
 *.xlsx
 *.pdf

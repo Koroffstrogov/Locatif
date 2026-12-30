@@ -1,0 +1,53 @@
+/* Propositions locales et ventilation de l’achat */
+.esBar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:left;background:#f8fafc;color:#224e72;border:1px solid #dfe8ee;border-radius:11px;width:100%;margin-top:8px;padding:8px 11px;font-size:13px;font-weight:600}
+.esBar:hover{border-color:#6d9bb4;background:#f0f8fc}
+.esBarTitle{display:flex;align-items:center;gap:6px}
+.esBarTitle .i{width:15px;height:15px}
+.esBarTitle .i:last-child{margin-left:auto}
+.esHint{color:#597084;font-size:12px;font-weight:400}
+.esMini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-weight:480;font-size:12px;color:#425969}
+.esMini span{display:grid;gap:1px;align-content:start}
+.esMini b{color:#223f56;font-size:14px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.esMini small{font-size:11px}
+#dialog:has(#esForm){width:min(740px,96vw);padding-bottom:0;scroll-padding-bottom:72px}
+#esForm{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;line-height:1.4}
+#esForm h3{margin:4px 0 0;padding-top:13px;border-top:1px solid #e1e9e7;font-size:17px}
+#esForm p{font-size:13px;color:#46605c;margin:0}
+.esGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.esField{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font-size:13px;font-weight:580;color:#36534f}
+.esField>input,.esField>span,#esForm .select{display:flex;align-items:center;width:100%;min-width:0;background:#f8faf9;border:1px solid #cedbd5;border-radius:9px;font-size:15px;min-height:42px;padding:6px 11px;gap:6px;color:var(--ink)}
+#esForm .select{appearance:auto}
+.esField>span:focus-within{outline:2px solid #22826b}
+.esField>span input{width:100%;min-width:0;border:none;background:none;outline:0;font:inherit;color:inherit;padding:0}
+.esField>span:has(:disabled){opacity:.55}
+.esField small{white-space:nowrap;font-size:12px}
+.esTiles{align-items:stretch}
+.esTile{border:1px solid #dae4e0;border-radius:11px;padding:12px 14px;align-content:start}
+.esTile:has(:checked:enabled){background:#f2faf6;border-color:#76b9a2}
+.esTile label,.esExtra{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:14px;font-weight:600;flex-wrap:wrap}
+.esTile input,.esExtra input{width:17px;height:17px;accent-color:#11705e;margin:2px 0 0;flex-shrink:0}
+.esTile label span{flex:auto}
+.esTile label small{display:block;color:#546a68;font-size:12px;font-weight:480}
+.esTile strong{font-size:16px;letter-spacing:-.025em;color:#11614e}
+#esForm .esTile p{margin:6px 0 0}
+#esForm p.esAlert{color:#82461c}
+#esForm summary{color:#086653;font-size:14px;font-weight:610;cursor:pointer}
+#esForm .esTile summary{font-size:13px;margin-top:8px}
+#esForm details[open] summary{margin-bottom:9px}
+.esRefs{display:grid;margin-top:6px;gap:3px}
+.esRefs a{color:var(--accent);font-size:13px;text-underline-offset:2px}
+.esExtra{padding-top:8px}
+#esForm .actions{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:0;padding:13px 0 16px;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+#esCount{font-size:13px;color:var(--muted);margin-right:auto}
+@media(max-width:600px){
+ .esGrid.esTiles{grid-template-columns:minmax(0,1fr)}
+ .esGrid{gap:8px}
+ .esField>span,.esField>input,#esForm .select{font-size:16px;padding:7px}
+ #esForm .actions{padding:10px 0}
+ #esForm .actions .btn{padding:9px}
+ #esCount{max-width:85px;font-size:12px}
+ .esMini{font-size:11px}
+ .esMini b{font-size:13px}
+}
+@media(max-width:380px){.esGrid{grid-template-columns:minmax(0,1fr)}#esCount{display:none}.esMini small{font-size:10px}}
+@media(max-height:430px){#esForm .actions{position:static}}

@@ -24,7 +24,7 @@ const {pathToFileURL}=require('node:url');
    assert.deepEqual(state,{horizontal:0,cropped:[]},JSON.stringify(state)+' à '+page.viewportSize().width+' px');
    assert.doesNotMatch(await read('.hmLayout'),/NaN|undefined|Infinity/);
   };
-  await page.goto(pathToFileURL(path.resolve(process.env.LOCATIF_HTML||'Locatif-V3.0.html')).href);
+  await page.goto(pathToFileURL(path.resolve(process.env.LOCATIF_HTML||'Locatif-V4.0.html')).href);
   assert.equal(await price(),'108807€');
   assert.match(await read('#homeYearDetail'),/208,15€/);
   assert.equal(await read('#homeCosts'),'157,00€/mois');

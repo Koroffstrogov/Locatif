@@ -32,29 +32,66 @@
   const n=Math.min(5,Math.floor((Math.ceil(v)-1)/50000));
   return (n+1)*v/100-Math.max(0,n*50000+10000-v)*n/20;
  }
- function taxAt(p,s,year,price,details=false,recapture=0){
-  if(s.taxes[year]!=null)return s.taxes[year];
-  const u=p.rules;if(!u?.autoTax||price<=15000)return 0;
+ function taxBasis(p,year){
+  const u=p.rules;
   const purchase=p.price+(u.acqActual?p.notary+p.agency:p.price*.075);
   const extra=u.pvFlat&&year>5?p.price*.15:u.pvWork;
-  const gain=Math.max(0,price-Math.min(u.exitDed,s.fixed+price*s.percent/100)-purchase-extra+recapture);
   const full=Math.min(16,Math.max(0,year-5));
-  const ir=year>=22?0:gain*(1-.06*full);
-  const ps=year>=30?0:gain*(1-.0165*full-(year>=22?.016:0)-Math.max(0,year-22)*.09);
+  const irFactor=year>=22?0:1-.06*full;
+  const psFactor=year>=30?0:1-.0165*full-(year>=22?.016:0)-Math.max(0,year-22)*.09;
+  return {purchase,extra,irFactor,psFactor,exemption:15000*(u.indivision?u.shares:1)};
+ }
+ function taxAt(p,s,year,price,details=false,recapture=0){
+  if(s.taxes[year]!=null)return s.taxes[year];
+  const u=p.rules;if(!u?.autoTax)return 0;
+  const {purchase,extra,irFactor,psFactor,exemption}=taxBasis(p,year);
+  if(price<=exemption)return 0;
+  const gain=Math.max(0,price-Math.min(u.exitDed,s.fixed+price*s.percent/100)-purchase-extra+recapture);
+  const ir=gain*irFactor,ps=gain*psFactor;
   const surtax=u.shares*levy(ir/u.shares),total=ir*.19+ps*.172+surtax;
   return details?{purchase,extra,gain,ir,ps,surtax,total}:total;
  }
- function floorAt(p,s,year,need){
+ function thresholds(p,s,year,need){
   const keep=1-s.percent/100;
-  if(!p.rules?.autoTax||s.taxes[year]!=null)return Math.max(0,(need+(s.taxes[year]||0))/keep);
+  if(!p.rules?.autoTax||s.taxes[year]!=null||year>=30)
+   return {breakeven:Math.max(0,(need+(s.taxes[year]||0))/keep),breakGap:null};
+  // Le produit net est affine par morceaux. À l'entrée dans la surtaxe
+  // ou à la fin de l'exonération, il peut redevenir inférieur au besoin.
+  const {purchase,extra,irFactor,exemption}=taxBasis(p,year);
+  const {exitDed,shares}=p.rules;
+  const priceForGain=g=>Math.min(purchase+extra+g+exitDed,(purchase+extra+g+s.fixed)/keep);
+  const cuts=[0,exemption,exemption+.001,priceForGain(0)];
+  if(s.percent&&exitDed>s.fixed)cuts.push((exitDed-s.fixed)*100/s.percent);
+  if(irFactor){
+   for(let band=1;band<=5;band++){
+    const start=priceForGain(band*50000*shares/irFactor);
+    cuts.push(start,priceForGain((band*50000+10000)*shares/irFactor));
+    if(band===1)cuts.push(start-.001,start+.001);
+   }
+  }
   const ok=v=>v*keep-taxAt(p,s,year,v)>=need;
-  if(need<=0)return 0;
-  let a=0,b=Math.max(1,need/keep);
-  while(!ok(b)&&b<1e14)b*=2;
-  if(!ok(b))return null;
-  for(let i=0;i<60;i++){let m=(a+b)/2;if(ok(m))b=m;else a=m}
-  return b;
+  let end=Math.max(...cuts,need/keep,1);
+  while(!ok(end)&&end<1e14)end*=2;
+  cuts.push(end);
+  let low=0,covered=ok(0),breakeven=covered?0:null,breakGap=null;
+  for(const high of cuts.sort((a,b)=>a-b)){
+   if(high<=low)continue;
+   const next=ok(high);
+   if(next!==covered){
+    let a=low,b=high;
+    for(let i=0;i<64;i++){
+     const mid=(a+b)/2;
+     if(ok(mid)===covered)a=mid;else b=mid;
+    }
+    if(covered)breakGap={after:a,next:null};
+    else if(breakeven===null)breakeven=b;
+    else{breakGap.next=b;break}
+   }
+   low=high;covered=next;
+  }
+  return {breakeven,breakGap};
  }
+ function floorAt(p,s,year,need){return thresholds(p,s,year,need).breakeven}
  function market(p){return p.rules?.linked?p.price:(p.rules?.market||p.price)}
  function saveRate(p){return Math.expm1(Math.log1p((p.rules?.cashRate||0)/100)/12)}
  function project(p,r,input){
@@ -79,8 +116,8 @@
    // des flux locatifs. On la récupère ici une seule fois.
    const adjustment=y.fiscal.exitAdjustment,proceeds=price-fees-penalty-tax-balance+refund-adjustment, invested=down+effort-reserve;
    const gain=proceeds-invested;
-   const breakeven=floorAt(p,settings,year,balance+penalty+fixed+invested-refund+adjustment);
-   return {year,adjustment,refund,liquid,paid,manualTax:taxes[year]!=null,price,fees,balance,penalty,tax,down,effort,reserve,proceeds,invested,gain,breakeven,manualPrice,taxSet,proposed};
+   const {breakeven,breakGap}=thresholds(p,settings,year,balance+penalty+fixed+invested-refund+adjustment);
+   return {year,adjustment,refund,liquid,paid,manualTax:taxes[year]!=null,price,fees,balance,penalty,tax,down,effort,reserve,proceeds,invested,gain,breakeven,breakGap,manualPrice,taxSet,proposed};
   });
   const rows=points.map(n=>annual[n-1]);
   // Pas d'interpolation entre des prix ou impôts de cession saisis ponctuellement.

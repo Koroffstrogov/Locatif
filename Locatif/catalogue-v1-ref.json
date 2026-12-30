@@ -1,0 +1,542 @@
+{
+  "sample-P1-20261229": {
+    "name": "P1 · Pont-de-Chéruy · T3 53 m² · Duplex loué",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 950 €/an (hypothèse de 18 €/m²/an). Hypothèse de 20 €/mois récupérables, soit 25,26 % du budget supposé.",
+      "TAXE FONCIÈRE · 830 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 830,
+        "at": 830,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "condo": {
+        "state": "estimated",
+        "detail": "18 €/m²/an × surface, arrondi à la dizaine d’euros. Repère P4, 1 740 €/an pour 95,20 m². Demander le budget du syndic.",
+        "original": 950,
+        "at": 950,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      },
+      "recovery": {
+        "state": "estimated",
+        "detail": "Provision supposée de 20 €/mois × 12 divisée par le budget annuel estimé. La régularisation des charges peut donner un autre résultat.",
+        "original": 25.2632,
+        "at": 25.2632,
+        "url": "https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 125000,
+        "at": 125000,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 125000,
+          "at": 125000,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-2b2ac5ed-5b01-4bb7-83d0-5c47379e626e/",
+          "date": "2026-12-29"
+        },
+        "rent": {
+          "state": "estimated",
+          "detail": "Orpi · T3 de 55 m² · 760 € HC + 20 €. Scénario prudent si les 650 € sont charges comprises. Je retranche 20 € de provisions, comme sur un autre duplex T3 de Pont. Si le bail indique déjà 650 € HC, il faut les rétablir.",
+          "original": 630,
+          "at": 630,
+          "url": "https://www.orpi.com/annonce-location-appartement-t3-pont-de-cheruy-38230-a8986433-0d39-498a-80cd-30b827a1fe84/",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {},
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "LOYER · 630 € HC/mois (hypothèse). Scénario prudent si les 650 € sont charges comprises. Je retranche 20 € de provisions, comme sur un autre duplex T3 de Pont. Si le bail indique déjà 650 € HC, il faut les rétablir."
+      ]
+    }
+  },
+  "sample-P2-20261229": {
+    "name": "P2 · Pont-de-Chéruy · T3 64 m² · Balcon en centre-ville",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 1 150 €/an (hypothèse de 18 €/m²/an). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 997 €/an (annonce P2).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "condo": {
+        "state": "estimated",
+        "detail": "18 €/m²/an × surface, arrondi à la dizaine d’euros. Repère P4, 1 740 €/an pour 95,20 m². Demander le budget du syndic.",
+        "original": 1150,
+        "at": 1150,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 163000,
+        "at": 163000,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 163000,
+          "at": 163000,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+          "date": "2026-12-29"
+        },
+        "rent": {
+          "state": "estimated",
+          "detail": "Citya · Pont · T3 de 67,71 m² · 795 € HC. 795 € × 64 / 67,71 ≈ 751 €. Je retiens 750 € HC par mois, sans supplément pour la cave.",
+          "original": 750,
+          "at": 750,
+          "url": "https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00160029-173",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {},
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "LOYER · 750 € HC/mois (hypothèse). 795 € × 64 / 67,71 ≈ 751 €. Je retiens 750 € HC par mois, sans supplément pour la cave."
+      ]
+    }
+  },
+  "sample-P3-20261229": {
+    "name": "P3 · Pont-de-Chéruy · T2 55,89 m² · Carré Liberté",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 1 010 €/an (hypothèse de 18 €/m²/an). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 870 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 870,
+        "at": 870,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "condo": {
+        "state": "estimated",
+        "detail": "18 €/m²/an × surface, arrondi à la dizaine d’euros. Repère P4, 1 740 €/an pour 95,20 m². Demander le budget du syndic.",
+        "original": 1010,
+        "at": 1010,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat. Le garage en supplément est exclu.",
+        "original": 190000,
+        "at": 190000,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat. Le garage en supplément est exclu.",
+          "original": 190000,
+          "at": 190000,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t2-pont-de-cheruy-38230-9c9b57a2-867e-46ca-9eb2-081ed509cb57/",
+          "date": "2026-12-29"
+        },
+        "rent": {
+          "state": "estimated",
+          "detail": "Gagnaire · Pont · T2 de 43,70 m² · 760 € HC. Même loyer que ce T2 plus petit mais avec balcon et cuisine équipée. Je n’applique pas au prorata le loyer au m² du neuf.",
+          "original": 760,
+          "at": 760,
+          "url": "https://gagnaire-associes.notaires.fr/annonces-immo/annonces/location-appartement-t2-44m2-pont-de-cheruy-38230-113.htm",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {
+        "carrez": {
+          "value": null
+        },
+        "workPlan": {
+          "value": "Cuisine à équiper. Faire préciser le chauffage et confirmer la disponibilité annoncée. 5 000 € à l’achat pour tester le coût de la cuisine à équiper, sans devis. Garage exclu.",
+          "quality": "estimated"
+        }
+      },
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "LOYER · 760 € HC/mois (hypothèse). Même loyer que ce T2 plus petit mais avec balcon et cuisine équipée. Je n’applique pas au prorata le loyer au m² du neuf.",
+        "À VÉRIFIER · Vérifier le chauffage, les charges et le statut neuf ou ancien pour les frais d’acquisition. Demander le prix du garage et un devis de cuisine."
+      ]
+    }
+  },
+  "sample-P4-20261229": {
+    "name": "P4 · Pont-de-Chéruy · T4 95,2 m² · Duplex avec garage",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 1 740 €/an (annonce). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 1 480 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 1480,
+        "at": 1480,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 199500,
+        "at": 199500,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 199500,
+          "at": 199500,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+          "date": "2026-12-29"
+        },
+        "rent": {
+          "state": "estimated",
+          "detail": "SeLoger · Pont · T4 de 93,37 m² · 995 € CC. Le T4 comparable est affiché 995 € charges comprises avec 50 € de provisions. Je reprends 945 € HC sans majoration pour le garage.",
+          "original": 945,
+          "at": 945,
+          "url": "https://www.seloger.com/annonce/location/auvergne-rhone-alpes/isere-38/pont-de-cheruy-38230/26L1BACSYF3Z",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {},
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "LOYER · 945 € HC/mois (hypothèse). Le T4 comparable est affiché 995 € charges comprises avec 50 € de provisions. Je reprends 945 € HC sans majoration pour le garage."
+      ]
+    }
+  },
+  "sample-C1-20261229": {
+    "name": "C1 · Chavanoz · T2 43,68 m² · T2 loué au village",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 790 €/an (hypothèse de 18 €/m²/an). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 680 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 680,
+        "at": 680,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "condo": {
+        "state": "estimated",
+        "detail": "18 €/m²/an × surface, arrondi à la dizaine d’euros. Repère P4, 1 740 €/an pour 95,20 m². Demander le budget du syndic.",
+        "original": 790,
+        "at": 790,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 124900,
+        "at": 124900,
+        "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 124900,
+          "at": 124900,
+          "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/26ZGCI8ER3AE",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {
+        "carrez": {
+          "value": 43.68,
+          "quality": "confirmed"
+        },
+        "workPlan": {
+          "value": "Cuisine à aménager selon la fiche. Chiffrer la remise en location si le départ annoncé en octobre 2027 se confirme. Demander le bail et le congé.",
+          "quality": "estimated"
+        }
+      },
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "À VÉRIFIER · Obtenir bail et congé éventuel, vérifier la surface Carrez de 43,68 m² affichée et la cuisine à aménager malgré l’occupation. Chiffrer la remise en location."
+      ]
+    }
+  },
+  "sample-C2-20261229": {
+    "name": "C2 · Chavanoz · T3 71 m² · T3 loué au village",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 1 280 €/an (hypothèse de 18 €/m²/an). Hypothèse de 30 €/mois récupérables, soit 28,13 % du budget supposé.",
+      "TAXE FONCIÈRE · 1 110 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 1110,
+        "at": 1110,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "condo": {
+        "state": "estimated",
+        "detail": "18 €/m²/an × surface, arrondi à la dizaine d’euros. Repère P4, 1 740 €/an pour 95,20 m². Demander le budget du syndic.",
+        "original": 1280,
+        "at": 1280,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t4-pont-de-cheruy-38230-f698207e-ee68-48b3-b360-c255d2632329/",
+        "date": "2026-12-29"
+      },
+      "recovery": {
+        "state": "estimated",
+        "detail": "Provision annoncée de 30 €/mois × 12 divisée par le budget annuel estimé. La régularisation des charges peut donner un autre résultat.",
+        "original": 28.125,
+        "at": 28.125,
+        "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 169900,
+        "at": 169900,
+        "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 169900,
+          "at": 169900,
+          "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://www.seloger.com/annonce/achat/auvergne-rhone-alpes/isere-38/chavanoz-38230/269J3Y9MR7UU",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {
+        "town": {
+          "value": "Chavanoz",
+          "quality": "estimated"
+        },
+        "workPlan": {
+          "value": "Bon état annoncé. Demander le diagnostic original, les diffusions divergent.",
+          "quality": "estimated"
+        }
+      },
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "À VÉRIFIER · Vérifier la commune exacte sur le mandat, le bail, la régularisation des charges et les appels du syndic. Réclamer le DPE original, les libellés de diffusion divergent.",
+        "Autre diffusion à recouper · https://www.leboncoin.fr/ad/ventes_immobilieres/3269401311"
+      ]
+    }
+  },
+  "sample-C3-20261229": {
+    "name": "C3 · Chavanoz · T3 59 m² · Terrasse et garage",
+    "notes": [
+      "ACHAT · 210 000 € vendeur + 9 000 € à la charge de l’acquéreur.",
+      "COPRO · 918 €/an (annonce). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 920 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 920,
+        "at": 920,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "calculated",
+        "detail": "Prix affiché de 219 000 € moins 9 000 € d’honoraires acquéreur, soit 210 000 € net vendeur.",
+        "original": 210000,
+        "at": 210000,
+        "url": "https://www.efficity.com/achat-immobilier/appartement_59-m2_chavanoz_38230_30054867/",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "rent": {
+          "state": "estimated",
+          "detail": "Citya · Chavanoz · T3 de 63,54 m² · 770 € HC. 770 € × 59 / 63,54 ≈ 715 €. Même commune et même nombre de pièces. Aucun loyer supplémentaire pour le garage.",
+          "original": 715,
+          "at": 715,
+          "url": "https://www.citya.com/annonces/location/appartement/chavanoz-38230/GES00850013-173",
+          "date": "2026-12-29"
+        }
+      },
+      "facts": {},
+      "notes": [
+        "LOYER · 715 € HC/mois (hypothèse). 770 € × 59 / 63,54 ≈ 715 €. Même commune et même nombre de pièces. Aucun loyer supplémentaire pour le garage."
+      ]
+    }
+  },
+  "sample-C4-20261229": {
+    "name": "C4 · Chavanoz · T4 84,71 m² · Terrasse et jardin",
+    "notes": [
+      "ACHAT · Prix affiché repris dans « Prix net vendeur ». Aucun honoraire acquéreur ajouté. Net réel du vendeur à confirmer.",
+      "COPRO · 2 320 €/an (annonce). Part récupérable supposée de 50 %.",
+      "TAXE FONCIÈRE · 1 320 €/an (hypothèse au prorata de P2, 997 € pour 64 m²).",
+      "SIMULATION · Location nue au réel, tranche 11 %, entretien 80 €/mois. Apport 17 000 €, 25 ans à 3,5 %, assurance 0,30 %. Objectif indicatif de 150 €/mois en moyenne. Revente à prix constant, placement à 3 % net."
+    ],
+    "sources": {
+      "propertyTax": {
+        "state": "estimated",
+        "detail": "Montant de P2 à Pont-de-Chéruy, 997 € pour 64 m², rapporté à la surface et arrondi à la dizaine d’euros. Remplacer par le dernier avis.",
+        "original": 1320,
+        "at": 1320,
+        "url": "https://www.orpi.com/annonce-vente-appartement-t3-pont-de-cheruy-38230-dca16b1a-d418-402d-bfb6-fd8afb875e4a/",
+        "date": "2026-12-29"
+      },
+      "price": {
+        "state": "confirmed",
+        "detail": "Prix affiché repris à l’identique. Le net vendeur reste à confirmer sur le mandat.",
+        "original": 241000,
+        "at": 241000,
+        "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+        "date": "2026-12-29"
+      }
+    },
+    "v2": {
+      "sources": {
+        "price": {
+          "state": "confirmed",
+          "detail": "Seul le prix affiché est confirmé. Il est repris comme net vendeur provisoire, à vérifier sur le mandat.",
+          "original": 241000,
+          "at": 241000,
+          "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+          "date": "2026-12-29"
+        },
+        "agency": {
+          "state": "missing",
+          "detail": "Aucun honoraire acquéreur ajouté. Vérifier le montant et le payeur sur le mandat.",
+          "original": 0,
+          "at": 0,
+          "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+          "date": "2026-12-29"
+        },
+        "rent": {
+          "state": "estimated",
+          "detail": "Citya · Pont · T4 de 82,73 m² · 950 € HC. Je reprends le loyer HC d’un T4 de taille proche à Pont-de-Chéruy, sans surcote de jardin. C’est une comparaison entre communes, à valider localement.",
+          "original": 950,
+          "at": 950,
+          "url": "https://www.citya.com/annonces/location/appartement/pont-de-cheruy-38230/GES00080054-173",
+          "date": "2026-12-29"
+        },
+        "condo": {
+          "state": "confirmed",
+          "detail": "Budget annuel de copropriété indiqué dans l’annonce, avant récupération. Demander le dernier décompte.",
+          "original": 2320,
+          "at": 2320,
+          "url": "https://bskimmobilier.com/bien/chavanoz/appartement-de-84-71-m/355020",
+          "date": "2026-12-29"
+        },
+        "notary": {
+          "state": "calculated",
+          "detail": "Frais calculés par Locatif pour un achat dans l’ancien en Isère, hors honoraires acquéreur. Confirmer le montant avec le notaire.",
+          "original": 19455.99,
+          "at": 19455.99,
+          "url": "",
+          "date": ""
+        }
+      },
+      "facts": {},
+      "notes": [
+        "ACHAT · Prix affiché repris comme net vendeur provisoire. Aucun supplément d’agence ajouté. Vérifier le mandat.",
+        "LOYER · 950 € HC/mois (hypothèse). Je reprends le loyer HC d’un T4 de taille proche à Pont-de-Chéruy, sans surcote de jardin. C’est une comparaison entre communes, à valider localement.",
+        "À VÉRIFIER · Vérifier les dépenses incluses, le coût d’entretien du jardin et sa jouissance privative. Demander le détail entre lots vendus, logements et ensemble de la copropriété."
+      ]
+    }
+  }
+}
